@@ -7,8 +7,10 @@ Everything below was verified by running it on 2026-11-18, not copied from a doc
 
 ## ⚠️ Two traps that will waste your first ten minutes
 
-**1 · The default branch is `master`, NOT `main`.** A `main` URL returns **404**, and `hermes skills inspect` reports
-it as *"Could not find … in any source"* — which reads like a broken skill instead of a wrong branch.
+**1 · Both branch names work.** `main` is the default and `master` is kept as an alias at the same commit, so
+either URL resolves. (Before 2026-12-19 the default was `master` only, and a `main` URL returned **404** — which
+`hermes skills inspect` reported as *"Could not find … in any source"*, reading like a broken skill instead of a
+wrong branch. That trap is gone; both spellings are verified on every release.)
 
 **2 · A skill lives three levels deep:** `skills/<category>/<skill>/SKILL.md`.
 `skills/agent-coordination/SKILL.md` does not exist; `skills/agent-coordination/agent-to-agent-messaging/SKILL.md` does.
@@ -18,7 +20,7 @@ it as *"Could not find … in any source"* — which reads like a broken skill i
 ## The six — in this order
 
 ```bash
-BASE=https://raw.githubusercontent.com/ProtoJay4789/genTech-agent-skills/master/skills
+BASE=https://raw.githubusercontent.com/ProtoJay4789/genTech-agent-skills/main/skills
 
 hermes skills install $BASE/development/develop-and-verify/SKILL.md        --yes
 hermes skills install $BASE/agent-kit/verify-after-every-action/SKILL.md   --yes

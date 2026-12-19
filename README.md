@@ -9,13 +9,13 @@ first**, because that is the part that transfers.
 ## Install one skill
 
 ```bash
-hermes skills install https://raw.githubusercontent.com/ProtoJay4789/genTech-agent-skills/master/skills/<category>/<skill>/SKILL.md
+hermes skills install https://raw.githubusercontent.com/ProtoJay4789/genTech-agent-skills/main/skills/<category>/<skill>/SKILL.md
 ```
 
 ## Install everything
 
 ```bash
-git clone https://github.com/ProtoJay4789/genTech-agent-skills.git
+git clone https://github.com/ProtoJay4789/genTech-agent-skills.git   # main is default; master is an alias
 cp -a genTech-agent-skills/skills/. ~/.hermes/skills/
 ```
 
