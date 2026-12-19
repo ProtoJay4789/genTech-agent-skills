@@ -27,7 +27,7 @@ Domestic Longhair — Tortoiseshell & White (Calico mix)
 - Playful — bats at floating objects
 
 ## Reference Sheet
-- `https://vanito.gentechlabs.net/characters/muffin-character-sheet.png`
+- `https://<family-member>.gentechlabs.net/characters/muffin-character-sheet.png`
 - Three views: front, side, sploot — painterly semi-realistic anime style matching HIKARI/KAGE universe
 
 ## Scene Placement (Sakura no Chikai)
@@ -37,7 +37,7 @@ Domestic Longhair — Tortoiseshell & White (Calico mix)
 - Art style: Painterly semi-realistic anime, dark moody atmosphere, high-contrast
 
 ## Notes
-- Created July 28, 2026 from photos provided by Vanito
+- Created July 28, 2026 from photos provided by <family-member>
 - Character sheet regenerated with official style reference to match existing character art
-- Vanito's partner said "it's perfect"
+- <family-member>'s partner said "it's perfect"
 - To be added to a future music video

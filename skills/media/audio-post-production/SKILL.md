@@ -15,9 +15,9 @@ before *promising* any of the above — the top sections exist to stop a promise
 
 Not for: transcription/STT, video render, or a plain voice-note reply in chat.
 
-**Branding: this is a Gentech Media capability, not "Vanito Productions".** (Jordan, 2026-11-13: the media
-lane is Gentech's own — *"this is no longer Vanito Productions. The media skills we have should be renamed
-to Gentech Media"*.) Vanito's own material — his songs, the KAGE/HIKARI/cold-crown cast, the personal
+**Branding: this is a Gentech Media capability, not "<family-member> Productions".** (<the user>, 2026-11-13: the media
+lane is Gentech's own — *"this is no longer <family-member> Productions. The media skills we have should be renamed
+to Gentech Media"*.) <family-member>'s own material — his songs, the KAGE/HIKARI/cold-crown cast, the personal
 folder and the Drive tree — is **his**, preserved separately and untouched by Gentech Media work. Do not
 label Gentech Media output under his brand, and do not move his archive into ours.
 
@@ -67,7 +67,7 @@ credit balance.
 
 ### ⚠️ A clone named after a person is THAT person's voice — verify before you use it
 
-A voice called `Jordan`, `Vanito`, `Christel` etc. is a clone of **that human**, not a persona the requester
+A voice called `<the user>`, `<family-member>`, `Christel` etc. is a clone of **that human**, not a persona the requester
 owns. Before putting a named clone on anything:
 
 ```bash
@@ -141,7 +141,7 @@ deliverable before the numbers exposed it. Guard:
 ## Can a cloned voice SING? No — and style settings do not fix it (measured 2026-11-13)
 
 A common ask is "clone my voice, then make a song with it". The clone will **recite**, not sing. Do not
-take this on faith — it was tested on a real clone (`Jordan`, `FQ7BD8hzBQ9rpKAoto8c`) three ways, measuring
+take this on faith — it was tested on a real clone (`<the user>`, `FQ7BD8hzBQ9rpKAoto8c`) three ways, measuring
 pitch movement as the std of f0 in semitones over voiced frames:
 
 | Rendition | Median f0 | Pitch movement (st, std) |
@@ -388,7 +388,7 @@ back to **offset 0** (conversion preserves timing; the unshifted run independent
 with `--allow-low-confidence`. **When you see the low-correlation warning, trust the fallback, not the lag.**
 The proper fix is to align against the *pitch-shifted* source.
 
-## What must leave this box (Jordan, standing)
+## What must leave this box (<the user>, standing)
 
 Split by cost profile, not preference:
 
@@ -401,7 +401,7 @@ Split by cost profile, not preference:
 A round trip through a desktop that may be asleep is worse than six minutes of local compute — do not offload
 the cheap stages to feel tidy.
 
-**Jordan's standing preference: do not lead with "rent a GPU".** When a local result disappoints, the order is
+**<the user>'s standing preference: do not lead with "rent a GPU".** When a local result disappoints, the order is
 (1) sweep the free documented parameters, (2) ask for a better *input* (a sung reference instead of speech),
 (3) use hardware we already own, (4) mention a rental last and explicitly as deferred. An SVC run on a rented
 hour is under a dollar, but it was already declined once — offering it again as the headline answer reads as

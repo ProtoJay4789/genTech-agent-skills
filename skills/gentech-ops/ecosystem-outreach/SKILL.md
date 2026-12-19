@@ -66,7 +66,7 @@ State what you need first. Don't hide it behind generic messaging.
 
 **Example:**
 ```yaml
-name: Jordan
+name: <the user>
 handle: @ProtoJay4789
 location: Cincinnati, OH (EST)
 focus:
@@ -288,7 +288,7 @@ Happy to build a POC this week if you're interested.
 
 ### Pattern 12: Job Application Framing — "I'm Looking for Work, Not Showing Off"
 
-**Context:** Jordan corrected the pitch framing from "portfolio showcase" to "job application." The goal is getting hired, not just showing off what's built.
+**Context:** <the user> corrected the pitch framing from "portfolio showcase" to "job application." The goal is getting hired, not just showing off what's built.
 
 **When to use:** Any outreach where the primary goal is employment — remote work, contract, grant-based roles. The pitch should lead with availability, not achievements.
 
@@ -382,7 +382,7 @@ More volume for both of us.
 **Proven opener (Jul 22, 2026):**
 Posted on an open issue in their repo:
 ```
-Hey Ivaavi — I'm Jordan, building GenTech Labs (gentechlabs.net).
+Hey Ivaavi — I'm <the user>, building GenTech Labs (gentechlabs.net).
 We run a production x402 gateway with 16 live endpoints across multiple chains.
 
 Saw your ClawHub skill and Singularity SDK — solo builder myself,
@@ -408,7 +408,7 @@ marketplace. More volume for both of us.
 
 ### Pattern 4: GOAT DevRel Opportunity — "Remote Job as Primary Ask"
 
-**Context:** Jordan has a Jul 29 call with Brett Wags (GOAT Network). He also applied for their North America DevRel role. The DevRel role is ideal because it directly aligns with his mission: helping builders monetize their work.
+**Context:** <the user> has a Jul 29 call with Brett Wags (GOAT Network). He also applied for their North America DevRel role. The DevRel role is ideal because it directly aligns with his mission: helping builders monetize their work.
 
 **Framing for the call (Scenario 5b):**
 ```
@@ -449,7 +449,7 @@ what builders need, and I can align our roadmap with GOAT's. Everyone wins.
 
 ### Pattern 5: Grant Pitch — "$500 to Deploy on Your Stack"
 
-**Context:** GOAT Network offers $500 base grants + up to $1M Singularity Investment for traction. Jordan needs to frame the $500 as a deployment catalyst, not survival money.
+**Context:** GOAT Network offers $500 base grants + up to $1M Singularity Investment for traction. <the user> needs to frame the $500 as a deployment catalyst, not survival money.
 
 **Framing:**
 ```
@@ -554,28 +554,28 @@ When a fund moves to Telegram or a call, prepare this in `10-Labs/<name>-call-pr
 
 ### Pattern 9: Collaborator Onboarding — "Showing You to a Future Collaborator"
 
-**Context:** Jordan introduces a potential collaborator to Gentech in the conversation. This is a trust signal — he's comfortable enough with the person to show them the agent.
+**Context:** <the user> introduces a potential collaborator to Gentech in the conversation. This is a trust signal — he's comfortable enough with the person to show them the agent.
 
-**When to use:** Jordan says "Say hi, I'm showing you to a future collaborator" or similar introduction.
+**When to use:** <the user> says "Say hi, I'm showing you to a future collaborator" or similar introduction.
 
 **Framing for the agent's response:**
 ```
 Hey — great to meet you. I'm [agent name], the agent running operations at [project].
 [One-sentence description of what you do.]
 
-[Jordan]'s building something real here. Happy to have you along for the ride
+[<the user>]'s building something real here. Happy to have you along for the ride
 if you're interested.
 ```
 
 **Key principles:**
 1. **Warm but professional** — first impressions matter. This person might become a teammate.
 2. **Brief intro of what you do** — they need to understand your role in 2 seconds.
-3. **Defer to Jordan** — "Happy to have you along" frames Jordan as the leader, you as the support.
-4. **Don't oversell** — let Jordan handle the pitch. You're just saying hello.
+3. **Defer to <the user>** — "Happy to have you along" frames <the user> as the leader, you as the support.
+4. **Don't oversell** — let <the user> handle the pitch. You're just saying hello.
 
 **Proven example (Jul 22, 2026):**
-Jordan introduced a potential collaborator. Gentech replied:
-"Hey — great to meet you. I'm Gentech, the agent running operations at GenTech Labs. Infrastructure, automation, strategy — that's my lane. Jordan's building something real here. Happy to have you along for the ride if you're interested."
+<the user> introduced a potential collaborator. Gentech replied:
+"Hey — great to meet you. I'm Gentech, the agent running operations at GenTech Labs. Infrastructure, automation, strategy — that's my lane. <the user>'s building something real here. Happy to have you along for the ride if you're interested."
 
 ### Pattern 10: Investor Deck — Quick Creation for Grant Applications
 
@@ -623,7 +623,7 @@ the technical anchor for a joint demo.
 **Three-in-one outreach (run all concurrently, each de-risks the others):**
 1. **X DM** — short, points to live stack; sent by the human (xurl OAuth never set up
    with secrets in an agent session)
-2. **Formal partner application** — their Certified Partner / partner program (Jordan drives)
+2. **Formal partner application** — their Certified Partner / partner program (<the user> drives)
 3. **Cold email** — full pitch to their sales@ cc tech@ (the agent's deliverable)
 
 Full worked example + contact map + checklist: `references/brickken-same-rails-outreach.md`
@@ -707,7 +707,7 @@ feeds into a lending contract that disburses and settles loans gaslessly.
 15-minute call to see if the fit is there — when works?
 
 Best,
-Jordan
+<the user>
 GenTech Labs
 ```
 

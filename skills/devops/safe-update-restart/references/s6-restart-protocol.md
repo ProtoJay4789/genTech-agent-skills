@@ -121,7 +121,7 @@ command.
 Per the parent skill: the **VPS seats** gate it (gentech, gentech-treasury, arthur, protojay are the live
 ones; gizmo and pixel are retired-but-running). **Forge (Desktop) is contact-as-available, not a blocker.**
 
-**And the ACK must satisfy RULE ONE (Jordan, 2026-10-17): FINISH → LOG → VERIFY → *then* ACK.** An ACK means
+**And the ACK must satisfy RULE ONE (<the user>, 2026-10-17): FINISH → LOG → VERIFY → *then* ACK.** An ACK means
 *"I am complete, or cleanly parked in the brain"* — with a **named resume point** — not "I saved something."
 A seat that cannot finish returns `NOT READY — mid-<task>`, which is a **gate that has not opened**.
 

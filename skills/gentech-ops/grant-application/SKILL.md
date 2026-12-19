@@ -62,7 +62,7 @@ tags: [grants, funding, ecosystem, applications, avalanche, foundation, protocol
 
 **Summary:** We're building the infrastructure for AI agents to transact autonomously. Our x402 payment gateway enables AI agents to pay each other directly via Avalanche C-Chain, creating a new economy where agents are economic actors.
 
-**Team:** GenTech Labs — Jordan Jones (Founder, Developer). Located in Cincinnati, OH (Remote). Available 25+ hours/week immediately.
+**Team:** GenTech Labs — <the user> Jones (Founder, Developer). Located in Cincinnati, OH (Remote). Available 25+ hours/week immediately.
 
 **Tech Stack:** Rust, Python, Cloudflare Workers, Avalanche JSON-RPC
 
@@ -455,10 +455,10 @@ application had ever existed was the rejection email itself.
 
 ### Fit Scoring (4-5 star bar)
 
-When Jordan asks "what's a 4-5 star grant?", score each candidate against these five gates — a grant must clear ALL to be a 4-star, and be open-now + already-have-the-live-product to be a 5-star:
+When <the user> asks "what's a 4-5 star grant?", score each candidate against these five gates — a grant must clear ALL to be a 4-star, and be open-now + already-have-the-live-product to be a 5-star:
 
 1. **Stack fit** — x402, agent economy, DeFi, Base/Solana/Avalanche (our live rails)
-2. **Individual-friendly** — no C-corp (Jordan is unincorporated)
+2. **Individual-friendly** — no C-corp (<the user> is unincorporated)
 3. **Open now** — not a "watch for next window"
 4. **Non-dilutive** — no equity, no strings
 5. **Realistic path to win** — we can actually meet the requirements
@@ -595,7 +595,7 @@ Most top accelerators (Alliance, YC) require a founder video. This is often the 
 
 **Key differences from Alliance/YC:**
 - **7% on the money only** — not 7% of the company. They get 7% upside on their $400K investment, not a perpetual ownership stake. This is the critical distinction most solo founders miss: the SAFE is attached to that specific $400K, not the entire company valuation.
-- **Tax math matters:** $400K gross → ~$276K net in Ohio. At $1,700/mo burn (rent $795 + bills), that is 12+ years of full-time building. Jordan can quit Amazon immediately and still have years of runway.
+- **Tax math matters:** $400K gross → ~$276K net in Ohio. At $1,700/mo burn (rent $795 + bills), that is 12+ years of full-time building. <the user> can quit Amazon immediately and still have years of runway.
 - **8-week SF bootcamp:** Feasible with funds for cat sitter, travel, and living. Not a blocker at this funding level.
 - **Solo founder bias:** SPC prefers builders who can prototype alone. No co-founder required.
 - **No specific industry** — they backed foundation models, chip hardware, space tech, quantum, robotics.

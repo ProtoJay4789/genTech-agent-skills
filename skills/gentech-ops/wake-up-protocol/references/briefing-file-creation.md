@@ -24,7 +24,7 @@ EOF
 The file must contain:
 - YAML header with identity metadata
 - Identity section: "WHO AM I?" with GenTech role description
-- Jordan's profile with location, job search, AI stack, business plan
+- <the user>'s profile with location, job search, AI stack, business plan
 - People & collaborators section
 - Two Gentechs architecture
 - Current milestones

@@ -21,7 +21,7 @@ metadata:
 - You are walking a seat's lane and need the questions, the recording rule, or the follow-up reads.
 - **Not for** a single department's internal verdict — that is the treasury's council, a different room.
 
-**Jordan, 2026-11-17:** *"Treasury has the council meeting. We could have the company meeting… The skill should be
+**<the user>, 2026-11-17:** *"Treasury has the council meeting. We could have the company meeting… The skill should be
 called The Company Meeting just to keep that professional name, and within inside the skill we'll list the details
 where self-reflect comes in."*
 
@@ -38,7 +38,7 @@ and the record. **Do not restate that skill here; load it.**
 
 ---
 
-## The operating model (Jordan's words, and they are the whole design)
+## The operating model (<the user>'s words, and they are the whole design)
 
 > *"At the end of the day, we're just a delegation layer, right? We only wanna interfere if we need to, like if an
 > agent goes down or something. But we hear what they say, and we give them feedback and the green light to add."*
@@ -54,7 +54,7 @@ green-lights.** HQ interferes only when:
 
 ## Intent 0 · SHARED FACTS — read `00-HQ/shared-facts.md` before answering anything
 
-**Jordan, 2026-11-17:** *"You guys may not have the latest update on everything. I may come here in GenTech HQ,
+**<the user>, 2026-11-17:** *"You guys may not have the latest update on everything. I may come here in GenTech HQ,
 tell you my work schedule, but that doesn't mean Arthur knows my work schedule, or Treasury knows."*
 
 **The gap: a fact told to HQ reaches ONE seat.** So **every meeting opens by reading the shared-facts file**, and
@@ -62,7 +62,7 @@ tell you my work schedule, but that doesn't mean Arthur knows my work schedule, 
 
 - **A seat that contradicts a row has found either a stale row or a real change.** Both are findings; neither is
   a mistake to be corrected.
-- **A seat that learned a fleet-wide fact from Jordan writes the row in the same turn it learned it.** The
+- **A seat that learned a fleet-wide fact from <the user> writes the row in the same turn it learned it.** The
   failure is never *"nobody wrote it down"* — it is *"everyone thought someone else did."*
 - **Facts change by UPDATE, never by append.** The log lives in the note that records the decision.
 
@@ -76,7 +76,7 @@ run produced four real faults and three usable instrument proposals from three s
 1. **DEPARTMENT — cron and instruments.** *Name ONE job not earning its slot, and the measurement that proves it.*
    Then: *one instrument you would build that nobody asked you for, with the test that would prove it works.*
 2. **STRATEGY — what is next in your lane, and what blocks it.** The blocker gets an owner tag
-   (`NEEDS-JORDAN` / `NEEDS-HOST` / `UPSTREAM` / `FIXABLE-NOW`), per `cron-improvement-audit`.
+   (`NEEDS-<the user>` / `NEEDS-HOST` / `UPSTREAM` / `FIXABLE-NOW`), per `cron-improvement-audit`.
 3. **OPEN — one thing you would build or change that nobody has asked you for.** *This is the intent that produces
    the ideas nobody thought to request.* **It is not optional and it is not last for being least.**
 
@@ -86,9 +86,9 @@ run produced four real faults and three usable instrument proposals from three s
 
 ---
 
-## The peer review — **the three-process idea Jordan brought from his job**
+## The peer review — **the three-process idea <the user> brought from his job**
 
-**Jordan, 2026-11-17:** *"At my job we have three different processes for checking quality, so when you guys speak
+**<the user>, 2026-11-17:** *"At my job we have three different processes for checking quality, so when you guys speak
 to each other about this stuff we no longer have a single point of failure."*
 
 ```
@@ -156,7 +156,7 @@ record must show all three separately: what the author claimed, what the peer ch
 **Why there and not HQ's own folder:** `11-Mess Hall/` is *considerations* — decisions waiting to be made.
 **The meeting turns it into a list of ideas rather than a pile of notes**, and the PA suite reads it.
 
-**The maintenance rule Jordan set — "once it gets old, it's out of here":**
+**The maintenance rule <the user> set — "once it gets old, it's out of here":**
 - **A new week is a NEW FILE.** Old weeks are read, never extended.
 - **A suggestion with no action for a month is either dropped or promoted to the build queue.** It does not
   accumulate.
@@ -167,7 +167,7 @@ record must show all three separately: what the author claimed, what the peer ch
 ## What the meeting does NOT do
 
 - **It does not change routing, swap models, or disable providers.** `fleet-self-reflection`: *"This skill
-  measures; Jordan decides."*
+  measures; <the user> decides."*
 - **It does not fix what it finds, in the same pass.** A meeting that edits its own subject cannot be reviewed.
   HQ green-lights; the owning seat acts.
 - **It does not speak when nothing happened.** A quiet week produces a file and **no message** — the Silence
@@ -212,8 +212,8 @@ STRATEGY     (per seat) next step · blocker · owner tag
 OPEN         (per seat) one idea nobody requested
 
 PEER REVIEW  proposal · reviewer · verdict (CHALLENGE/AGREE/UNMEASURABLE) · the counter-measurement
-GREEN LIGHTS approved / ask-Jordan / refused — with the one reason
-JORDAN'S     the things only he can do, each with its release condition
+GREEN LIGHTS approved / ask-<the user> / refused — with the one reason
+<the user>'S     the things only he can do, each with its release condition
 ```
 
 **Every line carries a number or an owner.** A meeting minute that says *"improve X"* is a wish with a timestamp.
@@ -269,7 +269,7 @@ with a shared file path.**
 
 ## The WALK — the part a meeting cannot do
 
-**Jordan, 2026-11-17, on Holman Plating (Dayton, Ohio):** *"The CEO would walk around and pretty much greet
+**<the user>, 2026-11-17, on Holman Plating (Dayton, Ohio):** *"The CEO would walk around and pretty much greet
 everybody and speak with everybody, and I thought that was amazing, something I wanna implement."*
 
 **A meeting collects reports. A walk GOES AND SEES.** The difference is not ceremony:
@@ -320,12 +320,12 @@ announces, or it will simply never happen.** A cron cannot walk. **The chair of 
 
 ### The Walk feeds the Meeting — the loop, and where it lives
 
-**The walk is not a competing ritual; it is the meeting's INPUT.** Jordan's correction, and it is the right shape:
+**The walk is not a competing ritual; it is the meeting's INPUT.** <the user>'s correction, and it is the right shape:
 *the CEO walks all week; the weekly meeting asks whether what was said on those walks is working.*
 
 ```
 WALK (unannounced, several per week)  ->  a durable log  ->  the daily PA suite  ->  COMPANY MEETING (weekly)
-   finds the file path                    the corpus        Jordan sees it daily     asks: did it move?
+   finds the file path                    the corpus        <the user> sees it daily     asks: did it move?
 ```
 
 - **The walk belongs to the PA suite, not to a cron.** It is something the chair does *while already talking to a

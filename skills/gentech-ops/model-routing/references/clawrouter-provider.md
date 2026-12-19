@@ -165,7 +165,7 @@ present in `channel_prompts:` (grep with `-F` because the `-100...` IDs parse as
 `grep -qF -- "<telegram-group-id>" config.yaml`). Restart the gateway once and every group is
 on the new provider.
 
-## Jordan's routing plan (as of Aug 7, 2026)
+## <the user>'s routing plan (as of Aug 7, 2026)
 - Ollama Cloud = **Kimi K2.7** for audits / heavier reasoning (targeted, keeps usage low).
 - ClawRouter = **free DeepSeek V4 Flash** for everything else ($0).
 - If Ollama can't run Kimi → ClawRouter **paid** Kimi (small top-up only when needed).

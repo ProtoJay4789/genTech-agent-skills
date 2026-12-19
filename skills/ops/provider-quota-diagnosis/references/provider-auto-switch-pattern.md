@@ -3,7 +3,7 @@
 Reusable pattern for automatically failing over between two LLM providers based on
 live usage, so the user never hits a dead provider mid-work. Built Aug 7, 2026.
 
-## Strategy (Jordan's directive)
+## Strategy (<the user>'s directive)
 - **Ollama Cloud = PRIMARY** — resets **weekly** (~7 days). Fresh tank every week.
 - **OpenCode Go = GAP-FILLER** — resets **monthly** (~30 days). Deep reserve.
 - Flip to OpenCode Go when Ollama weekly crosses ~90%; flip back when Ollama resets below ~20%.
@@ -31,7 +31,7 @@ Runs as a `no_agent=True` cron job (daily at 12:00) — silent when no switch ne
 - **The cron tool rejects absolute script paths** — it wants a bare filename resolved under
   `~/.hermes/scripts/`. Copy the script there and reference it by filename only.
 - **Gateway restart drops session context** — always run `context-save.py` first, and tell the
-  user to reply "continue" to resume from the bridge. This was Jordan's explicit concern.
+  user to reply "continue" to resume from the bridge. This was <the user>'s explicit concern.
 - **Both providers can be exhausted simultaneously** — if Ollama is high AND OpenCode Go is
   exhausted, there's no flip possible; report the gap and point at Nous Research as the rescue path.
 - **Model name format differs per provider** — Ollama uses bare names (`deepseek-v4-flash:0731`),

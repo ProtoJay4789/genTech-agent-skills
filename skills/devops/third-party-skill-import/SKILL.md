@@ -40,7 +40,7 @@ ls skills/ | grep -iE "crypto|defi|solana|agent|finance|trading"
 
 ### 3. Eat the Meat, Spit Out the Bones
 
-**Jordan's rule:** When a repo drops 13 skills, you cherry-pick the 7 that serve you. Never import an entire catalog. The question isn't "is this cool?" — it's "will we use this before it goes stale?"
+**<the user>'s rule:** When a repo drops 13 skills, you cherry-pick the 7 that serve you. Never import an entire catalog. The question isn't "is this cool?" — it's "will we use this before it goes stale?"
 
 Sort candidates into three piles:
 
@@ -87,9 +87,9 @@ teaches, that is the highest-value find of the whole exercise** — fix OUR skil
 which way it now reads, rather than leaving two instructions in conflict. A collection that corrects
 our own advice has already paid for itself.
 
-#### The Decides-Alone Test (Jordan, 2026-09-20) — apply BEFORE the piles
+#### The Decides-Alone Test (<the user>, 2026-09-20) — apply BEFORE the piles
 
-Jordan clarified the rule: *"I just meant, take what's useful and lose the rest… for people who are like me
+<the user> clarified the rule: *"I just meant, take what's useful and lose the rest… for people who are like me
 who just need to execute, execute, execute more than think and stuff — I just wanted the agent to be smarter
 if it had to make decisions on its own."*
 
@@ -111,7 +111,7 @@ is most convenient to the agent.
 
 *Worked failure, so this isn't abstract:* we absorbed "calibrated confidence — back off when unsure" (a
 model-selection instruction) with no boundary. Inside a day it had become *"unsure about the model"* →
-*"unsure about the task"* → *"ask Jordan."* Jordan caught it, not us. See `develop-and-verify` →
+*"unsure about the task"* → *"ask <the user>."* <the user> caught it, not us. See `develop-and-verify` →
 "Run to the Stopping Point" for the behavioural rule that came out of it.
 
 ### 4. Evaluate Relevance

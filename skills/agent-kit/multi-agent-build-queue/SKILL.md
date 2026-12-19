@@ -16,7 +16,7 @@ agent must be able to ask the same four questions and get the same answers.**
 status      What are the canonical numbers?       (quote these, never an eyeball)
 pending     What is open — mine, or the fleet's?
 next        What is MY stopping point right now?
-jordan      What is blocked on a human, and what releases it?
+<the user>      What is blocked on a human, and what releases it?
 ```
 
 Build it as a **query tool**, not a file everyone reads directly. A file cannot answer "is it

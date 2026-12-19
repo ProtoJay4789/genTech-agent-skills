@@ -84,7 +84,7 @@ This is the half that makes handoffs *verified*, not just *seen*:
      anything that changes the picture for the receiver
    - **`## ⏭️ What's next`** — the next step, even if it's on the other agent/human
    A return note with these three sections is the default. If any is empty,
-   write "None" — the structure stays. This is what lets Jordan (and any
+   write "None" — the structure stays. This is what lets <the user> (and any
    original sender) see the full hand-back at a glance.
 4. **Mark resolved + archive** only AFTER the work is verified.
 
@@ -100,7 +100,7 @@ Nightly/weekly maintenance:
 - Finds `*.md` notes NOT in `_archive/` and NOT marked resolved.
 - Emits a short, stable report of OPEN handoffs (or nothing if all clear).
 
-## Lifecycle states (so Jordan sees work in progress)
+## Lifecycle states (so <the user> sees work in progress)
 A handoff can carry three statuses the watcher surfaces:
 - `Status: open` — just dropped, not picked up yet → watcher lists under NEW.
 - `Status: in progress` (or `in route`, `picked up`, `working`, `active`,
@@ -111,7 +111,7 @@ A handoff can carry three statuses the watcher surfaces:
 ACK + START + REPORT is mandatory: when you pick up a handoff, (1) mark it
 `Status: in progress` in a dated `<you>-to-gentech/` return note and push,
 (2) start immediately, (3) report the first progress chunk or first blocker in
-the same return lane. Silence after pickup is a defect — Jordan must SEE work
+the same return lane. Silence after pickup is a defect — <the user> must SEE work
 in progress, not wonder if an agent started.
 
 ## STALLED watchdog (closes the "is anyone working?" blind spot)
@@ -122,7 +122,7 @@ note** in the reverse lane. It reports each stalled handoff ONCE, then stays
 silent until the agent returns or it's resolved.
 - If you see a 🆘 STALLED alert: **wake the agent** (the wake-trigger re-arms
   on their next cycle) or reassign. If the stall is actually waiting on
-  Jordan (funding, credentials, login), say so — the watchdog can't tell a
+  <the user> (funding, credentials, login), say so — the watchdog can't tell a
   stalled agent from a waiting-on-human handoff.
 
 ## STEP 3½ — AN ACK IS A VERDICT ON THE CLAIM, NOT A RECEIPT FOR THE MESSAGE
@@ -494,7 +494,7 @@ nothing.
   |---|---|---|
   | the VPS seats (same host) | the shared filesystem | ✅ yes — immediately |
   | Forge (desktop, separate machine) | Obsidian Sync / its own clone | ❌ no |
-  | humans (Jordan's Obsidian) | Obsidian Sync | ❌ no |
+  | humans (<the user>'s Obsidian) | Obsidian Sync | ❌ no |
 
   **Never report a quota error as a fleet-wide communication stop.** The opposite belief makes agents
   re-send work the reader already has, or declare a handoff undelivered while its bytes are sitting on

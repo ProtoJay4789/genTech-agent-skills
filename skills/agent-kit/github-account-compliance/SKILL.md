@@ -56,7 +56,7 @@ It does **not** count against the budget. Use it instead of `check_quota()` from
 
 3. **No ad-hoc repo creation. No mass forking.**
    Repo churn is GitHub's #1 flag trigger. Repo creation goes through the scheduler
-   (`github-rate-limit-scheduler`) or an explicit Jordan decision — never improvised mid-task.
+   (`github-rate-limit-scheduler`) or an explicit <the user> decision — never improvised mid-task.
 
 4. **Hard cap: ~30 API calls per task** (unless a written cap in the task says otherwise).
    Note the count when you're done. If the task needs more, batch/cache it or split it across cycles.
@@ -281,9 +281,9 @@ the ACCOUNT's total write shape, not one profile's).
 - A rejected push when local is AHEAD and nothing is incoming is usually this gate, NOT a
   conflict. Check `status` before assuming a rebase is needed.
 
-## The monthly recheck — measured, not assumed (Jordan, 2026-10-27)
+## The monthly recheck — measured, not assumed (<the user>, 2026-10-27)
 
-**Jordan, after the reinstatement:** *"let's go through the compliance and maybe we could update the
+**<the user>, after the reinstatement:** *"let's go through the compliance and maybe we could update the
 compliance to where we recheck it maybe once a month… I don't want to get banned again."*
 
 **Job `7a89d0a2fc79` — "GitHub Compliance monthly recheck (read-only)", `0 14 1 * *` (1st, 10am ET),

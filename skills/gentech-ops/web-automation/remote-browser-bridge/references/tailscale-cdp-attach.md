@@ -7,7 +7,7 @@
 
 ## Verified sequence
 
-### 1. PC-side (Jordan ran)
+### 1. PC-side (<the user> ran)
 ```powershell
 taskkill /IM brave.exe /F
 Start-Process "C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe" -ArgumentList '--remote-debugging-port=9222',"--user-data-dir=$env:USERPROFILE\gentech-brave-profile",'--no-first-run'
@@ -53,5 +53,5 @@ cdp('Browser.setWindowBounds', windowId=wid, bounds={'windowState':'maximized'})
 6. Multi-line PowerShell pasted via Telegram arrived truncated — switched to one-liners.
 
 ## Resume state
-- SoSoValue developer console (sosovalue.com/developer): Demo API key is free, self-serve. Login modal left open in automation tab. Pending: Jordan logs in → generate Demo key → submit full access form https://forms.gle/2nuJT2qNbUQsyyZy8.
+- SoSoValue developer console (sosovalue.com/developer): Demo API key is free, self-serve. Login modal left open in automation tab. Pending: <the user> logs in → generate Demo key → submit full access form https://forms.gle/2nuJT2qNbUQsyyZy8.
 - Ops doc: vault `00-HQ/brave-cdp-bridge-setup.md`. Hackathon state: `00-HQ/hackathon-tracker.md`.

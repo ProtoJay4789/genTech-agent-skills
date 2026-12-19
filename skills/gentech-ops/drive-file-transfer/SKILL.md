@@ -158,7 +158,7 @@ and concluding "no file API" is **wrong** — that mistake was made once already
 
 ### 🔍 THE STEP THAT WAS MISSING — check the source before concluding "it doesn't exist"
 
-**Jordan, 2026-09-14:** *"this only happened because I gave you the information for Composio,
+**<the user>, 2026-09-14:** *"this only happened because I gave you the information for Composio,
 but you didn't think — let me check out their GitHub first, let me look at their docs first
 before I do this, to make sure to verify everything is in order."*
 
@@ -257,7 +257,7 @@ record the result here rather than assuming it.
 
 ## Path B — rclone (bulk moves, e.g. multi-GB)
 
-Composio is for **files**; rclone is for **bulk**. Vanito's 4.4 GB handoff is a Path B job.
+Composio is for **files**; rclone is for **bulk**. <family-member>'s 4.4 GB handoff is a Path B job.
 The media migration is a Path B job too — a vault's worth of images and clips is bulk by definition.
 Secrets still never travel this way.
 
@@ -265,7 +265,7 @@ Secrets still never travel this way.
 
 | Folder | ID | Use |
 |---|---|---|
-| GenTech - Vanito Handoff | `1VMA6WRGqSwrbUZkh5x1ur5ujU32pO6Dz` | Vanito's frozen work before he switches out (Oct) |
+| GenTech - <family-member> Handoff | `1VMA6WRGqSwrbUZkh5x1ur5ujU32pO6Dz` | <family-member>'s frozen work before he switches out (Oct) |
 
 ## Open items — current status
 

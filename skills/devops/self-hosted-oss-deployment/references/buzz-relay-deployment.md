@@ -2,7 +2,7 @@
 
 **Repo:** github.com/block/buzz (15.3K⭐, Apache 2.0, Rust)
 **Image:** ghcr.io/block/buzz:latest
-**VPS:** 2.24.195.196, port 3003 (internal)
+**VPS:** <your-host>, port 3003 (internal)
 
 ## Status
 - ✅ Docker Compose running (Postgres 17 + Redis 7 + relay)

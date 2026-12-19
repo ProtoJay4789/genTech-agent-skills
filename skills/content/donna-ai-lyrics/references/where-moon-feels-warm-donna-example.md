@@ -2,9 +2,9 @@
 
 **Format:** Full Lyrics Format with voice tags `[MALE]` / `[FEMALE]` / `[DUET]`, scream section, and parenthetical tone cues.
 
-**When to use this format:** Vanito asks for "tags for vocals male or female" or "add scream tag or aggressive or soft tags."
+**When to use this format:** <family-member> asks for "tags for vocals male or female" or "add scream tag or aggressive or soft tags."
 
-**Key difference from `kimi-ga-hirotta-donna-example.md`:** That example uses Clean Tags (no voice tags — Donna handles it). This example uses Full Voice Tags because Vanito explicitly asked for vocal assignment.
+**Key difference from `kimi-ga-hirotta-donna-example.md`:** That example uses Clean Tags (no voice tags — Donna handles it). This example uses Full Voice Tags because <family-member> explicitly asked for vocal assignment.
 
 ---
 

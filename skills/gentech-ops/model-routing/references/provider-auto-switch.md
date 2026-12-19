@@ -1,8 +1,8 @@
 # Provider Auto-Switch — Ollama Cloud ⇄ OpenCode Go Failover
 
-Fully-automatic provider failover between the two subscriptions. Built Aug 7, 2026 per Jordan's directive. Script: `~/.hermes/scripts/provider-auto-switch.py` (also mirrored at `~/.hermes/profiles/gentech/scripts/`). Cron job `provider-auto-switch` runs daily at 12:00, `no_agent=True` (script-only, zero LLM cost).
+Fully-automatic provider failover between the two subscriptions. Built Aug 7, 2026 per <the user>'s directive. Script: `~/.hermes/scripts/provider-auto-switch.py` (also mirrored at `~/.hermes/profiles/gentech/scripts/`). Cron job `provider-auto-switch` runs daily at 12:00, `no_agent=True` (script-only, zero LLM cost).
 
-## Strategy (Jordan's cadence model)
+## Strategy (<the user>'s cadence model)
 - **Ollama Cloud = PRIMARY** — resets **weekly** (every 7 days). Fresh tank each week.
 - **OpenCode Go = GAP-FILLER** — resets **monthly** (~30 days). Deep reserve, dipped into only when Ollama's weekly tank runs dry mid-cycle.
 - The weekly-vs-monthly frequency difference is the whole trick: it naturally **desyncs** the two reset windows so one is always available. (They can temporarily align — e.g. both ~2 days out — but that's a one-time coincidence, not the pattern.)

@@ -390,7 +390,7 @@ Wed/Sat 10am → Social Media Engine drafts text → saved to vault
 ### Why Forge's Desktop
 
 Remotion renders via headless Chrome + ffmpeg. Our VPS can do it, but Forge's RTX 3070 is significantly faster. The 7pm cron on Forge's desktop means:
-- Rendering happens during Jordan's evening availability
+- Rendering happens during <the user>'s evening availability
 - GPU acceleration for faster encodes
 - No VPS resource contention
 
@@ -453,7 +453,7 @@ This maps to the `hackathon` skill's multi-hackathon submission pattern — buil
 Before publishing:
 1. Test-render a short clip to validate pipeline
 2. Review full render for: audio sync, framing quality, text readability, voiceover clarity
-3. Get Jordan's explicit approval before upload
+3. Get <the user>'s explicit approval before upload
 4. Write proper title, description, tags for YouTube SEO
 
 A half-baked demo hurts more than no demo. Quality over speed.

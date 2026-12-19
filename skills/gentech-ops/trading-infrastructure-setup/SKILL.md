@@ -211,7 +211,7 @@ The GenTech VPS has Hummingbot API + Condor live already:
 
 ### "Finish the build" blockers — what actually stops it from running/submitting
 1. **Condor has no `.env`** → no `TELEGRAM_TOKEN` → Condor can't start. This is the
-   #1 runtime blocker; only Jordan can create the bot token (BotFather).
+   #1 runtime blocker; only <the user> can create the bot token (BotFather).
 2. **Registration gate** — Agent Builders Cup is a limited-seat competition (10 seats,
    registration closes Aug 15). No submission can happen without registering at
    botcamp.xyz. Always check registration is done before "finishing" a build.
@@ -233,7 +233,7 @@ the builder keeps whatever's in the account at the end (up or down)."*
   (Meteora venue): ~0.057 SOL rent per Meteora slot, plus the strategy's
   `min_wallet_sol_reserve` (0.3 SOL) + Jupiter swap gas. **~$25-30 of SOL** on the Solana
   keypair is enough to make the agent deployable. The $800 trading capital is separate.
-- **Check the Solana keypair balance before asking Jordan to fund** — raw RPC
+- **Check the Solana keypair balance before asking <the user> to fund** — raw RPC
   `getBalance` + `getTokenAccountsByOwner` (USDC mint `EPjFWdd5...`). A keypair file
   existing does NOT mean it's funded; verify the actual SOL/USDC on-chain.
 
@@ -242,7 +242,7 @@ the builder keeps whatever's in the account at the end (up or down)."*
 The agent's default `agent_key: claude-acp:sonnet` requires the **Claude Code CLI**
 (`claude` binary), which is often NOT installed. Condor's pydantic-ai client supports any
 OpenAI-compatible endpoint, so you can point the agent at an existing subscription instead
-of asking Jordan for an OpenAI key.
+of asking <the user> for an OpenAI key.
 
 **Wiring:** set the run config to `agent_key: openai:<model>`, `model_base_url: <url>`,
 `api_key: <key>`. Condor resolves this through pydantic-ai's OpenAI-compatible path
@@ -276,7 +276,7 @@ should return nothing.
 
 ## Condor launch-readiness verification (Aug 6, 2026)
 
-Before asking Jordan to fund anything, prove the agent can actually launch. Boot-check
+Before asking <the user> to fund anything, prove the agent can actually launch. Boot-check
 pattern (no funds needed — catches wiring bugs):
 1. **Deps import** — `python3 -c "import condor, telegram, fastapi, solana"`.
 2. **Agents load** — `AgentStore().list_all()` shows all agents incl. `solana_dex_lp_expert`.
@@ -344,7 +344,7 @@ Filling the Botcamp form (botcamp.xyz → Dashboard → My Strategies → hyper-
 Forge is a desktop-only Telegram presence, not 24/7, so it can NOT run a live trading submission.
 **Gentech (VPS, 24/7) is the executor** — already wired to Hummingbot API (port 8002) + Condor. Do
 NOT go hunting for "Forge's old bot" for a trading competition; the VPS agent is the correct
-execution layer. (Aug 4, 2026: Jordan floated "use Forge's old bot" then corrected — Forge has no
+execution layer. (Aug 4, 2026: <the user> floated "use Forge's old bot" then corrected — Forge has no
 24/7 presence on the apps.)
 
 ## Missing references

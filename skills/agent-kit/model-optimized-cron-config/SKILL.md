@@ -1,6 +1,6 @@
 ---
 name: model-optimized-cron-config
-description: "Two-tier model routing for cron jobs. Jordan sets provider/model — never change routing without his say-so."
+description: "Two-tier model routing for cron jobs. <the user> sets provider/model — never change routing without his say-so."
 # ⚠️ The model NAMES in the examples below are historical (Jul 2026: GLM-5.2 + DS V4 Flash).
 # Measured current state 2026-10-31: default = deepseek-v4.1-flash (opencode-go);
 # auxiliary/vision PINNED = glm-5.3-flash (same provider — the standing rule). Read the live
@@ -46,7 +46,7 @@ Gentech (VPS) and Forge (Desktop) use the same model stack through different gat
 - **Build/Audit Layer**: Use GLM-5.2 via OpenCode Go (Gentech) or Ollama Cloud (Forge) for creating cron jobs and auditing results (high-value, occasional)
 - **Run Layer**: Use DeepSeek V4 Flash via OpenCode Go (Gentech) or Ollama Cloud (Forge) for routine cron execution (cost-efficient)
 
-**⚠️ Provider/model routing is set by Jordan. Do NOT change routing without his explicit say-so. Jordan announces changes — don't switch without confirmation.**
+**⚠️ Provider/model routing is set by <the user>. Do NOT change routing without his explicit say-so. <the user> announces changes — don't switch without confirmation.**
 
 **Fallback chain:** If OpenCode Go is down, fail over to Nous Research. No other fallbacks configured.
 

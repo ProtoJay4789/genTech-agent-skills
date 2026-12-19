@@ -86,7 +86,7 @@ delete — check whether a delete path exists *before* you create, not after.
 - **Deferred activation.** The key is issued INERT (`state: pending`). Only a redeemed token
   flips it to `verified`. A script that invents an address gets a key that returns 403.
 - **One identity, one live key.** Case-insensitive and whitespace-trimmed duplicate check —
-  `Jordan@x.com` and `jordan@x.com` are one person. A *revoked* key must not block a re-signup.
+  `<the user>@x.com` and `<the user>@x.com` are one person. A *revoked* key must not block a re-signup.
 - **The plaintext is handed over at verification, not at signup.** This alone defeats bulk
   scripting, even before any mail is sent.
 - **If the mail cannot be sent, REVOKE the key.** A key nobody was told about must not be usable.

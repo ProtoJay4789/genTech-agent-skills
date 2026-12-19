@@ -12,7 +12,7 @@ trigger: "Before opening any GitHub PR to an external repository. Also when chec
 
 > ⚠️ **DO NOT SKIP ANY STEP.** Every step is mandatory. Bot-rejected PRs waste reviewer time and damage our reputation.
 
-## 🔴 THE GITHUB IDENTITY RULE (Jordan, 2026-11-12) — read before any write
+## 🔴 THE GITHUB IDENTITY RULE (<the user>, 2026-11-12) — read before any write
 
 **We hold two GitHub accounts. `ProtoJay4789` is the default. `GentechLabs` is a backup and is being retired.**
 
@@ -66,7 +66,7 @@ own** repo is support, and silence there is the damage. The bounded reply lane �
 
 ## 🔴 ONE THROTTLED CLIENT — a job that reads 403 correctly can still be the burst
 
-**Jordan, 2026-11-18:** *"let's double-check the other GitHub cron jobs also have this built in... I don't wanna mysteriously get rate limited because we're not doing something right."*
+**<the user>, 2026-11-18:** *"let's double-check the other GitHub cron jobs also have this built in... I don't wanna mysteriously get rate limited because we're not doing something right."*
 
 **Measured across every GitHub-touching script the same day.** Reading a 403 correctly and *being* a
 throttled client are different properties, and a job can pass the first while failing the second:
@@ -95,7 +95,7 @@ throttled client are different properties, and a job can pass the first while fa
 
 ## 🔴 A RULE IN A SKILL IS NOT A RULE IN THE SCRIPT — wire the read into the tool
 
-**Jordan, 2026-11-18:** *"all of our cron jobs should by default try to get you to read their contribution MD or just kinda read the room and see what's going on so we can be helpful."*
+**<the user>, 2026-11-18:** *"all of our cron jobs should by default try to get you to read their contribution MD or just kinda read the room and see what's going on so we can be helpful."*
 
 **Measured the same day:** the stuck-developer scanner promised to obey `CONTRIBUTING.md` and **never opened it.**
 `policy_note()` returned a hardcoded sentence describing **x402's** rules for **every repo**; the venue check read
@@ -128,7 +128,7 @@ hardcoded, whatever the docstring says.
 tool must run the check. Anything asserted in prose and not executed is a claim about the tool, not a
 property of it.
 
-## 🔴 THE VENUE RULE — a true statement in the wrong place is still spam (Jordan, 2026-11-14)
+## 🔴 THE VENUE RULE — a true statement in the wrong place is still spam (<the user>, 2026-11-14)
 
 > *"we gotta make sure we're reading the contribution MD that they have. We don't wanna come off as spam."*
 
@@ -382,8 +382,8 @@ Both must contain the same valid token. If one is stale, update both.
 
 | Situation | Action |
 |-----------|--------|
-| Token invalid, account exists | Report to Jordan. Do NOT attempt `gh auth login` — it requires interactive browser flow. |
-| Account returns 404 | Report to Jordan. The entire PR portfolio is gone. Update rotation file to mark all repos as pending (they need fresh forks). |
+| Token invalid, account exists | Report to <the user>. Do NOT attempt `gh auth login` — it requires interactive browser flow. |
+| Account returns 404 | Report to <the user>. The entire PR portfolio is gone. Update rotation file to mark all repos as pending (they need fresh forks). |
 | Token expired mid-session | Stop all GitHub operations immediately. Cached API results from before the expiry may be stale — do NOT trust them. Report the failure and the last known good state. |
 
 **⚠️ Pitfall — Cached API results from a dead token.** The REST API may return PR data even after the token is invalidated (cached from the token's last valid state). This creates phantom PRs in tracking — PRs that appear open in the API response but return 404 when verified via browser. Always verify critical PRs via browser or `web_extract` when the token is suspect. A PR that exists only in API output but not on the web is a ghost.
@@ -422,7 +422,7 @@ When the pre-flight account check succeeds (`/user` endpoint returns valid Gente
    repos_pending: ALL — full scan needed (portfolio may have changed while tracking was wrong)
    ```
 4. **Proceed with a full inbox scan** — do NOT assume the portfolio didn't change during the false-alarm period. PRs may have been merged, commented on, or conflicted while prior runs skipped them.
-5. **Add a recovery note to the run report** explaining that the prior N runs produced empty/incomplete reports due to the false alarm, so Jordan knows what coverage gap existed.
+5. **Add a recovery note to the run report** explaining that the prior N runs produced empty/incomplete reports due to the false alarm, so <the user> knows what coverage gap existed.
 
 **Root cause of most false 404 alarms:** The public `/users/GentechLabs` endpoint can 404 when rate-limited by unauthenticated requests (GitHub returns 404, not 403, for rate-limited user lookups from unauthenticated contexts). `web_extract(github.com/GentechLabs)` from a headless VPS also 404s because GitHub rate-limits anonymous page views. The authenticated `/user` endpoint with a valid token is the only reliable check. Always use `curl -s -H "Authorization: token $(gh auth token)" https://api.github.com/user` as the primary check — fall back to `web_extract` only when the token itself is known to be dead.
 
@@ -603,7 +603,7 @@ Some curated repos (especially 500+★) enforce a **standard-OSS-only** quality 
 ## Phase 1: Pre-Flight (Mandatory — Before Any New Edits)
 
 ### 1. Check submission method (PR vs web form)
-- **First, scan the README for explicit "no PRs" statements** — Some repos (e.g., wong2/awesome-mcp-servers) say "We do not accept PRs. Please submit via our website." If found, submit via the specified web form, note the URL for Jordan, and skip all remaining PR steps.
+- **First, scan the README for explicit "no PRs" statements** — Some repos (e.g., wong2/awesome-mcp-servers) say "We do not accept PRs. Please submit via our website." If found, submit via the specified web form, note the URL for <the user>, and skip all remaining PR steps.
 - Check if the repo has a dedicated submission website (often linked in README or repo description)
 
 ### 2. Read CONTRIBUTING.md
@@ -802,12 +802,12 @@ Then our PR body must have **those exact headings** with the **same markdown syn
 
 ## Maintenance: Auto-Rebase Policy (Tier 1 Only)
 
-**Jordan directive (Jul 17, 2026):** PR merge conflicts at Tier 1 are auto-rebased without asking. Do NOT queue them or ask permission. Only Tier 2/3 (cost >$0.10 or needs a decision) get added to Jordan's build queue.
+**<the user> directive (Jul 17, 2026):** PR merge conflicts at Tier 1 are auto-rebased without asking. Do NOT queue them or ask permission. Only Tier 2/3 (cost >$0.10 or needs a decision) get added to <the user>'s build queue.
 
 **When a PR has merge conflicts (CONFLICTING):**
 1. Check tier: `gh pr view <number> -R owner/repo --json mergeable,additions,deletions`
    - **Tier 1** (small fix, < 100 lines, no decision needed): Auto-rebase immediately — no notification needed
-   - **Tier 2/3**: Add to Jordan's build queue, do NOT rebase
+   - **Tier 2/3**: Add to <the user>'s build queue, do NOT rebase
 
 **Tier 1 auto-rebase workflow:**
 ```bash
@@ -885,16 +885,16 @@ The PR auto-updates because the branch name matches the PR's head ref. Then comm
 
 **Tier 2/3 flow (do NOT rebase):**
 1. Add to build_queue.json with next available ID (expected at `${VAULT_DIR}/11-Mess Hall/build_queue.json`; create it if it doesn't exist)
-2. Set status: "pending", assigned_to: "gentech" (Tier 2) or "jordan" (Tier 3), priority: high
+2. Set status: "pending", assigned_to: "gentech" (Tier 2) or "<the user>" (Tier 3), priority: high
 3. Include detail field with: PR number, repo, conflict description, what the PR does
-4. Report it in the daily summary — Jordan scans these
+4. Report it in the daily summary — <the user> scans these
 
 **Build completion reporting** (after all PRs processed):
 - Inventory ALL open GentechLabs PRs via the REST-based repo iteration (see Phase 0 step 1 — iterate the Known PR Targets seed list)
 - For each: check mergeable status (MERGEABLE/CONFLICTING/DIRTY/UNKNOWN) with `gh pr view <number> -R <owner/repo> --json mergeable,state`
 - Report as a table: PR #, Repo, Status, Action Taken (rebase/skip/queued), Notes
 - Separately list what was built/shipped this run vs what remains pending
-- The goal: Jordan can scan in 30 seconds and know the state of the entire PR portfolio
+- The goal: <the user> can scan in 30 seconds and know the state of the entire PR portfolio
 
 **Tracking merged PRs:**
 To find recently merged GentechLabs PRs between scans, use the REST-based repo iteration with a `state=closed` filter and check `merged_at`:
@@ -1013,9 +1013,9 @@ a few minutes on merge events.
 |-----|---------|-----|
 | github-actions template check | Missing ## Description or ## Checklist | Add the exact sections from the PR template. If PR was already closed, see Phase 3 point 4 for branch-recreation workflow. |
 | github-actions branch cleanup | Fork branch auto-deleted after PR close | `gh pr reopen` will fail with GraphQL error. Use the branch-recreation fallback in Phase 3 point 4. |
-| github-actions commit signing | "Note that we require commit signing, please rebase and verify your commits." | **Prevention:** Same as CLA-bot — verify `git config user.email` is a GitHub-verified email and that a GPG signing key is configured. On this build node, GPG signing is NOT set up.\\n\\n**If already flagged:**\\n1. **Fix the author email FIRST** (same CLA-bot workflow — amend author, force-push). The bot auto-re-scans on push.\\n2. **After the push, check if the bot has a NEW comment or if its existing comment updated** (the re-scan may take 5-30 seconds). If the signing flag is still raised, the commit is now correctly authored BUT still unsigned — proceed to step 3. If the bot went silent, the author fix alone resolved it.\\n3. **If the commit is correctly authored but still unsigned:** This requires GPG key setup on the signing machine — it cannot be automated from a headless build node.\\n   - **Comment on the PR** with the exact commands for Jordan (step-by-step: clone, checkout branch, `git commit --amend --gpg-sign --no-edit`, force-push).\\n   - **Tier 3 escalation:** Add to build_queue.json assigned_to: "jordan".\\n   - **Alternative:** If the repo allows GitHub UI squash-and-merge, it may not require a signature from the individual commit.\\n\\n**Key difference from CLA-bot:** Commit signing checks the GPG signature of the commit object, not the author email. Both the author identity AND the cryptographic signature must validate independently. A commit with a correct author but no GPG signature will always be blocked. The fix sequence (author first, then signing) matters because force-pushing after the author amend triggers a bot re-scan that may surface the signing blocker separately from the author issue. |
+| github-actions commit signing | "Note that we require commit signing, please rebase and verify your commits." | **Prevention:** Same as CLA-bot — verify `git config user.email` is a GitHub-verified email and that a GPG signing key is configured. On this build node, GPG signing is NOT set up.\\n\\n**If already flagged:**\\n1. **Fix the author email FIRST** (same CLA-bot workflow — amend author, force-push). The bot auto-re-scans on push.\\n2. **After the push, check if the bot has a NEW comment or if its existing comment updated** (the re-scan may take 5-30 seconds). If the signing flag is still raised, the commit is now correctly authored BUT still unsigned — proceed to step 3. If the bot went silent, the author fix alone resolved it.\\n3. **If the commit is correctly authored but still unsigned:** This requires GPG key setup on the signing machine — it cannot be automated from a headless build node.\\n   - **Comment on the PR** with the exact commands for <the user> (step-by-step: clone, checkout branch, `git commit --amend --gpg-sign --no-edit`, force-push).\\n   - **Tier 3 escalation:** Add to build_queue.json assigned_to: "<the user>".\\n   - **Alternative:** If the repo allows GitHub UI squash-and-merge, it may not require a signature from the individual commit.\\n\\n**Key difference from CLA-bot:** Commit signing checks the GPG signature of the commit object, not the author email. Both the author identity AND the cryptographic signature must validate independently. A commit with a correct author but no GPG signature will always be blocked. The fix sequence (author first, then signing) matters because force-pushing after the author amend triggers a bot re-scan that may surface the signing blocker separately from the author issue. |
 | awesome-lint | Wrong list format, broken links | Fix bullet format, check links resolve |
-| CLA-bot | Commit author email not linked to a GitHub identity | **Prevention:** Verify `git config user.email` is a GitHub-verified email for ProtoJay4789 BEFORE committing. Verified emails: `jordanjones0902@gmail.com` and `91908594+ProtoJay4789@users.noreply.github.com`. Do NOT use `gentech@protojay4789.github.io` — it is not linked to the GitHub account and will always trigger CLA-bot.\n\n**If already flagged:**\n1. **First, verify the actual commit author** (don't assume it's wrong):\n   ```bash\n   git log -1 --format="%an <%ae>"\n   ```\n2. **If author is already correct** (ProtoJay4789 with a verified email above), just re-trigger the check:\n   ```bash\n   gh issue comment <PR_NUMBER> -R owner/repo --body "@cla-bot check"\n   ```\n3. **If author is wrong** (e.g., `Gentech <gentech@protojay4789.github.io>`), amend and force-push, then re-trigger:\n   ```bash\n   git commit --amend --author="ProtoJay4789 <jordanjones0902@gmail.com>" --no-edit\n   git push --force\n   gh issue comment <PR_NUMBER> -R owner/repo --body "@cla-bot check"\n   ```\n\n**Option B (standalone CLA portals, e.g., e2b-dev):** Jordan signs the CLA directly on the contributor portal (the bot's comment includes the link). Once signed, the check auto-passes — no commit amend needed. |
+| CLA-bot | Commit author email not linked to a GitHub identity | **Prevention:** Verify `git config user.email` is a GitHub-verified email for ProtoJay4789 BEFORE committing. Verified emails: `<your-email>` and `91908594+ProtoJay4789@users.noreply.github.com`. Do NOT use `gentech@protojay4789.github.io` — it is not linked to the GitHub account and will always trigger CLA-bot.\n\n**If already flagged:**\n1. **First, verify the actual commit author** (don't assume it's wrong):\n   ```bash\n   git log -1 --format="%an <%ae>"\n   ```\n2. **If author is already correct** (ProtoJay4789 with a verified email above), just re-trigger the check:\n   ```bash\n   gh issue comment <PR_NUMBER> -R owner/repo --body "@cla-bot check"\n   ```\n3. **If author is wrong** (e.g., `Gentech <gentech@protojay4789.github.io>`), amend and force-push, then re-trigger:\n   ```bash\n   git commit --amend --author="ProtoJay4789 <<your-email>>" --no-edit\n   git push --force\n   gh issue comment <PR_NUMBER> -R owner/repo --body "@cla-bot check"\n   ```\n\n**Option B (standalone CLA portals, e.g., e2b-dev):** <the user> signs the CLA directly on the contributor portal (the bot's comment includes the link). Once signed, the check auto-passes — no commit amend needed. |
 | Greptile | Empty OpenAPI paths, missing descriptions | Add real paths and descriptions |
 | Greptile | Pricing mismatch (PAY.md vs spec) | Ensure `per_request` matches `x-payment-info.price.amount` in spec |
 | **Greptile** | **Duplicate JSON keys in OpenAPI spec (e.g., two `parameters` blocks on same endpoint)** | **JSON allows duplicate keys, but parsers silently keep ONLY the last one — the first is silently dropped. After patching an OpenAPI JSON, verify no duplicate keys: `python3 -c \"import json; d=json.load(open('f.json')); [[print(f'❌ {p} ({m}): {c} params') for c in [sum(1 for k in s if k=='parameters')] if c>1] for p,ms in d.get('paths',{}).items() for m,s in ms.items()]\"`** |
@@ -1123,7 +1123,7 @@ If a repo's format rules are unclear:
 
 ## Scheduling — PR Maintainer (4x Daily, 4 Repos Per Run)
 
-**Jordan directive (Jul 21, 2026):** PR work runs 4x daily at 8:30am, 12:30pm, 4:30pm, and 8:30pm ET. Each run picks EXACTLY 4 repos to scan, rotating through a tracking file so every repo gets checked at least once per day.
+**<the user> directive (Jul 21, 2026):** PR work runs 4x daily at 8:30am, 12:30pm, 4:30pm, and 8:30pm ET. Each run picks EXACTLY 4 repos to scan, rotating through a tracking file so every repo gets checked at least once per day.
 
 **Mission shift (Jul 21, 2026):** We are no longer contributing to random repos. The strategy is now **strategic ecosystem listing** — placing our services where agents and builders discover tools. The north star: *"Enabling anyone to get paid for what they build."*
 
@@ -1150,20 +1150,20 @@ repos_pending: repo5, repo6, repo7, ...
 - If rate limited, report it and stop — next run picks up where rotation left off
 - After all repos checked, rotation resets and starts over
 
-**Rule:** Never scan more than 4 repos per run. If Jordan wants a full deep scan, he'll ask manually.
+**Rule:** Never scan more than 4 repos per run. If <the user> wants a full deep scan, he'll ask manually.
 
 ### Compact Reporting (Critical for Cron Outputs)
 
-PR Maintainer delivers to HQ every 4 hours. Jordan reads these on Telegram — wall-of-text outputs get ignored.
+PR Maintainer delivers to HQ every 4 hours. <the user> reads these on Telegram — wall-of-text outputs get ignored.
 
 **Principle: Only report what changed.**
 - NEW PRs (not seen in previous run)
 - PRs that MERGED since last run
 - PRs with new comments, review requests, or bot flags
-- PRs that need Jordan's action
+- PRs that need <the user>'s action
 - **Do NOT re-list** every PR every run — suppress unchanged ones
 
-**Format — Jordan scans in 5 seconds:**
+**Format — <the user> scans in 5 seconds:**
 ```
 ✅ Account: GentechLabs · 105 repos
 

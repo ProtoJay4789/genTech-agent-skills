@@ -1,6 +1,6 @@
 # Provider Pricing Comparison — July 6, 2026
 
-## Actual Provider Costs (from Jordan)
+## Actual Provider Costs (from <the user>)
 
 | Provider | Monthly Cost | Models Available | Quality |
 |----------|--------------|------------------|---------|

@@ -56,7 +56,7 @@ ffmpeg -y -i input.mp3 \
 ## Example Output
 
 ```
-📰 PATCH NOTES — Jordan's Game Intelligence
+📰 PATCH NOTES — <the user>'s Game Intelligence
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 🎮 Path of Exile 2 — NEW UPDATE
@@ -76,4 +76,4 @@ ffmpeg -y -i input.mp3 \
 3. Voice delivery system reads them aloud
 4. User receives voice message in Telegram
 
-**Jordan's vision:** "You can't ignore the man when he's talking and you're going to have a good time listening to him."
+**<the user>'s vision:** "You can't ignore the man when he's talking and you're going to have a good time listening to him."

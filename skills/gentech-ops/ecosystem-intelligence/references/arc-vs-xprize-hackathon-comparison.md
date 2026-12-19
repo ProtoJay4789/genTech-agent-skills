@@ -7,7 +7,7 @@
 - **Deadline:** Aug 9, 2026 (final submission) — 6 days from Jul 27
 - **Requirements:** Working prototype on Arc, 3-min video, public repo, deck
 - **Our fit:** Port x402 to Arc L1, use Circle's Agent Stack. Modular stack makes this config changes, not rewrites.
-- **Status:** Jordan registered, 6 days remaining
+- **Status:** <the user> registered, 6 days remaining
 
 ## Circle $50K Agentic Payments Prize (Build with Gemini XPRIZE)
 - **Prize:** $50K (part of $2M total, $500K grand prize)
@@ -20,7 +20,7 @@
   - Show real users and real revenue with evidence
   - GitHub repo, ≤3-min demo video, 500-1000 word narrative
 - **Our fit:** Already have everything — x402 gateway, ERC-8004, AgentEscrow, Agent Credit Score. Just need to add one Gemini API call + one Google Cloud product.
-- **Status:** Not yet registered. Jordan needs to register at xprize.devpost.com
+- **Status:** Not yet registered. <the user> needs to register at xprize.devpost.com
 
 ## Key Differences
 

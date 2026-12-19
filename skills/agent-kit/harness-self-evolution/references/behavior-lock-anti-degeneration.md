@@ -2,7 +2,7 @@
 
 **Class:** Harness cron agents (Evolution, Critic, Verifier, Gardener) degenerating into greetings on cheap/free models.
 
-**Symptom:** Cron delivers "Sure thing, Jordan. How can I help you today?" instead of executing the evolution loop. Wastes every cycle. The pipeline may still dispatch (execution-loop.sh runs), but the agent's chat response is noise.
+**Symptom:** Cron delivers "Sure thing, <the user>. How can I help you today?" instead of executing the evolution loop. Wastes every cycle. The pipeline may still dispatch (execution-loop.sh runs), but the agent's chat response is noise.
 
 **Root cause:** Cheap models (DeepSeek V4 Flash free tier) sometimes ignore elaborate multi-step prompts and fall back to default assistant behavior (greeting). This is a prompt-compliance failure, not a mechanical failure.
 

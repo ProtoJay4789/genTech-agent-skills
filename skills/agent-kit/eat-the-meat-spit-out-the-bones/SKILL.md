@@ -5,7 +5,7 @@ description: "Use when processing an archive, backup or handed artifact."
 
 # Eat the meat, spit out the bones
 
-**Jordan's rule, 2026-11-02:** *"Whenever we have some type of archive or something like that, let's go
+**<the user>'s rule, 2026-11-02:** *"Whenever we have some type of archive or something like that, let's go
 through it… we just wanna take the stuff we need and get rid of the stuff we don't, so that way we
 always stay trim."*
 

@@ -202,7 +202,7 @@ otherwise pass a status sweep.
 request per path, and identical byte counts across unrelated documents is proof they are the same document:
 
 ```bash
-for p in /jordan.html /vanito.html /hub.html /DeFi/data.json; do
+for p in /<the user>.html /<family-member>.html /hub.html /DeFi/data.json; do
   curl -s -o /dev/null -w "$p %{http_code} %{content_type} %{size_download}\n" --max-time 10 "$SITE$p"
 done
 ```

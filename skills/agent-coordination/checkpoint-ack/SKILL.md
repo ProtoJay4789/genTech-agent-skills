@@ -30,9 +30,9 @@ what order, when a restart may proceed — lives in the `safe-update-restart` ru
 - Sibling doctrine: the dispatcher side is `safe-update-restart` (checkpoint handoff + ACK gate). Handoff
   mechanics and return lanes: `handoff-mesh`.
 
-## RULE ONE: FINISH → LOG → VERIFY → *then* ACK  (Jordan, 2026-10-17)
+## RULE ONE: FINISH → LOG → VERIFY → *then* ACK  (<the user>, 2026-10-17)
 
-**An ACK is not a promise to save; it is a claim that there is nothing left to come back to.** Jordan's
+**An ACK is not a promise to save; it is a claim that there is nothing left to come back to.** <the user>'s
 words: *"we want to make sure that there's nothing left behind, you know, nothing pending that we have to
 come back to before we restart."*
 

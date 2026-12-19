@@ -26,4 +26,4 @@ All GenTech cron scripts should import from this shared module rather than defin
 - Any future cron scripts
 
 ## Why Shared?
-Jordan's directive: "all cron jobs should be silent overnight." Having one source of truth for quiet hours prevents drift between scripts. If the quiet window changes, update one file, not ten.
+<the user>'s directive: "all cron jobs should be silent overnight." Having one source of truth for quiet hours prevents drift between scripts. If the quiet window changes, update one file, not ten.

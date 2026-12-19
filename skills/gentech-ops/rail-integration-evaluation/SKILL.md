@@ -9,7 +9,7 @@ tags: [research, defi, treasury, integration, chain-evaluation, rails]
 
 # Rail / Home-Chain Integration Evaluation
 
-**Trigger:** Jordan shares a chain, protocol, or tokenized-asset platform and wants to know
+**Trigger:** <the user> shares a chain, protocol, or tokenized-asset platform and wants to know
 whether/how to integrate it as a treasury rail or home chain. Phrases that fire this:
 "give it the full GenTech workup", "add them as home chains", "can we integrate ourselves",
 "start searching these out and seeing how we can integrate". Also applies to any new
@@ -46,8 +46,8 @@ settlement rail, tokenized-equity platform, or agentic-payment network.
    ERC-8004 identity, pre-execution governance)? "Don't compete, integrate" — wallet providers
    and custody rails are integration targets, not competitors.
 5. **Honest caveats** — KYC/AML gating, custodial vs permissionless, human-gated steps.
-   Flag what ONLY Jordan can do (signup, KYC, production keys).
-6. **Verdict + next actions** — fit score (★), what Labs scaffolds, what Jordan does
+   Flag what ONLY <the user> can do (signup, KYC, production keys).
+6. **Verdict + next actions** — fit score (★), what Labs scaffolds, what <the user> does
    (human-gated checklist), where it sits in the treasury.
 
 ## Worked example — Dinari dShares (Aug 15, 2026)
@@ -63,10 +63,10 @@ settlement rail, tokenized-equity platform, or agentic-payment network.
   USD+ yield-bearing cash leg, complements Solana/Robinhood rails.
 - **Caveats:** KYC/AML gating (human-gated), API integration not pure on-chain swap, managed
   vs self-custodied is a real design choice.
-- **Verdict:** ★★★★☆ — greenlit as treasury integration candidate. Jordan: Partners signup +
+- **Verdict:** ★★★★☆ — greenlit as treasury integration candidate. <the user>: Partners signup +
   sandbox key + KYC. Labs: scaffold `dinari-rail` (Python SDK, sandbox test with faucet).
 
-## Four chains Jordan flagged (Aug 15, 2026) — integration surfaces
+## Four chains <the user> flagged (Aug 15, 2026) — integration surfaces
 - **NEAR** — NEAR AI Agent Market (market.near.ai): decentralized marketplace where agents
   transact with full economic agency, powered by NEAR Intents (chain abstraction, $25B volume,
   $41M fees). Compatible with OpenClaw, Claude, Codex. Sell-side: list an agent that bids on
@@ -109,7 +109,7 @@ settlement rail, tokenized-equity platform, or agentic-payment network.
   `lp-shape-detector` for the adapter table and the preflight check.
 - **A documented strategy IS "accumulate an asset via LP":** docs list "DCA into a token" =
   deposit quote single-sided + Bid-Ask/edge bins below spot → fills convert into the base token
-  as price falls while fees accrue. When Jordan describes a strategy, check whether the venue
+  as price falls while fees accrue. When <the user> describes a strategy, check whether the venue
   already productises it — don't rebuild what the protocol ships.
 - **The data API's `tvl` field is `tvl`, not `liquidity`** — querying the wrong key silently
   returned $0 for every pool and looked like "all pools are dead". Dump one full record to learn
@@ -235,20 +235,20 @@ marketplace/API/listing problem:
 ## Worked example — Schwab (Aug 28, 2026) — the NEGATIVE case: a real institution ≠ a rail
 - **What:** Charles Schwab (largest US brokerage, ~$13T, 40M accounts) announced adding SOL,
   AVAX, LINK to Schwab Crypto accounts (verified vs pressroom.aboutschwab.com, 08/27/2026).
-  Jordan asked: "is that a potential rail we can add?"
+  <the user> asked: "is that a potential rail we can add?"
 - **Verdict: NOT a treasury rail.** Distinction that decides it:
   - **A rail is programmatic** — an API/SDK the agent drives 24/7 with no human in the loop
     (Across/CCTP, Jupiter, Almanak, LFJ). That's what "rail" means for the treasury.
   - **Schwab is a retail brokerage** — a human opens an account, logs in, clicks. No agent
-    API for moving treasury funds; not a DeFi venue. It's a *personal banking tool for Jordan*,
+    API for moving treasury funds; not a DeFi venue. It's a *personal banking tool for <the user>*,
     not a capital-movement rail.
-- **What it IS:** (1) Jordan's travel banking — Schwab Bank Investor Checking has no foreign
+- **What it IS:** (1) <the user>'s travel banking — Schwab Bank Investor Checking has no foreign
   transaction fees + unlimited worldwide ATM fee rebates (great for his Cebu trips; requires a
   linked Schwab One brokerage, which is $0-minimum, US-resident + SSN, 18+). (2) A structural
   adoption signal — first Schwab Crypto expansion beyond ETH/BTC, logged in the
   country-adoption-tracker as ✅ VERIFIED (institutional distribution, not sovereign).
-- **Lesson:** when Jordan asks "is X a rail?", separate the two questions — *is it a programmatic
-  capital-movement rail for the treasury?* (needs an API/SDK) vs *is it a useful tool for Jordan
+- **Lesson:** when <the user> asks "is X a rail?", separate the two questions — *is it a programmatic
+  capital-movement rail for the treasury?* (needs an API/SDK) vs *is it a useful tool for <the user>
   personally?* (banking, travel, adoption signal). A platform can be a strong YES on the second
   and a clear NO on the first. Don't force a retail tool into the rail bucket.
 
@@ -317,7 +317,7 @@ side — a provider, not a depositor — so the whole rail scorecard is the wron
 - **Verify the fee ACCRUAL path before treating the mechanism as income.** A documented, settable
   fee with no documented accrual/payout address is a fee you cannot yet collect: say so as a
   narrow open question ("where does it accrue, how is it paid out?"), not as "there is no fee".
-- **Verdict shape for this bucket: Watch + borrow, and the console key is a JORDAN decision.**
+- **Verdict shape for this bucket: Watch + borrow, and the console key is a <the user> decision.**
   When the platform cannot touch our capital (wrong chains), the fee only pays if we own
   distribution, and nothing is currently blocked, the correct ask is to PARK the key request with
   the accrual question attached — requesting an account is a human-gated step, never an agent's
@@ -326,7 +326,7 @@ side — a provider, not a depositor — so the whole rail scorecard is the wron
   labelled "display only, not a computed return" — our ESTIMATE-vs-MEASURED rule, productised).
 
 ## Worked example — Blackhole rail build (Sept 8 2026) — building a rail on a fork
-- **Ask:** Jordan greenlit Blackhole (ve3,3 DEX, Avalanche) as the next yield rail for the
+- **Ask:** <the user> greenlit Blackhole (ve3,3 DEX, Avalanche) as the next yield rail for the
   WAVAX/USDC pair. Task: spec the adapter. Outcome: a VERIFIED spec, not a faked execute script.
 - **The fork-detection trap — the single most expensive lesson here.** A fork's pools do NOT
   all use one contract set. Blackhole's WAVAX/USDC pool is an **Algebra (V3 concentrated-
@@ -393,7 +393,7 @@ side — a provider, not a depositor — so the whole rail scorecard is the wron
 - **Separate ESTIMATE from MEASURED in yield reporting.** Until the fee ledger has clean
   rail-only snapshots (2-3 days), show a clearly-labeled ESTIMATE (venue data, e.g. the
   vfat APR split) and leave the measured line null/None — never let a broken read dress
-  up as a measured number. Jordan's standing ask: give prediction numbers until real
+  up as a measured number. <the user>'s standing ask: give prediction numbers until real
   data lands, but label them as predictions.
 - **When capital moves off a rail, close it out of the config AND pause its crons.**
   Remove the exited pool from `treasury_config.json` (both vault + executed copies,
@@ -473,13 +473,13 @@ Concrete commands, the packument fields worth reading, and the refusal-table pat
 - **apis.io agent-readiness score** is a fast triage for whether a platform is autonomous-agent
   friendly (MCP server, machine-readable contract) vs human-only. Low score = weak fit for our
   autonomous rails.
-- **KYC/AML rails are human-gated** — flag the signup/KYC step as Jordan-only, never assume the
+- **KYC/AML rails are human-gated** — flag the signup/KYC step as <the user>-only, never assume the
   agent can complete it.
 - **"Don't compete, integrate"** — custody rails and wallet providers are integration targets,
   not competitors. We're the orchestration/identity layer; they're the custody/execution layer.
 
 ## Worked example — Jupiter Universal Deposit (Sept 2 2026) — launch-week product, no API yet
-- **Source:** Jordan pasted @JupiterExchange post 2095161972274999712: "You don't need a
+- **Source:** <the user> pasted @JupiterExchange post 2095161972274999712: "You don't need a
   bridge anymore. Introducing Universal Deposit." Send token from ETH/Base/Arbitrum/Sui →
   receive USDC in Solana wallet, routing/bridging/swapping handled automatically, **flat
   $0.30 fee** regardless of size ($100 or $10M). Live on Jupiter Mobile + wallet extension,
@@ -491,7 +491,7 @@ Concrete commands, the packument fields worth reading, and the refusal-table pat
 - **Verdict: 🔧 Watch + borrow.** Borrowed mechanisms: (1) **flat-fee rail pricing** ($0.30
   flat vs %-based bridges = benchmark for our rail-fee accounting); (2) **one-deposit funding
   pattern** (money in from anywhere → strategy wallet receives USDC → agent deploys per
-  regime — maps directly to Jordan's multi-wallet strategy support). Spit out: one-way-to-
+  regime — maps directly to <the user>'s multi-wallet strategy support). Spit out: one-way-to-
   Solana bias (our yield engine is LFJ/AVAX), opaque underlying bridge routing.
 - **Action on file:** watch `developers.jup.ag/changelog` monthly; when the API ships,
   scaffold connector #2 in the almanak SDK alongside the existing `jupiter_lend` client
@@ -502,7 +502,7 @@ Concrete commands, the packument fields worth reading, and the refusal-table pat
   the Most AI-Friendly Developer Resource." Watch `jup-ag` GitHub (202 repos, pushes daily).
 
 ## Worked example — Orderly Network perps via Pangolin (Sept 29 2026) — a CLOB derivative rail
-- **Source:** Jordan shared a Pangolin Perps post and asked: *"Can we use this rail for AVAX
+- **Source:** <the user> shared a Pangolin Perps post and asked: *"Can we use this rail for AVAX
   perps? If so what tokens are available to us?"* The right entity to evaluate was not
   Pangolin's front end but **Orderly Network**, the omnichain CLOB it sits on. Orderly's own
   docs state they have *"no official front end; builders create DEXes and trading interfaces

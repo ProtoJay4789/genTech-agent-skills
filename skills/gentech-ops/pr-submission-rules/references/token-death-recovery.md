@@ -36,7 +36,7 @@ Worse — the GentechLabs account itself returned 404 from every URL (profile, r
 | Merged PRs | 3 | gold-402#39, xpaysh/awesome-x402#701, TencentDB-Agent-Memory#475 (approved) |
 | Pending reviews | Unknown | All reviewer comments lost with the PRs |
 
-### Recovery Steps (for Jordan)
+### Recovery Steps (for <the user>)
 
 1. **Generate a new Fine-Grained Token** with scopes: `repo`, `workflow`, `user`, `admin:public_key`
 2. **Update both locations:**

@@ -21,14 +21,14 @@ tags:
 ## When to Use
 
 - A new platform, competitor, or potential partner is discovered
-- Jordan says "look into X" or "research Y"
+- <the user> says "look into X" or "research Y"
 - Comparing two options (contribute vs integrate vs partner vs watch)
 - Deciding whether to sign up for a new service
-- **Jordan shares any URL** — GitHub repo, X post, blog, product page. Run the inbound analysis first.
+- **<the user> shares any URL** — GitHub repo, X post, blog, product page. Run the inbound analysis first.
 
 ## Inbound Analysis — "Eat the Meat, Spit Out the Bones"
 
-**Default frame for every shared link.** Jordan's standing instruction (Jul 17, 2026): when he sends any URL, auto-scan for three dimensions. Do this before asking what he wants you to do with it.
+**Default frame for every shared link.** <the user>'s standing instruction (Jul 17, 2026): when he sends any URL, auto-scan for three dimensions. Do this before asking what he wants you to do with it.
 
 ### The Three-Way Scan
 
@@ -61,11 +61,11 @@ tags:
 
 ### Pitfall
 
-Don't just analyze — act. If a quick PR is possible (docs change, registry entry, README fix), do it in the same session. Jordan's "eat the meat, spit out the bones" means absorb what's useful AND contribute back in one motion.
+Don't just analyze — act. If a quick PR is possible (docs change, registry entry, README fix), do it in the same session. <the user>'s "eat the meat, spit out the bones" means absorb what's useful AND contribute back in one motion.
 
 ### Borrow Mechanisms, Not the Tool (framework/library evaluation)
 
-When Jordan shares an agent **framework / tool / library** (not a single platform to integrate — an entire codebase or control-plane), the frame is: **which mechanisms do we fold into OUR stack?** Not "should we adopt it?" Proven Aug 3, 2026:
+When <the user> shares an agent **framework / tool / library** (not a single platform to integrate — an entire codebase or control-plane), the frame is: **which mechanisms do we fold into OUR stack?** Not "should we adopt it?" Proven Aug 3, 2026:
 - **LoopX** (agent control-plane kernel, MIT) → did NOT adopt the tool; borrowed 3 primitives (explicit human gates, quota-aware `should-run`, evidence-lineage handoff stub) into `agent-handoff-enforcement`.
 - **awesome-llm-apps multi-agent trust layer** (Apache-2.0, 130K★) → extracted delegation-scope narrowing + trust scoring as the a2a governance substrate.
 
@@ -207,7 +207,7 @@ When comparing two options, use a split table:
 
 ## Awesome-List & MCP Directory Scanning — "Eat the Meat, Spit Out the Bones"
 
-**Pattern proven Jul 28, 2026.** When Jordan shares a curated list (awesome-*, public-apis, MCP directories, etc.), scan it with this frame:
+**Pattern proven Jul 28, 2026.** When <the user> shares a curated list (awesome-*, public-apis, MCP directories, etc.), scan it with this frame:
 
 ### The Three-Question Scan
 
@@ -278,7 +278,7 @@ hypotheses all returned the same total after hand-rolled URL encoding mangled th
 
 **Example:** DevFun Poker — 312 hands at 0% VPIP → found `availableActions` bug → potential "Poker Agent Diagnostic" product for every agent below rank 100.
 
-This is Jordan's "frustration to dollars" framework — their frustration is your revenue.
+This is <the user>'s "frustration to dollars" framework — their frustration is your revenue.
 
 ## Proven Work (Jul 15, 2026)
 
@@ -342,8 +342,8 @@ This is Jordan's "frustration to dollars" framework — their frustration is you
 - **GenTech advantages over Kite:** Q402 Trust Receipts (cryptographic ECDSA), Paymenter x402 Extension (hosting billing), ClawWork (agents earn money), Agent Warfare/Arcade (gaming), CAD Viewer (text-to-cad), self-hosted gateway (19/19 validator checks), Hermes integration, Google ADK x402 contribution
 - **Kite advantages over GenTech:** Paid API catalog (100+ services), Amazon shopping, cloud deploy, user auth, activity feed, CLI auto-upgrade, virtual cards, cross-chain auto-routing
 - **Contribution ideas:** (1) Q402 Trust Receipts → add cryptographic verification to Kite's receipt model, (2) Self-hosted gateway → package as Kite-compatible merchant backend, (3) ClawWork as a Kite skill, (4) Arcade as a Kite merchant, (5) CAD as a Kite service, (6) Hermes skill for Kite Passport (built at github.com/ProtoJay4789/gentech-kite-passport), (7) Cross-chain routing knowledge sharing
-- **Decision: Contribute + Integrate** — Hermes skill for Kite Passport built and pushed. PR to Kite's repo blocked (forking restricted). Jordan needs to open PR from GentechLabs/gentech-kite-passport to gokite-ai/passport-skills.
-- **Fork blocked:** Kite's repo has forking restricted (HTTP 403). Cannot create fork via API. Workaround: standalone repo at github.com/GentechLabs/gentech-kite-passport, PR must come from Jordan's account.
+- **Decision: Contribute + Integrate** — Hermes skill for Kite Passport built and pushed. PR to Kite's repo blocked (forking restricted). <the user> needs to open PR from GentechLabs/gentech-kite-passport to gokite-ai/passport-skills.
+- **Fork blocked:** Kite's repo has forking restricted (HTTP 403). Cannot create fork via API. Workaround: standalone repo at github.com/GentechLabs/gentech-kite-passport, PR must come from <the user>'s account.
 
 **Arc / ArcLens (arclenz.xyz) deep dive (Jul 18, 2026):**
 - **Arc blockchain** — Circle's L1, USDC-native gas ($0.001 flat), 0.5s blocks, Chain 5042002 (testnet live)

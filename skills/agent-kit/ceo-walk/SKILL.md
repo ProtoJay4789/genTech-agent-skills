@@ -92,7 +92,7 @@ one-off manual run is exempt — the rule governs cron, not people.
 
 ## Reading the output
 
-- `1 · WHAT ARE WE WORKING ON` — lane notes + **the department's own rows in build queue / Jordan's queue /
+- `1 · WHAT ARE WE WORKING ON` — lane notes + **the department's own rows in build queue / <the user>'s queue /
   pending / completed**. Read-only: a walk that writes to the lists turns a reflection into a queue edit.
 - `2 · WHAT DID WE IMPROVE` — completions that name this department; cron counts appear here as evidence.
 - `3 · WHERE ARE WE GOING NEXT` — the standing question plus the measures watched.
@@ -158,7 +158,7 @@ without asking each time, under three conditions, all of which are the report it
 
 ## The five lists ARE the accuracy criteria
 
-The walk's evidence standard is the lists, not the seat's memory: **build queue, Jordan's queue, pending,
+The walk's evidence standard is the lists, not the seat's memory: **build queue, <the user>'s queue, pending,
 completed — plus the brain list.** Grade each list against the rule it states for itself, and report the gaps:
 
 - does every open queue row carry a gate and a release condition?

@@ -1,6 +1,6 @@
 ---
 name: pre-change-impact-assessment
-description: "Use BEFORE any big change to the system — installs, absorptions, provider repoints, config or doctrine changes. Snapshot what we do, predict what will differ, then diff after. Jordan's directive, 2026-09-20."
+description: "Use BEFORE any big change to the system — installs, absorptions, provider repoints, config or doctrine changes. Snapshot what we do, predict what will differ, then diff after. <the user>'s directive, 2026-09-20."
 version: 1.0.0
 author: gentech
 tags: [doctrine, change-management, verification, absorption, regression]
@@ -8,7 +8,7 @@ tags: [doctrine, change-management, verification, absorption, regression]
 
 # Pre-Change Impact Assessment
 
-**Jordan's directive, 2026-09-20:**
+**<the user>'s directive, 2026-09-20:**
 
 > *"In the future, before we update to something like this, to where it'll be a big change for us in our
 > system, I think what we might want to consider first is taking a snapshot of what we do and consider what
@@ -86,9 +86,9 @@ python3 .../system-snapshot.py --diff /opt/data/backups/snapshots/<taken>Z-befor
 The diff shows state. **It cannot show speed.** State changes are the floor, not the ceiling — the
 behavioural prediction from step 2 has to be checked by hand, in words, on the day.
 
-## Step 4 — Report the delta to Jordan, including precedent
+## Step 4 — Report the delta to <the user>, including precedent
 
-Jordan's explicit ask: **tell him when it has happened before.** Check the register below and lead with it —
+<the user>'s explicit ask: **tell him when it has happened before.** Check the register below and lead with it —
 *"this has happened before, here's what it did last time"* is more useful than a fresh analysis.
 
 ---
@@ -104,10 +104,10 @@ Prior big changes and what they actually changed. **Check this first.** Append e
 - **What actually changed — BEHAVIOURAL:** the mechanism was absorbed into `model-routing` as
   *"calibrated confidence — back off to the current model when unsure."* That is a **model-selection**
   instruction. With no boundary written, it read itself as *"unsure about the model"* → *"unsure about the
-  task"* → *"ask Jordan."* **Result: ask-creep.** More questions, longer turns, work handed back mid-run.
-- **Speed impact:** measurable in feel, not in any inventory. Caught by Jordan the next day, not by us.
+  task"* → *"ask <the user>."* **Result: ask-creep.** More questions, longer turns, work handed back mid-run.
+- **Speed impact:** measurable in feel, not in any inventory. Caught by <the user> the next day, not by us.
 - **Undone / corrected:** rule 7 of `develop-and-verify` lost its `"or ask"` clause; the routing section was
-  pinned to *"calibrated confidence means pick a different model, it does not mean ask Jordan"*; the
+  pinned to *"calibrated confidence means pick a different model, it does not mean ask <the user>"*; the
   **Decides-Alone Test** was added as step 0 of absorption; **Run to the Stopping Point** became a rule.
 - **Verdict:** net beneficial, but **the cost was invisible for a day and the fix took four changes.**
 

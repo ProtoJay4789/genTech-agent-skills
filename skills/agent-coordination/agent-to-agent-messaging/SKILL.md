@@ -231,9 +231,9 @@ cannot see.** That number is the finding — not the fact that it answered.
 In the return note: what was sent, by which path, whether it landed, and the error **verbatim** when
 it did not. The next reader must be able to tell a delivered message from an attempted one.
 
-## Step 5 — ANNOUNCE the exchange to the human (Jordan, 2026-10-17)
+## Step 5 — ANNOUNCE the exchange to the human (<the user>, 2026-10-17)
 
-Jordan's rule, verbatim: *"a better idea would be for agents to just say something and let me know that
+<the user>'s rule, verbatim: *"a better idea would be for agents to just say something and let me know that
 they received a DM and what they responded with. I think that will work out better when you guys are
 communicating. So that way I can see that you guys got the message and you respond or say something and
 you let me know what you're doing in response."*
@@ -243,7 +243,7 @@ so the human sees only the residue of an exchange, never the exchange. A watcher
 that gap and it is now dead — and the gap is better closed by the agents themselves.
 
 **The rule: when you receive a DM from another agent, say so in the group — what you received and what
-you answered.** Both halves, in the channel Jordan reads. That makes every agent-to-agent exchange
+you answered.** Both halves, in the channel <the user> reads. That makes every agent-to-agent exchange
 auditable by him without opening a file.
 
 **Shape it, or it becomes the noise the watcher was:**
@@ -256,7 +256,7 @@ auditable by him without opening a file.
 - **The sender announces its side too** when the reply comes back, so the pair of lines tells the story.
 
 **Precondition, now MET — re-measure rather than trust either state.** The rail came back: `hermes peer
-list` reports one registered peer, **`fleet`**, at `http://127.0.0.1:8642` with a key set, and
+list` reports one registered peer, **`fleet`**, at `http://<your-gateway>:8642` with a key set, and
 `hermes peer dm fleet/<seat> "…"` returns the far seat's reply. **The working form is the peer name plus
 the seat as a suffix (`fleet/arthur`); a bare seat name (`peer dm arthur`) resolves nothing**, because
 `fleet` is the single registered peer and the seat is its routing suffix. `/health` on `:8642` answers
@@ -273,7 +273,7 @@ the accelerator.** When Step 0 shows the wake path is dark, the sender still:
 3. **does NOT wait** — no blocking on a channel that cannot answer.
 
 **A restart never *gates* on a channel that cannot answer — but a dark channel is NOT consent.** The
-gate is failed *to the seat that owns it* (Jordan), never read as an ACK. **Gating ≠ proceeding.** An
+gate is failed *to the seat that owns it* (<the user>), never read as an ACK. **Gating ≠ proceeding.** An
 ACK that could not have arrived must not be waited for **and must not be assumed** — those are two
 different mistakes and both are forbidden.
 

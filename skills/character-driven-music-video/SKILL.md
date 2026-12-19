@@ -679,7 +679,7 @@ The whole room has a gentle windy atmosphere.
 GenTech (seen from behind in the GENTECH hoodie) bobs his head to music while typing on the keyboard.
 The computer monitors show code scrolling and the GENTECH logo spinning.
 The city skyline outside the window has moving lights and life.
-The JORDAN JORDAN title at the top is clear and readable.
+The <the user> <the user> title at the top is clear and readable.
 The Japanese text at the bottom is visible.
 Papers on the desk flutter in the wind.
 The tuxedo cat (black with white chest bib, white paws, long white whiskers, triangular black ears) sitting on the desk facing the viewer blinks and its fur ruffles in the wind.

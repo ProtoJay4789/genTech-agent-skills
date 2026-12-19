@@ -5,7 +5,7 @@ description: Use when accepting a Hermes or skill update.
 
 # The update gate — what we accept from upstream, and what we refuse
 
-**2026-11-01 · Jordan: *"anytime I say check for a Hermes update or a skill update for the skills
+**2026-11-01 · <the user>: *"anytime I say check for a Hermes update or a skill update for the skills
 we've gotten from GitHub, I've wanted you guys to look into it and see what would affect our stack and
 what we should accept and what we shouldn't accept if it's possible. Because I love all the updates
 that Nous Research provides for Hermes, but we kind of have our own thing going and sometimes it
@@ -24,7 +24,7 @@ hermes update
 ```
 
 **⚠️ `hermes update` is not a command we can run.** For us an engine update is a **host-side
-container recreate** — which means it is **Jordan's hands**, not ours. Any "update" instruction that
+container recreate** — which means it is **<the user>'s hands**, not ours. Any "update" instruction that
 suggests running `hermes update` here is wrong and should be rejected on sight.
 
 **Published tags, measured 2026-11-01:**
@@ -43,7 +43,7 @@ stable cut. Choosing `main` is choosing untagged, same-day code. **Both are a de
 
 ## Phase 0 · BEFORE the update — what are they trying to fix, and does it fix US?
 
-**Jordan, 2026-11-06: *"Before we update, let's look and see what they're hoping to fix and what
+**<the user>, 2026-11-06: *"Before we update, let's look and see what they're hoping to fix and what
 issues we've had so we can properly assess whether the update fixes it or if there still needs to be
 more time to cook."***
 
@@ -169,13 +169,13 @@ we have *personally hit and measured*.
 **Refuse or defer** — new default providers (we run one rail on purpose), new required keys,
 schema bumps that delete unknown config, anything that changes the default model, anything requiring
 root.
-**Never** — a major version on a day Jordan is unavailable to fix it.
+**Never** — a major version on a day <the user> is unavailable to fix it.
 
 ---
 
 ## Third-party skills from GitHub
 
-**Jordan: *"the skills we've gotten from GitHub… see what would affect our stack."***
+**<the user>: *"the skills we've gotten from GitHub… see what would affect our stack."***
 
 **The gate is different and stricter, because a skill is *instructions an agent will follow*.**
 
@@ -202,7 +202,7 @@ a refusal, not a feature.
 
 ---
 
-## When Jordan says "check for updates"
+## When <the user> says "check for updates"
 
 Run this order and report in this shape:
 

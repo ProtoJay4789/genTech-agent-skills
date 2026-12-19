@@ -137,7 +137,7 @@ after capture.
   tell, and such a source is usually unusable for cloning whatever its SNR says
 
 ### Voice Management
-- **Renaming a voice (Jordan's rule, Aug 13 2026):** voices are named by the VOICE, not the agent they're tied to. Rename agent-tied clones (e.g. "YoYo" → "Optimus Prime", "Gentech-Mako" → "Mako", "Gentech-Iroh" → "Uncle Iroh"). Real-person voices (Vanito, Christel, Jocelyn, Steve Harvey, IvanOnTech, D-Mob) keep their names. Correct endpoint is `POST /v1/voices/{id}/edit` with **form-data** `-F name=`:
+- **Renaming a voice (<the user>'s rule, Aug 13 2026):** voices are named by the VOICE, not the agent they're tied to. Rename agent-tied clones (e.g. "YoYo" → "Optimus Prime", "Gentech-Mako" → "Mako", "Gentech-Iroh" → "Uncle Iroh"). Real-person voices (<family-member>, Christel, Jocelyn, Steve Harvey, IvanOnTech, D-Mob) keep their names. Correct endpoint is `POST /v1/voices/{id}/edit` with **form-data** `-F name=`:
   ```bash
   curl -s -X POST "https://api.elevenlabs.io/v1/voices/$VOICE_ID/edit" \
     -H "xi-api-key: $ELEVENLABS_API_KEY" \
@@ -154,7 +154,7 @@ after capture.
     "https://api.elevenlabs.io/v1/voices/$VOICE_ID"
   ```
   Use when a clone isn't distinctive (Mako deleted Aug 13, 2026).
-- **RESPECT-BASED DELETION (Jordan's rule, Aug 27 2026):** if a real person whose voice we cloned dies, Jordan wants the clone **deleted out of respect** — do not keep a deceased person's voice in the library for continued use. Example: on Peter Cullen's passing, the "Optimus Prime" clone (`xQbwtCgzouB5QdCSd0Z7`) was deleted the same day. If the persona still matters (e.g. a transformer voice), offer to build a **new original voice profile from scratch** that captures the spirit (calm, commanding warmth) WITHOUT cloning the person. Verify the deletion by re-listing voices and confirming the name is absent, then record it in `references/voice-catalog.md` under Archived/Replaced with the date + reason.
+- **RESPECT-BASED DELETION (<the user>'s rule, Aug 27 2026):** if a real person whose voice we cloned dies, <the user> wants the clone **deleted out of respect** — do not keep a deceased person's voice in the library for continued use. Example: on Peter Cullen's passing, the "Optimus Prime" clone (`xQbwtCgzouB5QdCSd0Z7`) was deleted the same day. If the persona still matters (e.g. a transformer voice), offer to build a **new original voice profile from scratch** that captures the spirit (calm, commanding warmth) WITHOUT cloning the person. Verify the deletion by re-listing voices and confirming the name is absent, then record it in `references/voice-catalog.md` under Archived/Replaced with the date + reason.
 - **Listing all voices:**
   ```bash
   curl -s -H "xi-api-key: $ELEVENLABS_API_KEY" \

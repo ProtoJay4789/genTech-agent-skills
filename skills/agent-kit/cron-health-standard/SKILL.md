@@ -193,7 +193,7 @@ every retry so a money script can behave conservatively when it knows it is a he
 
 ### 2b. SILENCE WHEN THERE IS NOTHING TO SAY — the reporting job's default state
 
-**Jordan, 2026-11-15:** *"Silence when there's nothing to say should also be a standard rule for the cron
+**<the user>, 2026-11-15:** *"Silence when there's nothing to say should also be a standard rule for the cron
 jobs that have to report something."*
 
 **Rule: a reporting job that finds nothing emits NOTHING** — not a header, not a legend, not "all clear".
@@ -240,7 +240,7 @@ of it here; load the sibling skill.
 
 ### 2c. EVERY NEW JOB ANNOUNCES ITSELF — the register and the delta
 
-**Jordan, 2026-11-17:** *"I didn't even know I had a cron job for 11 Labs running. What is it for? Do we even
+**<the user>, 2026-11-17:** *"I didn't even know I had a cron job for 11 Labs running. What is it for? Do we even
 need it?"* — he learned it **from a self-reflection**, weeks after the job had done its work and **720 runs
 past the point it should have stopped**.
 

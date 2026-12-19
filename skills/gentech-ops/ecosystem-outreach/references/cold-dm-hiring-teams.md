@@ -39,7 +39,7 @@ USDC on Base. I'd love to bring that infrastructure mindset to QuickNode's team.
 chat this week?
 ```
 
-## Closed-target discipline (Jordan, Aug 23 2026)
+## Closed-target discipline (<the user>, Aug 23 2026)
 Once a target is **denied** (e.g. SPC Fellowship) or **ruled out** (e.g. micro1 — no fit +
 their AI interview), mark it do-not-pursue in the job tracker and do NOT cold-DM it. Only DM
-live, active targets. Full tracker: `09-Green Room/job-apps/jordan-job-search-tracker.md`.
+live, active targets. Full tracker: `09-Green Room/job-apps/<the user>-job-search-tracker.md`.

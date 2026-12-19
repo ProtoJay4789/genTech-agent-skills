@@ -175,7 +175,7 @@ python3 $S selftest     # 18 cases, exits 0 only if every direction holds
 
 ## Upstream — this is a Hermes feature request, not just an internal tool
 
-Jordan's framing (2026-09-19): *"maybe this is a feature we can talk to Tiki about, because maybe
+<the user>'s framing (2026-09-19): *"maybe this is a feature we can talk to Tiki about, because maybe
 people want to run agencies with Hermes but Hermes might make mistakes from time to time."*
 That is the general case: **every operator running an agent fleet against third-party platforms
 inherits this failure mode**, and the useful thing to hand upstream is not a suggestion but a

@@ -94,7 +94,7 @@ Everything changed forever
 
 | Old Format | New Format | Reason |
 |-----------|-----------|--------|
-| `[Male][Cocky][ScreamSing][Verse]` | `[Verse]` | Vanito: too many tags |
+| `[Male][Cocky][ScreamSing][Verse]` | `[Verse]` | <family-member>: too many tags |
 | `[Chorus][Scream]` | `[Chorus][Scream]` | Kept — [Scream] works |
-| `[ScreamSing]` | `[Scream]` | Vanito: tag doesn't work |
+| `[ScreamSing]` | `[Scream]` | <family-member>: tag doesn't work |
 | `[Intro][Guitar][Cocky]` | `[Intro]` or `[Intro][Guitar]` | Simplified |

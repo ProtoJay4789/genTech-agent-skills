@@ -25,9 +25,9 @@
 - **Best for:** Social storytelling, daily content, motivational speech
 - **Settings:** stability 0.70, similarity 0.85, speed 0.90
 
-### Vanito
+### <family-member>
 - **Voice ID:** `eMQtaKLvw87ksRqmQVpS`
-- **Source:** Cloned from Vanito (collaborator)
+- **Source:** Cloned from <family-member> (collaborator)
 - **Style:** Energetic, competitive, playful
 - **Best for:** Roasts, reactions, self-deprecation, gaming content
 - **Settings:** stability 0.60, similarity 0.90, speed 0.95

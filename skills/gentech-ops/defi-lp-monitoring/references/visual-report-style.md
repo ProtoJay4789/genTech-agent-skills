@@ -112,7 +112,7 @@ def format_report(...) -> str:
 | Monospace backticks | Values/metrics | `$6.2960`, `+1.06%` |
 | Separator line `┄` | Footer divider | Bottom boundary |
 
-## Jordan's Preference
+## <the user>'s Preference
 
 "Can we get a visual upgrade for the cron Job 😎 we got some heat from the last update"
 

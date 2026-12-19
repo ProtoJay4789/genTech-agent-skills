@@ -111,7 +111,7 @@ model or repair with a masked edit.
 
 ## Seedance Face Detection Bypass — HIERARCHY OF METHODS
 
-**⚠️ CRITICAL RULE — STOP ON ERROR (Vanito's explicit instruction)**
+**⚠️ CRITICAL RULE — STOP ON ERROR (<family-member>'s explicit instruction)**
 If Seedance flags an image ("real person detected"), **STOP IMMEDIATELY**. Do NOT:
 - Try different opacity levels
 - Try the grid method as a fallback
@@ -119,11 +119,11 @@ If Seedance flags an image ("real person detected"), **STOP IMMEDIATELY**. Do NO
 - Try Virtual Portrait enrollment
 - Burn through funds on failed attempts
 
-**Report to Vanito and wait for his direction.** He will decide what to do next. He explicitly said: "if it flags, stop immediately and tell me, do not continue trying different options."
+**Report to <family-member> and wait for his direction.** He will decide what to do next. He explicitly said: "if it flags, stop immediately and tell me, do not continue trying different options."
 
-### PRIMARY METHOD (LOCKED — Vanito's Final Choice): Bangs-Over-Eye / Hair Forward
+### PRIMARY METHOD (LOCKED — <family-member>'s Final Choice): Bangs-Over-Eye / Hair Forward
 
-**⚠️ THIS IS THE OFFICIAL METHOD. Do NOT use scenery blend or Virtual Portrait unless Vanito explicitly asks.** Confirmed July 29-30, 2026 after testing all three methods across a full 33-clip film.
+**⚠️ THIS IS THE OFFICIAL METHOD. Do NOT use scenery blend or Virtual Portrait unless <family-member> explicitly asks.** Confirmed July 29-30, 2026 after testing all three methods across a full 33-clip film.
 
 The character's hair does the work — no fog, no grid, no third system changing the look.
 
@@ -146,7 +146,7 @@ The character's hair does the work — no fog, no grid, no third system changing
 - Bangs-over-eye (face visible, hair covering): ✅ 100% pass rate — 3/3 tested
 - Behind-angle (no face): ✅ 100% pass rate — 10+/10 tested
 - Scenery blend at 50%: ❌ ~80% pass rate — failed on wide shot and Muffin Bats
-- Virtual Portrait: ❌ Vanito rejected — risk of face shift
+- Virtual Portrait: ❌ <family-member> rejected — risk of face shift
 
 **Keyframe prompt pattern (wide shots — no face needed):**
 ```
@@ -165,7 +165,7 @@ Her head is tilted forward, her long black hair falling over her face. Through h
 
 ### SECONDARY METHOD: Scenery Blend at 40-60% Opacity
 
-**Use only if Vanito explicitly approves.** Not the default.
+**Use only if <family-member> explicitly approves.** Not the default.
 
 1. Take the flagged keyframe (any image Seedance rejects for "real person detected")
 2. Overlay a soft cloudy/sky texture at ~50% opacity over the face area
@@ -177,21 +177,21 @@ Her head is tilted forward, her long black hair falling over her face. Through h
 
 ### TERTIARY METHOD: 6x6 Grid Overlay
 
-**Use only if Vanito explicitly approves.** Not the default.
+**Use only if <family-member> explicitly approves.** Not the default.
 
-White grid at very low opacity (alpha ~30). Works but grid lines are slightly visible in the final video. Vanito does NOT want visible grid lines — "I don't want people asking why there's a grid."
+White grid at very low opacity (alpha ~30). Works but grid lines are slightly visible in the final video. <family-member> does NOT want visible grid lines — "I don't want people asking why there's a grid."
 
 ### NOT PREFERRED: Virtual Portrait / RealFace Enrollment
 
 BytePlus RealFace asset enrollment (ta_xxxx). Enroll a face once, then pass `real_face_asset_id` instead of `image_url`. 
 
-**Why Vanito chose against it:** The reference image becomes the source for every animation. If the reference doesn't perfectly match every angle, expression, or lighting in the keyframes, the character's look can shift. Vanito prefers keeping full control of the character's appearance through GPT Image 2 keyframes.
+**Why <family-member> chose against it:** The reference image becomes the source for every animation. If the reference doesn't perfectly match every angle, expression, or lighting in the keyframes, the character's look can shift. <family-member> prefers keeping full control of the character's appearance through GPT Image 2 keyframes.
 
-**When to mention it:** Only if Vanito asks about it directly. Do not suggest it proactively.
+**When to mention it:** Only if <family-member> asks about it directly. Do not suggest it proactively.
 
 ### Source
 - Discovered via Dom the AI Tutor | Tech Tutor Zones video: "Seedance 2.0: 3 Ways to Use Real Faces & Celebrities"
-- Bangs-over-eye method confirmed as Vanito's preference on July 29, 2026
+- Bangs-over-eye method confirmed as <family-member>'s preference on July 29, 2026
 - Scenery blend confirmed working (with limitations) on July 29, 2026
 
 ## ⚠️ CRITICAL PITFALL: Character Drift in Animation (Seedance)
@@ -250,7 +250,7 @@ BytePlus RealFace asset enrollment (ta_xxxx). Enroll a face once, then pass `rea
 
 ## ⚠️ CRITICAL PITFALL: Mass-Regeneration Drift
 
-**NEVER regenerate all keyframes for a redo.** This is the #1 mistake and Vanito WILL notice.
+**NEVER regenerate all keyframes for a redo.** This is the #1 mistake and <family-member> WILL notice.
 
 **Why it happens:** GPT Image 2 does NOT maintain perfect consistency across batches, even when all reference sheets are provided as image references. Every regeneration introduces drift:
 
@@ -262,13 +262,13 @@ BytePlus RealFace asset enrollment (ta_xxxx). Enroll a face once, then pass `rea
 - Guitar evolves inconsistently
 
 **The fix — Partial Swap Pattern (ZERO COST):**
-1. Identify which specific clips are broken (Vanito will tell you — "the guitar is facing the wrong way," "the silhouettes are different," "Muffin changed")
+1. Identify which specific clips are broken (<family-member> will tell you — "the guitar is facing the wrong way," "the silhouettes are different," "Muffin changed")
 2. Check the VPS for the OLD version of that clip — it's still there from the original film
 3. If the old clip is better, swap it back into the concat file
 4. If the old clip was also broken, regenerate ONLY that one keyframe and animate only that one clip
 5. Rebuild the merge — edit the concat file, run ffmpeg, done
 
-**Signal that you're doing it wrong:** Vanito says "things kept changing," "Muffin looks different in every shot," "the room changed," or "there's a pen in her hair."
+**Signal that you're doing it wrong:** <family-member> says "things kept changing," "Muffin looks different in every shot," "the room changed," or "there's a pen in her hair."
 
 **Rule of thumb:** If more than 30% of keyframes need regeneration, it's STILL better to regenerate only the flagged ones and keep the rest. The cost of fixing drift in post is higher than the cost of accepting a few imperfect clips.
 
@@ -279,7 +279,7 @@ BytePlus RealFace asset enrollment (ta_xxxx). Enroll a face once, then pass `rea
 
 ### ⚠️ CRITICAL PITFALL: GPT Image 2 Changes Everything When You Only Want One Fix
 
-**Issue:** When you regenerate a keyframe to fix one element (e.g., Muffin's appearance), GPT Image 2 changes EVERYTHING — the guitar orientation, the portrait, the room layout, the character's pose. Vanito will notice every change.
+**Issue:** When you regenerate a keyframe to fix one element (e.g., Muffin's appearance), GPT Image 2 changes EVERYTHING — the guitar orientation, the portrait, the room layout, the character's pose. <family-member> will notice every change.
 
 **The fix — use the EDIT action with the original image as reference:**
 ```python
@@ -308,7 +308,7 @@ blockrun_image(
 
 **Verification:** After generating, check that ONLY the intended element changed. If the guitar flipped, the portrait moved, or the room shifted, the edit didn't work — try again with more explicit "keep everything the same" language.
 
-**Signal that you need the edit action:** Vanito says "the guitar is facing the wrong way" or "the portrait changed" after you regenerated a keyframe to fix Muffin.
+**Signal that you need the edit action:** <family-member> says "the guitar is facing the wrong way" or "the portrait changed" after you regenerated a keyframe to fix Muffin.
 
 ### Pitfall: Mixing Old and New Clips
 
@@ -320,9 +320,9 @@ When you swap old clips back in, they were generated with DIFFERENT keyframes th
 
 **The fix:** The only clips that should be "old" are the memory/silhouette shots (t2-walking, c2-v3, flashback). These are intentionally different because they're memories. Everything else should use the new clips for consistency.
 
-**If Vanito says "the silhouettes are different"** — swap back the OLD silhouette clips (t2-walking, c2-v3, flashback-v3). The old ones have the correct doorway positioning and dancing motion. The new ones look "zoomed in" and "not in the doorway."
+**If <family-member> says "the silhouettes are different"** — swap back the OLD silhouette clips (t2-walking, c2-v3, flashback-v3). The old ones have the correct doorway positioning and dancing motion. The new ones look "zoomed in" and "not in the doorway."
 
-**If Vanito says "the guitar is facing the wrong way"** — check the specific clip at that timestamp. The guitar neck should point to the character's LEFT (fret hand on left, strumming hand on right). If the neck points RIGHT while she's strumming with her right hand, the keyframe was mirrored. Swap in the old version of that clip or regenerate the keyframe with explicit "guitar neck pointing left" language.
+**If <family-member> says "the guitar is facing the wrong way"** — check the specific clip at that timestamp. The guitar neck should point to the character's LEFT (fret hand on left, strumming hand on right). If the neck points RIGHT while she's strumming with her right hand, the keyframe was mirrored. Swap in the old version of that clip or regenerate the keyframe with explicit "guitar neck pointing left" language.
 
 ## Reference
 - OpenArt.ai approach: character sheets for EVERYTHING + full storyboard + scene-by-scene prompts
@@ -330,11 +330,11 @@ When you swap old clips back in, they were generated with DIFFERENT keyframes th
 
 ## Linked References
 - `references/muffin-character-sheet.md` — Example character sheet for a cat (Muffin) created from photos. Demonstrates the full workflow: vision_analyze photos → extract all details → generate multi-view sheet → save to VPS → add to vault. Use as template for any new character or prop.
-- `references/openart-ai-approach.md` — Vanito's analysis of OpenArt.ai's character-sheet-everything approach. Key insight: character sheet every object, background element, and prop to prevent visual drift across clips.
-- `references/hikari-sakura-no-chikai-case-study.md` — Full production case study of the HIKARI film (25 clips, 2:24 runtime). Documents clip structure, techniques used, consistency issues found, and Vanito's review-pass strategy. Reference for planning future films.
+- `references/openart-ai-approach.md` — <family-member>'s analysis of OpenArt.ai's character-sheet-everything approach. Key insight: character sheet every object, background element, and prop to prevent visual drift across clips.
+- `references/hikari-sakura-no-chikai-case-study.md` — Full production case study of the HIKARI film (25 clips, 2:24 runtime). Documents clip structure, techniques used, consistency issues found, and <family-member>'s review-pass strategy. Reference for planning future films.
 
 ## Example: Muffin the Cat (Created Jul 28, 2026)
-When Vanito sends photos of a new character (pet, person, prop):
+When <family-member> sends photos of a new character (pet, person, prop):
 
 1. **Run vision_analyze on ALL photos** — extract every detail: fur pattern, eye color, markings, body shape, signature poses
 2. **Generate a multi-view character sheet** — front view, side view, and a signature pose (e.g. sploot for cats)
@@ -342,7 +342,7 @@ When Vanito sends photos of a new character (pet, person, prop):
 4. **Save to VPS** at `characters/{name}-character-sheet.png`
 5. **Save reference doc** to vault at `09-Green Room/{Name} Character Sheet.md`
 6. **Save detailed reference** to this skill's `references/{name}-character-sheet.md`
-7. **Get Vanito's approval** before using in any scene
+7. **Get <family-member>'s approval** before using in any scene
 8. **Generate a test scene** — place the character in the existing environment (HIKARI's room) with a simple action (batting at petals)
 9. **Animate a 4s test clip** to verify Seedance compatibility
 10. **Save both keyframe and clip** to VPS for future use

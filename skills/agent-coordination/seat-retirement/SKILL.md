@@ -21,7 +21,7 @@ That last step is the whole reason this skill exists. A retired profile whose di
 but whose *wake path* still resolves is not retired — it is a corpse that talks, and it signs
 checkpoints, files handoffs and gets counted in a census as a live seat.
 
-**Jordan's precondition (2026-10-18), and it is the correct order:** *migrate ALL skills and ALL
+**<the user>'s precondition (2026-10-18), and it is the correct order:** *migrate ALL skills and ALL
 notes before ANY deletion.* Deletion is the LAST step, not the first.
 
 ## When to Use

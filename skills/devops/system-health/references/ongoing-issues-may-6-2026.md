@@ -14,7 +14,7 @@
 - **Schedule**: Daily at 11:30 UTC
 - **Last Run**: May 5th, 11:30:37 (failed)
 - **Error**: `RuntimeError: No LLM provider configured. Run 'hermes model' to select a provider`
-- **Impact**: Daily brief not delivered to Jordan.
+- **Impact**: Daily brief not delivered to <the user>.
 
 ### 3. DMOB - brain-backup
 - **Job ID**: 3044d70c58bc

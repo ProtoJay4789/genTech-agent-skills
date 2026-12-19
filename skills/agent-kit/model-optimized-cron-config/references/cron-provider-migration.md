@@ -45,14 +45,14 @@ All jobs where `provider` is pinned to a provider no longer in use. In the ZAI â
 - Hub Nightly Sync
 - Sunday Review
 - Social Media Engine
-- Game Release Intelligence (both Jordan + Vanito)
+- Game Release Intelligence (both <the user> + <family-member>)
 - GitHub Contribution Crunch
 - Hive Marketplace Monitor
 - 5-Star Opportunity Scanner
 - Gaming Hub Sync
 - POE2 Build Health
 - Rate Limit Monitor
-- Vanito Music Sync
+- <family-member> Music Sync
 - Various [Vacation] paused jobs
 - Daily Session Reset
 - Cron Health Monitor

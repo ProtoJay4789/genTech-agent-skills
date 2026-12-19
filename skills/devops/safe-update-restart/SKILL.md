@@ -9,9 +9,9 @@ tags: [update, restart, deployment, operations, hermes, gateway, verification, b
 # Safe Update & Restart for a Production VPS
 
 ## When to Use
-- **Jordan says "update Hermes" / "run the update" / "are we updated"** — DEFAULT to the fleet updater (Step 3) since all profiles share one install.
-- **Jordan says "restart the gateway"** — DEFAULT to a fleet-wide gateway restart, UNLESS the problem is isolated to one profile (see Step 3b).
-- **ANY planned restart, no exceptions (Jordan, 2026-11-19):** *"if we ever make plans to restart, we should
+- **<the user> says "update Hermes" / "run the update" / "are we updated"** — DEFAULT to the fleet updater (Step 3) since all profiles share one install.
+- **<the user> says "restart the gateway"** — DEFAULT to a fleet-wide gateway restart, UNLESS the problem is isolated to one profile (see Step 3b).
+- **ANY planned restart, no exceptions (<the user>, 2026-11-19):** *"if we ever make plans to restart, we should
   automatically let everyone else know to save their progress where they're at and to prepare for a restart.
   We should do that by default."* This is **automatic, not a courtesy to offer** — it runs before a
   `/restart`, a config reload, a fleet update, or any bounce, and it is not conditional on the blast radius
@@ -98,7 +98,7 @@ for u in "https://api.example.net/" "https://api.example.net/status"; do
 done
 ```
 
-### Step 1.5 — Align fleet model config BEFORE the restart (order from Jordan, Aug 30)
+### Step 1.5 — Align fleet model config BEFORE the restart (order from <the user>, Aug 30)
 
 If the update/restart was ordered right after (or alongside) a provider change, **align every profile's model config first** so gateways come back up on the target rail, not on stale config:
 
@@ -127,10 +127,10 @@ If the update/restart was ordered right after (or alongside) a provider change, 
 > - **Only a new session (`/new`, a user action) clears context.** Say that plainly when a restart was meant to
 >   clear something and did not; do not silently imply the bounce did it.
 
-> **PRE-RESTART CHECKPOINT (Jordan, Sep 7 — MANDATORY ORDER BEFORE ANY FLEET RESTART):**
-> Before restarting ANY gateway (fleet or single-profile), send a **checkpoint handoff** so in-flight agents can save progress instead of losing mid-session work. Sequence: (1) dispatch a handoff to every affected profile asking "checkpoint your work in the vault now — confirm you're safe to restart" (the handoff goes to `01-HANDOFFS/gentech-to-<profile>/` and the gateway delivers it). (2) WAIT for each profile to return an ACK (a return note in `01-HANDOFFS/<profile>-to-gentech/` or an INBOX note) confirming it has saved state. (3) Only once ALL affected agents have ACKed do you run `fleet_update.py --restart-only`. Do NOT restart on a timeout or assume silence = safe — if an agent is mid-task you either wait for its ack or explicitly confirm with Jordan. In-flight cron jobs and subagents snapshot config at gateway start; a restart drops their current session and they resume blind. This is the difference between "controlled window" and "surprise reboot." `fleet_update.py --checkpoint` automates the handoff+wait+verify for single-profile use; for a real fleet restart dispatch the handoffs yourself to all 4 profiles (there is no single agent that owns all 4 sessions) and await all acks.
+> **PRE-RESTART CHECKPOINT (<the user>, Sep 7 — MANDATORY ORDER BEFORE ANY FLEET RESTART):**
+> Before restarting ANY gateway (fleet or single-profile), send a **checkpoint handoff** so in-flight agents can save progress instead of losing mid-session work. Sequence: (1) dispatch a handoff to every affected profile asking "checkpoint your work in the vault now — confirm you're safe to restart" (the handoff goes to `01-HANDOFFS/gentech-to-<profile>/` and the gateway delivers it). (2) WAIT for each profile to return an ACK (a return note in `01-HANDOFFS/<profile>-to-gentech/` or an INBOX note) confirming it has saved state. (3) Only once ALL affected agents have ACKed do you run `fleet_update.py --restart-only`. Do NOT restart on a timeout or assume silence = safe — if an agent is mid-task you either wait for its ack or explicitly confirm with <the user>. In-flight cron jobs and subagents snapshot config at gateway start; a restart drops their current session and they resume blind. This is the difference between "controlled window" and "surprise reboot." `fleet_update.py --checkpoint` automates the handoff+wait+verify for single-profile use; for a real fleet restart dispatch the handoffs yourself to all 4 profiles (there is no single agent that owns all 4 sessions) and await all acks.
 
-> **THE ASK MUST DEMAND A FINISH, NOT A SAVE (Jordan, 2026-10-17):** *"all agents in order to give an
+> **THE ASK MUST DEMAND A FINISH, NOT A SAVE (<the user>, 2026-10-17):** *"all agents in order to give an
 > acknowledgement they have to finish their current task, save and log whatever their progress is in the
 > brain — whether it's going to the Mess Hall or to notes — and then they can give the acknowledgement…
 > so that way once we do a restart or accept a new update we want to make sure that there's nothing left
@@ -147,7 +147,7 @@ If the update/restart was ordered right after (or alongside) a provider change, 
 >   next step is a loss with a timestamp — send it back before you restart.
 > - Receiver-side procedure: `checkpoint-ack` (canonical).
 
-> **WHO GATES A RESTART (Jordan, Sep 21):** the **four VPS seats** gate it — gentech, gentech-treasury, gizmo, pixel. Jordan: *"the acknowledgement for you probably never going to be in this unless we're at home working on something. So it's just going to be the four agents that are on the VPS who can give an acknowledgement right now or most times."* **Forge (Desktop) is contact-as-available, NOT a blocker** — if it doesn't ACK, do not wait and do not read silence as refusal; **save the ask and hand it over later as catch-up** ("here's what you need to update"). If Forge IS up and has work in flight, it gates the restart like any other seat.
+> **WHO GATES A RESTART (<the user>, Sep 21):** the **four VPS seats** gate it — gentech, gentech-treasury, gizmo, pixel. <the user>: *"the acknowledgement for you probably never going to be in this unless we're at home working on something. So it's just going to be the four agents that are on the VPS who can give an acknowledgement right now or most times."* **Forge (Desktop) is contact-as-available, NOT a blocker** — if it doesn't ACK, do not wait and do not read silence as refusal; **save the ask and hand it over later as catch-up** ("here's what you need to update"). If Forge IS up and has work in flight, it gates the restart like any other seat.
 >
 > **Don't let "send handoff" mean "wait forever."** The handoff goes to the vault AND should be
 > followed by a peer DM to wake the agent if it is not already active. Use `hermes peer dm <seat>`
@@ -240,7 +240,7 @@ cd ${INSTALL_DIR} && git log -1 --oneline && git describe --tags
 All profiles (gentech, treasury, gizmo, pixel) share ONE Hermes install at
 `${INSTALL_DIR}`. A plain `hermes update` only drains/restarts the
 *gateways Hermes manages for the calling profile* — it leaves the other profiles'
-gateways on old code (the fleet left-behind bug, verified Aug 22). So when Jordan
+gateways on old code (the fleet left-behind bug, verified Aug 22). So when <the user>
 says "update Hermes," run the fleet updater by default:
 
 ```bash
@@ -328,7 +328,7 @@ cd ${INSTALL_DIR} && hermes update --yes
 
 ### Step 3b — "Restart the gateway": know the topology first
 
-When Jordan says **"restart the gateway,"** the right action depends on the host's unit
+When <the user> says **"restart the gateway,"** the right action depends on the host's unit
 topology (see `references/gateway-multiplexer-topology.md`):
 
 - **Multiplexer topology (one `hermes-gateway.service`):** restarting it takes **all**

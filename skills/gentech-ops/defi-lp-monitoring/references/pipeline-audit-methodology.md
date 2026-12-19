@@ -43,7 +43,7 @@ If `dailyFees` is stale (e.g. 0.204 vs 0.24 from LFJ UI), the pipeline is correc
 
 ### Step 4: Audit with a reasoning model
 
-When the trace is complex (3+ files, multiple calculation steps), use a strong reasoning model. Jordan specifies:
+When the trace is complex (3+ files, multiple calculation steps), use a strong reasoning model. <the user> specifies:
 - **GLM 5.2** via `zai/glm-5` on BlockRun
 - Feed the full source code of every script in the pipeline
 - Feed the full content of every data file

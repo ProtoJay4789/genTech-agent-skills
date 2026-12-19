@@ -20,6 +20,6 @@
 3. **gentechlabs.github.io `github-token.env`**: GitHub `ghp_Un...dsPl`
 
 ### Personal Info (PUBLIC)
-- Email `jordanjones0902@gmail.com` in 3 portfolio HTML (intentional)
+- Email `<your-email>` in 3 portfolio HTML (intentional)
 - LinkedIn `linkedin.com/in/protojay` in 3 portfolio HTML (intentional)
 - Wallet `0x7ebff188...1296a` in 6 scripts

@@ -1,6 +1,6 @@
 # Perp / CLOB derivative rail evaluation recipe
 
-Use this when Jordan shares a perps/DEX front end (Pangolin, Hyperliquid UI, dYdX, etc.) and
+Use this when <the user> shares a perps/DEX front end (Pangolin, Hyperliquid UI, dYdX, etc.) and
 asks whether it is a usable treasury rail and what markets are available.
 
 ## 1. Front end vs engine

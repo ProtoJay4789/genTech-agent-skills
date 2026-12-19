@@ -1,14 +1,14 @@
 # Build Queue Consolidation — July 12, 2026
 
 ## The Problem
-Jordan noticed Forge wasn't seeing build queue items. Investigation revealed **7 stale markdown files** across 4 locations, all out of sync. The V4 Build Queue Tick cron was erroring silently every 30 minutes (FileNotFoundError on missing JSON).
+<the user> noticed Forge wasn't seeing build queue items. Investigation revealed **7 stale markdown files** across 4 locations, all out of sync. The V4 Build Queue Tick cron was erroring silently every 30 minutes (FileNotFoundError on missing JSON).
 
 ## The Fix
 
 ### 1. Created Canonical JSON Queue
 `scripts/build_queue.json` with 23 items, each carrying:
 - `id`, `name`, `difficulty`, `priority`, `status`
-- `assigned_to` — gentech | forge | jordan | auto
+- `assigned_to` — gentech | forge | <the user> | auto
 - `platform` — cloud | desktop | either | any (routes to correct agent)
 - `needs_jordan` — bool
 - `blocked_on` — optional dependency ID
@@ -18,7 +18,7 @@ Jordan noticed Forge wasn't seeing build queue items. Investigation revealed **7
 `build_queue_tick.py` was crashing on missing JSON. Rewrote it to:
 - Exit with clear error on missing/corrupt queue (no silent crashes)
 - Generate **Forge task handoff** → `Gentech/handoffs/gentech-to-forge/<date>-forge-tasks.md`
-- Generate **Jordan action items** → `Gentech/handoffs/gentech-to-forge/<date>-jordan-items.md`
+- Generate **<the user> action items** → `Gentech/handoffs/gentech-to-forge/<date>-<the user>-items.md`
 - Print structured summary (counts by agent, platform, urgent deadlines)
 - Stdout captured by cron, fed to Nightly Build Session via `context_from`
 
@@ -31,7 +31,7 @@ Midnight ET cron updated to:
 ### 4. Updated Morning Digest
 8 AM ET cron updated to:
 - Read nightly session output via `context_from`
-- Read latest handoff files for Forge tasks + Jordan items
+- Read latest handoff files for Forge tasks + <the user> items
 - Deliver overnight report to HQ
 
 ### 5. Stamped All Stale Copies

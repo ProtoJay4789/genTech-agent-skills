@@ -120,7 +120,7 @@ If the retired provider is no longer in the chain, the script's premise is dead;
 
 ## Case study: Ollama Cloud cancellation, 2026-09-30
 
-Jordan cancelled the Ollama Cloud subscription at renewal and upgraded OpenCode Go to Go
+<the user> cancelled the Ollama Cloud subscription at renewal and upgraded OpenCode Go to Go
 Plus. The fleet migrated to `opencode-go` primary / `nous` fallback. Two hourly cron jobs
 had encoded the old doctrine:
 

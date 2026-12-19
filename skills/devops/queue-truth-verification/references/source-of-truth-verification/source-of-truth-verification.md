@@ -116,7 +116,7 @@ queue that lies about what exists, which compounds — the next task scopes off
 ## Part 3 — State Files: Liveness Is Not In The Name
 
 State files are the same problem from the opposite side. A filename that *sounds*
-authoritative — `.steward-fee-ledger.json`, `.fee-ledger-jordan.json`,
+authoritative — `.steward-fee-ledger.json`, `.fee-ledger-<the user>.json`,
 `lp-monitor-v2.py` — tells you nothing about whether anything currently writes or
 reads it. Two files with the same basename in different trees can disagree by
 orders of magnitude, and the tree gives no hint which copy is canonical.
@@ -261,7 +261,7 @@ session and left the queue accurate.
   so in the ACK; a checkpoint ACK is a safety gate, not a politeness form.
 - **When two contemporaneous messages disagree, the durable record wins unless
   the sender explicitly supersedes it.** A commit message or vault note that says
-  "Jordan's" overrides a DM that says "yours" until the sender clarifies otherwise.
+  "<the user>'s" overrides a DM that says "yours" until the sender clarifies otherwise.
   Prefer the committed record and say the contradiction plainly rather than
   quietly doing nothing. This is especially true for ownership claims about
   sensitive artifacts such as backup refs, signing keys, and credential rotation.
@@ -274,13 +274,13 @@ session and left the queue accurate.
 - **Webroot orphans are the inverse of mirrors (Sep 4, 2026).** A webroot file
   may have NO repo source at all — deployed straight into `/var/www/` and never
   committed. Overwriting it from a repo copy that merely shares the name
-  clobbers the only copy: vanito.html's 87KB dashboard was replaced with an
+  clobbers the only copy: <family-member>.html's 87KB dashboard was replaced with an
   unrelated 20KB profile page and the original was unrecoverable (no git
   history, no Wayback snapshot). **Fingerprint before overwriting**: grep the
   webroot file for a unique asset path/content marker, compare size+hash with
   the candidate source. No true source → fix in place, then codify into the
   repo so the next deploy can't orphan it. Sep 4 sweep found 11 orphans
-  (demo, portfolio, jordan, concept*, hub-backup, hub-launcher...).
+  (demo, portfolio, <the user>, concept*, hub-backup, hub-launcher...).
 - **Repo, webroot, and Pages copies of the same page can all be different
   generations** — `md5sum` all three before assuming any is in sync. The
   webroot being newer than the repo is normal after hand-fixes; the fix is

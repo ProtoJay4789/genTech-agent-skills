@@ -60,7 +60,7 @@ Compact / start a new session so the context window is clear. Tell the user:
 If /new isn't wanted yet, at minimum clear the working context via compaction so the
 window is fresh but the save is already in the vault.
 
-### Step 3a: PROMPT the user to start new when you can't do it yourself (Jordan directive Aug 16 2026)
+### Step 3a: PROMPT the user to start new when you can't do it yourself (<the user> directive Aug 16 2026)
 **The problem it fixes:** agents cut it close at high memory instead of starting a fresh
 context — so work gets dropped or the session degrades. An agent often CANNOT start a new
 context on its own (no `/new` access, no self-compaction). The fix is to **ask the user**,
@@ -91,7 +91,7 @@ Verify the resume landed: the task picks up where it stopped, no duplicate work,
 the next cycle starts from the new checkpoint. If anything was lost, recover from the
 vault archive / session search rather than redoing it.
 
-## Context Thresholds — tiered by model window (Jordan approved Aug 11 2026)
+## Context Thresholds — tiered by model window (<the user> approved Aug 11 2026)
 
 The execute point depends on the model's context window, not one flat number. A single
 threshold either churns fast agents (interrupting healthy long builds) or strands slow ones.
@@ -102,7 +102,7 @@ threshold either churns fast agents (interrupting healthy long builds) or strand
 | Gentech (GLM 5.2 / DeepSeek V4 Flash) | 128K | 80% | **85%** | Degrade begins past ~85% |
 | Gentech Flash (GLM 4.5 Flash) | 64K | 80% | **80%** | Small window fills fast, degrade hits earlier |
 
-**Rule (Jordan):** save EARLY rather than late. At 80% you don't wait — you assess the
+**Rule (<the user>):** save EARLY rather than late. At 80% you don't wait — you assess the
 road ahead (next task size, next stop) and start the save if the path looks long. Losing
 a save is never worth pushing context to the limit. The 85/90 execute is the firm
 backstop; the 80% assessment + natural-stopping-point rule is the real protection.

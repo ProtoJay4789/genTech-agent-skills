@@ -1,13 +1,13 @@
 # Session Corrections — July 2026
 
-Key corrections Vanito made this session that shaped the final format:
+Key corrections <family-member> made this session that shaped the final format:
 
 ## 1. Bracket vs Parenthesis Distinction (THE definitive rule)
 
 - **`[Brackets]`** = **Architecture** (song sections, voice assignment, structure — NOT sung)
 - **`(Parentheses)`** = **Acting** (delivery cues, tone, how a line is performed)
 
-Mental model from Vanito: "Brackets = architecture · Parentheses = acting"
+Mental model from <family-member>: "Brackets = architecture · Parentheses = acting"
 
 ### Correct examples:
 ```
@@ -56,7 +56,7 @@ Writing lyrics in chat = OK. Saving them to disk/vault/hub/GitHub = NOT OK witho
 
 ## 6. "Clean tags" meaning
 
-When Vanito says "write it with clean tags" he means:
+When <family-member> says "write it with clean tags" he means:
 - Clean `[VERSE 1]` style section labels
 - No tone descriptions inside brackets
 - Header metadata at top (Genre, Mood, Vocal)
@@ -71,7 +71,7 @@ No `---` or `***` between sections. Just blank lines.
 ## Jul 13 Session — Additional Corrections
 
 ### Vocal Style — ScreamSing (ZillaKami)
-Vanito wants KAGE's delivery to be **scream-singing** — like ZillaKami/City Morgue. Aggressive, rhythmic screaming with melody. NOT pure screaming, NOT emo/sad. Added `[ScreamSing]` bracket tag.
+<family-member> wants KAGE's delivery to be **scream-singing** — like ZillaKami/City Morgue. Aggressive, rhythmic screaming with melody. NOT pure screaming, NOT emo/sad. Added `[ScreamSing]` bracket tag.
 
 ### Tone — Cocky, Not Sad
 KAGE should sound cocky and aggressive, not sad/emotional. Added `[Cocky]` and `[Proud]` emotion tags.
@@ -80,7 +80,7 @@ KAGE should sound cocky and aggressive, not sad/emotional. Added `[Cocky]` and `
 When given an exact number, match to single character. Verify with Python counting only lyric text.
 
 ### Cost Awareness
-Vanito surprised by cumulative Seedance costs. Now requires: cost + balance + explicit OK before paid gen.
+<family-member> surprised by cumulative Seedance costs. Now requires: cost + balance + explicit OK before paid gen.
 
 ### Kimi ga Hirotta
 KAGE's perspective on meeting HIKARI. Mixed English/Japanese. Donna format.
@@ -88,10 +88,10 @@ KAGE's perspective on meeting HIKARI. Mixed English/Japanese. Donna format.
 ## Jul 14 Session — Additional Corrections
 
 ### Too Many Tags — SIMPLIFY
-Vanito rejected the stacked format `[Male][Cocky][ScreamSing][Verse]` saying it was **"too many tags"**. The correct format is just `[Verse]` or `[Chorus][Scream]` — only one additional tag max per section, and `[Scream]` is the only one that matters.
+<family-member> rejected the stacked format `[Male][Cocky][ScreamSing][Verse]` saying it was **"too many tags"**. The correct format is just `[Verse]` or `[Chorus][Scream]` — only one additional tag max per section, and `[Scream]` is the only one that matters.
 
 ### [ScreamSing] Does Not Work
-Vanito explicitly tested and confirmed `[ScreamSing]` is NOT a valid Donna tag. Use `[Scream]` instead (it works). `[ScreamSing]` should never be used again.
+<family-member> explicitly tested and confirmed `[ScreamSing]` is NOT a valid Donna tag. Use `[Scream]` instead (it works). `[ScreamSing]` should never be used again.
 
 ### Clean Tag Format Finalized
 The approved "clean tags" format for Donna music mode is now:
@@ -104,7 +104,7 @@ The approved "clean tags" format for Donna music mode is now:
 - No stacking beyond one tag per line (`[Chorus][Scream]` is max)
 
 ### Character Count Flexibility
-Vanito changed character targets mid-session multiple times (2699→2690→2500→2400→2100). Always ask if not 100% sure. EXACT precision required (±1 char).
+<family-member> changed character targets mid-session multiple times (2699→2690→2500→2400→2100). Always ask if not 100% sure. EXACT precision required (±1 char).
 
 ### Mixed JP/EN Confirmed
 KAGE's song should mix Japanese and English lines (full alternating lines, not single words). Use natural Japanese phrasing with ！ marks for aggressive delivery.
@@ -112,7 +112,7 @@ KAGE's song should mix Japanese and English lines (full alternating lines, not s
 ## Jul 14 Session — Album Art & Image Editing Corrections
 
 ### "Soldier" → "Street Kid" — Backstory Correction
-Vanito corrected "Story of a Soldier" in the poster. KAGE's backstory is NOT a soldier — he's a street kid from Shinjuku alleys who found a guitar in a dumpster at 16. Changed to "street kid" / "alley kid" metaphors. See `lyrics-writing` skill for the full character lore rule.
+<family-member> corrected "Story of a Soldier" in the poster. KAGE's backstory is NOT a soldier — he's a street kid from Shinjuku alleys who found a guitar in a dumpster at 16. Changed to "street kid" / "alley kid" metaphors. See `lyrics-writing` skill for the full character lore rule.
 
 ### Two Image Editing Tools — Cost & Capabilities
 
@@ -138,20 +138,20 @@ When editing a poster/album art through multiple rounds:
 2. **Clear prompt structure:** list exactly what to change, what to keep, and what to remove
 3. **Text rendering:** gpt-image-2 handles English text best when prompted with the exact font description ("distressed white font with red drop shadows"); FLUX 2 struggles with text
 4. **Check with vision_analyze** after each round — verify text renders correctly
-5. **KAGE appearance** — when Vanito says "put him back to how he looked originally," that means: sleeveless black t-shirt with "VOICE CRACKING STILL TOP THREE" on back, dark pants, messy black hair. NOT the leather jacket / studs / cross necklace version.
+5. **KAGE appearance** — when <family-member> says "put him back to how he looked originally," that means: sleeveless black t-shirt with "VOICE CRACKING STILL TOP THREE" on back, dark pants, messy black hair. NOT the leather jacket / studs / cross necklace version.
 6. **Props add story** — a black electric guitar on the ground to the left of KAGE, a crumpled paper with song lyrics between the characters
-7. **Ground papers** — Vanito may want only ONE specific paper on the ground (the Yami no Naka De lyrics), not multiple scattered papers
+7. **Ground papers** — <family-member> may want only ONE specific paper on the ground (the Yami no Naka De lyrics), not multiple scattered papers
 
 ### 🔴 CRITICAL: AI Cannot Do Surgical Edits (Jul 14 Final Round)
 
 **Confirmed across 8+ attempts:** Neither FLUX 2 nor GPT-Image-2 can keep characters identical while making changes. Every img2img call regenerates the full image — characters change, text hallucinates, background shifts.
 
-**When Vanito says "they look different from what I had" — STOP iterating with AI tools.** The solution is not more prompt engineering. Options:
+**When <family-member> says "they look different from what I had" — STOP iterating with AI tools.** The solution is not more prompt engineering. Options:
 1. **Accept the closest version** and move on
 2. **Delegate to Forge** for real compositing (see delegation pattern below)
 3. **Start from the ORIGINAL source** (not the last edited version) and try one final batch prompt with ALL changes together
 
-**Key poster changes Vanito wanted in the final round:**
+**Key poster changes <family-member> wanted in the final round:**
 - Title: "SCREAM: Story of a Soldier" → "KIMI GA HIROTTA" + "You Picked It Up"
 - Remove ALL scattered ground papers
 - Add black guitar lying flat on ground left of KAGE
@@ -178,7 +178,7 @@ When AI image editing fails 3-5 times, delegate to Forge with:
 
 ### [MALE][BRIDGE][SCREAM] is WRONG — Scream Gets Its Own Section
 
-Vanito corrected the triple-stacked tag `[MALE][BRIDGE][SCREAM]`. The scream should be its own standalone section with its own tag — NOT stacked on the bridge.
+<family-member> corrected the triple-stacked tag `[MALE][BRIDGE][SCREAM]`. The scream should be its own standalone section with its own tag — NOT stacked on the bridge.
 
 **Correct pattern for a duet scream moment:**
 
@@ -207,7 +207,7 @@ The explosion!
 
 ### Duet Format Confirmed
 
-When Vanito asks for "tags for vocals male or female", use:
+When <family-member> asks for "tags for vocals male or female", use:
 - `[MALE]` on KAGE sections
 - `[FEMALE]` on HIKARI sections
 - `[DUET]` when they sing together
@@ -218,7 +218,7 @@ When Vanito asks for "tags for vocals male or female", use:
 
 | Signal | Format | Example |
 |--------|--------|---------|
-| Vanito says nothing | Clean Tags | `[Verse]`, `[Chorus][Scream]` |
+| <family-member> says nothing | Clean Tags | `[Verse]`, `[Chorus][Scream]` |
 | "write the lyrics with vocals male/female and tone" | Full Lyrics Format | `[MALE][VERSE]`, `[FEMALE][CHORUS]` |
 | "add scream tag or aggressive or soft tags" | Add `[SCREAM]` + tone cues to Full Format | Standalone `[MALE][SCREAM]` section |
 | "clean tags" | Clean Tags (minimal, no voice tags) | `[Verse]`, `[Chorus][Scream]` |
@@ -240,7 +240,7 @@ When the vision API (provider Console Go) fails with "Upstream request failed" o
 
 ### Section Label MUST Come First, Then Gender
 
-Vanito explicitly corrected the tag order. The old format `[MALE][VERSE]` was causing Donna AI to sing the wrong parts — it wasn't parsing correctly.
+<family-member> explicitly corrected the tag order. The old format `[MALE][VERSE]` was causing Donna AI to sing the wrong parts — it wasn't parsing correctly.
 
 **Correct format (confirmed working):**
 
@@ -267,7 +267,7 @@ You wouldn't get it
 - Old: `[FEMALE][CHORUS]` → New: `[CHORUS 1]` then `[FEMALE - STYLE]`
 - Old: `[DUET][FINAL CHORUS]` → New: `[FINAL CHORUS]` then `[MALE & FEMALE - STYLE]`
 
-**Vanito's exact words:**
+**<family-member>'s exact words:**
 "The problem is that with the brackets, you're not adding verse one, two, three, nothing like that in front of like who's singing, like the female and male. You did it at the end where you said outro, dash, female, dash, melodic, fading, bracket. You did that right, but everything on top is missing."
 
 Then: "All you need to do really is add verse, the intro bracket, verse bracket, one, two, three, stuff like that."

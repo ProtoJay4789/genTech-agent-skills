@@ -23,7 +23,7 @@ metadata:
 
 ## The default is MERGE, not create — a standing preference, not a cleanup task
 
-**Jordan's rule for this library:** *"by default look into merging relevant skills instead of creating so many
+**<the user>'s rule for this library:** *"by default look into merging relevant skills instead of creating so many
 new ones — it'd be more helpful for you too, and it'd be less confusion for agents to load up skills."*
 
 So the question before `skill_manage create` is never *"is this worth writing down?"* — it is **"which existing

@@ -8,7 +8,7 @@ The mechanism was the fault, not the content. Two root causes, two fixes.
 `scripts/refresh-harness-state.sh` substituted `sys.argv[2]` (the raw `- detail:`
 line from execution-log.md) verbatim into the `- Change:` line of
 `facts/harness-state.md`. Result: internal batch-job IDs and code spans leaked
-into the file Jordan reads, and a false provider-migration claim survived three
+into the file <the user> reads, and a false provider-migration claim survived three
 cycles.
 
 Fix — sanitise before substitution:

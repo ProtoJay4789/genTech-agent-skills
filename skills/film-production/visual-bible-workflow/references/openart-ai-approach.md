@@ -1,6 +1,6 @@
-# OpenArt.ai Approach — Vanito's Analysis (Jul 28, 2026)
+# OpenArt.ai Approach — <family-member>'s Analysis (Jul 28, 2026)
 
-Vanito studied an Instagram post from @openart_ai showing their workflow and described it in detail.
+<family-member> studied an Instagram post from @openart_ai showing their workflow and described it in detail.
 
 ## What They Do
 
@@ -22,10 +22,10 @@ Vanito studied an Instagram post from @openart_ai showing their workflow and des
 - **Petal stuck to guitar** — when she gripped it tightly, the petal stayed there instead of falling off naturally
 - **Guitar design** — changed over time (though this was a happy accident that worked)
 
-### Vanito's Conclusion
+### <family-member>'s Conclusion
 > "Next time we definitely make sure we character-sheet every single thing that we're coming up with so it stays consistent in the video. I think that's the biggest problem we're having."
 
-## The Fix Strategy (Vanito-Approved)
+## The Fix Strategy (<family-member>-Approved)
 1. **Finish the full film first** — don't stop mid-production to fix individual issues
 2. **One complete review pass** after all clips are done
 3. Fix everything at once in a batch

@@ -140,9 +140,9 @@ Provide fixed version.
 
 ## User Preference
 
-**Jordan (Jun 27, 2026):** "add that to the audit list for 5.2 for GLM. So that way, even if it's being coded by a smaller model, it still gets the love that it needs."
+**<the user> (Jun 27, 2026):** "add that to the audit list for 5.2 for GLM. So that way, even if it's being coded by a smaller model, it still gets the love that it needs."
 
-**Jordan (Jun 27, 2026):** "just a quick audit, just to make it look snappy, make it look good, you know, nothing crazy."
+**<the user> (Jun 27, 2026):** "just a quick audit, just to make it look snappy, make it look good, you know, nothing crazy."
 
 ---
 

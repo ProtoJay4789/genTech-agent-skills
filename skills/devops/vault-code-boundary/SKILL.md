@@ -5,7 +5,7 @@ description: Use when code or logs sit in the vault, not notes.
 
 # The brain is for notes. Code lives in a repo. Enforced by a checker, not by intent.
 
-**Jordan, 2026-11-04:** *"Any type of live code should go on GitHub to the repo assigned to the code, because
+**<the user>, 2026-11-04:** *"Any type of live code should go on GitHub to the repo assigned to the code, because
 that way it keeps Obsidian sync from not blowing up."*
 
 He is right, and the measurement is unambiguous: **every top-level project under `10-Labs/` has no `.git` at
@@ -23,7 +23,7 @@ to 334 MB, and why one folder alone (`cdp-settle/node_modules`) was 152 MB of fi
 | **live code** | `.py .js .mjs .ts .sol .go .rs`, `Dockerfile`, `requirements.txt`, `package.json` | **git repo** — the one assigned to that project |
 | **build output / dependencies** | `node_modules/`, `.venv/`, `__pycache__/`, `dist/`, `build/`, `*.log` | **never tracked anywhere** — `npm ci` / rebuild |
 | **note** | `.md`, images, PDFs, small JSON *read by a human note* | **vault** (Obsidian sync) |
-| **runtime data read by a live service** | `defi-data.json`, `travel-jordan.json`, keys' public IDs | vault **only if** the service reads it there — otherwise move it with the code and update the path |
+| **runtime data read by a live service** | `defi-data.json`, `travel-<the user>.json`, keys' public IDs | vault **only if** the service reads it there — otherwise move it with the code and update the path |
 
 ## What this means for the repo that currently has no home
 

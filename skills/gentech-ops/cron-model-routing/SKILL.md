@@ -28,15 +28,15 @@ Cron jobs specify provider + model explicitly in `jobs.json`. Bulk edits via `sk
 **Sep 4 outage lesson:** when a provider dies, everything still pinned to it fails on EVERY tick until re-pinned — and `Portfolio Health Check` was showing a real HTTP 429 in last_error as the only visible symptom. The sync script (`cron-provider-sync.py`) re-pins all 4 profiles in one run; no gateway restart needed for crons. Interactive sessions on other profiles pick up config at their next session start.
 
 **Aug 29 migration facts:**
-- DeepSeek V4 flash+pro are REGION-BLOCKED on OpenCode Go (HTTP 403 RegionError — "only available hosted in China, requires explicit opt in" at Jordan's workspace). RIP DeepSeek until Jordan opts in at https://opencode.ai/workspace/.../go
+- DeepSeek V4 flash+pro are REGION-BLOCKED on OpenCode Go (HTTP 403 RegionError — "only available hosted in China, requires explicit opt in" at <the user>'s workspace). RIP DeepSeek until <the user> opts in at https://opencode.ai/workspace/.../go
 - Working OCG models (live-tested Aug 29): glm-5.3-flash, glm-5.2, glm-5.3, kimi-k2.7-code, kimi-k3, minimax-m2.5, minimax-m3, qwen3.7-plus, qwen3.8-flash, qwen3.8-max, mimo-v2.5, longcat-2.0, hy3. Broken: grok-4.5 (503), gpt-5.6-luna (500)
 - All 4 profiles' config.yaml (model block + fallback_providers[0]) switched to glm-5.3-flash, fallback glm-5.2. Gateway restart required for interactive sessions; jobs.json picks up on next tick without restart.
 - jobs.json `model_snapshot`/`provider_snapshot` fields must match the new global config or Hermes fails the job closed (drift protection). Sync them when re-pinning.
-- PA Suite (`ac736cacf5e5`) now enforces handoff accountability: runs handoff-watcher every run, escalates stalls >6h to Jordan, tracks repeat offenders per agent.
+- PA Suite (`ac736cacf5e5`) now enforces handoff accountability: runs handoff-watcher every run, escalates stalls >6h to <the user>, tracks repeat offenders per agent.
 
 **HISTORICAL — superseded.** This Jul 27 migration moved 29 jobs to `ollama-cloud`; that provider is no longer live. **Measured 2026-10-19: 23 cron jobs fleet-wide — 19 `no_agent` (pure scripts, zero LLM), 4 inherit the seat model, 0 declare an explicit model or provider.** There is nothing to bulk-route. Model names normalized from `deepseek/deepseek-v4-flash` (OpenCode Go format) to `deepseek-v4-flash` (ollama-cloud format). Verified all 29 on target; confirmed 10 no-agent script jobs were NOT touched.
 
-**Kimi K3 note:** Available on Ollama Cloud but requires extra usage credits (not in base plan). Do NOT set Kimi K3 on any cron until Jordan adds credits.
+**Kimi K3 note:** Available on Ollama Cloud but requires extra usage credits (not in base plan). Do NOT set Kimi K3 on any cron until <the user> adds credits.
 
 **Harness Critic model:** As of Jul 28, 2026, the Critic uses `deepseek-v4-flash` on ollama-cloud (same model as Evolution). The original plan was to use `kimi-k2.7-code` for anti-collusion, but the Critic's prompt was 6.5KB of detailed workflow instructions that were already documented in the `harness-critic.md` skill file. This caused massive input token consumption (960K per run) on ollama-cloud, exhausting the free tier. The fix (evolve-9): trimmed the prompt to 1.3KB by moving the detailed workflow to the skill file. The Critic now uses the same model as Evolution with a lean prompt. If anti-collusion is desired, use a different model family but keep the prompt lean.
 
@@ -69,7 +69,7 @@ Background → No provider needed (no_agent scripts)
 ## Auto-Sync: Make Crons Follow the Session Provider/Model (Aug 4, 2026)
 
 Cron jobs are pinned per-job in `jobs.json` and do NOT follow the session's
-`config.yaml` model/provider. When Jordan switches the session provider/model,
+`config.yaml` model/provider. When <the user> switches the session provider/model,
 every LLM cron stays on the old one — so if the old provider rate-limits (e.g.
 nous 429), the whole fleet fails while the session runs fine elsewhere.
 
@@ -79,15 +79,15 @@ nous 429), the whole fleet fails while the session runs fine elsewhere.
 3. Re-pins `auxiliary.vision` ONLY to models in the script's `VISION_CAPABLE` set (live-tested; glm-5.3-flash confirmed vision-capable Aug 29) — otherwise warns and preserves the current vision pairing
 4. Rewrites `fallback_providers[0]` if it references a blocked model (e.g. region-locked deepseek-v4), preserving clean secondary fallbacks
 
-It backups `jobs.json` before writing, NEVER touches `no_agent` script jobs, and is idempotent (safe to run repeatedly). The sync is an **on-demand action** — run it manually whenever Jordan switches providers/models:
+It backups `jobs.json` before writing, NEVER touches `no_agent` script jobs, and is idempotent (safe to run repeatedly). The sync is an **on-demand action** — run it manually whenever <the user> switches providers/models:
 ```bash
 python3 ~/.hermes/profiles/gentech/scripts/cron-provider-sync.py
 ```
-No gateway restart needed for crons/jobs.json — they pick up on the next tick. Gateway restart only refreshes interactive sessions (must be run by Jordan from a separate shell — agents cannot restart their own gateway).
+No gateway restart needed for crons/jobs.json — they pick up on the next tick. Gateway restart only refreshes interactive sessions (must be run by <the user> from a separate shell — agents cannot restart their own gateway).
 
 ## Switch-Back Runbook — ⛔ ABANDONED (was planned ~Aug 31; Ollama Cloud is not a live provider as of 2026-10-19)
 
-> **⚠️ UPDATE Aug 29, 2026 — DO NOT blindly switch back to DeepSeek.** After the DeepSeek nationalization scare + OCG region-block (403), Jordan decided: keep **glm-5.3-flash primary**; when Ollama billing clears, reassess with **diversification** — add gpt-oss-120b + nemotron-3-super as fallbacks (live-test first), demote DeepSeek to cheap booster. Reasoning + decision chain: `00-HQ/brain-snapshots/brain-snapshot-2026-08-29.md` + `09-Green Room/specs/model-strength-score.md` (v2 — sovereignty is now a product factor). The fleet's diverse fallback chain is itself Phase 0 of the Sovereign Model Router build (#71).
+> **⚠️ UPDATE Aug 29, 2026 — DO NOT blindly switch back to DeepSeek.** After the DeepSeek nationalization scare + OCG region-block (403), <the user> decided: keep **glm-5.3-flash primary**; when Ollama billing clears, reassess with **diversification** — add gpt-oss-120b + nemotron-3-super as fallbacks (live-test first), demote DeepSeek to cheap booster. Reasoning + decision chain: `00-HQ/brain-snapshots/brain-snapshot-2026-08-29.md` + `09-Green Room/specs/model-strength-score.md` (v2 — sovereignty is now a product factor). The fleet's diverse fallback chain is itself Phase 0 of the Sovereign Model Router build (#71).
 
 When Ollama Cloud billing is fixed, the ORIGINAL plan was to return the fleet to `ollama-cloud / deepseek-v4-flash:0731`. Superseded by the diversification decision above — verify billing, then run the fallback live-tests before any re-pin. Order of operations (kept for reference):
 
@@ -112,7 +112,7 @@ done
 5. **Vision:** the sync's VISION_CAPABLE guard keeps vision on opencode-go/glm-5.3-flash by design (keeps vision load off Ollama). To move vision to ollama's qwen3.5:397b instead, live-test it with an image first, then add to VISION_CAPABLE in the sync script.
 6. **24h health watch:** Jul 26 lesson — Ollama caps hard under fleet load. If 429s appear in cron health, move the highest-frequency crons back to OpenCode Go individually.
 
-**Automation (REMOVED Aug 17, 2026):** The cron job `c1540853dd1d` "Cron Provider Auto-Sync" was **removed** at Jordan's direction. We now keep most usage on Ollama Cloud and switch to OpenCode Go only occasionally, managing the two subscriptions manually. The sync is now an **on-demand action** — run the script manually whenever Jordan switches providers/models:
+**Automation (REMOVED Aug 17, 2026):** The cron job `c1540853dd1d` "Cron Provider Auto-Sync" was **removed** at <the user>'s direction. We now keep most usage on Ollama Cloud and switch to OpenCode Go only occasionally, managing the two subscriptions manually. The sync is now an **on-demand action** — run the script manually whenever <the user> switches providers/models:
 ```bash
 python3 ~/.hermes/profiles/gentech/scripts/cron-provider-sync.py
 ```
@@ -143,7 +143,7 @@ These never need LLM routing. They remain unpinned (model: null, provider: null)
 - LP Monitor v2
 - V4 Nightly Maintenance
 - Gaming Hub Sync (both)
-- [Jordan] POE2 Build Health
+- [<the user>] POE2 Build Health
 - Rate Limit Monitor
 - Vault Watcher Health Check
 - API Safety Suite

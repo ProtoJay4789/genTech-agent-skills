@@ -8,7 +8,7 @@ tags: [memory, context, tiering, agentic-behavior, fleet]
 
 # Memory Tiering — Intelligence for Intelligence
 
-Jordan's model (Aug 20, 2026): an agent's always-loaded memory (MEMORY.md / USER.md)
+<the user>'s model (Aug 20, 2026): an agent's always-loaded memory (MEMORY.md / USER.md)
 should NOT be a dump. It should be a **curated index** of the facts we touch every
 session, with everything else parked in the vault brain where it's one search away.
 
@@ -28,13 +28,13 @@ Two tiers:
 ## Tiering rules — what stays ALWAYS-LOADED vs ARCHIVES
 
 ### ALWAYS-LOADED (keep in MEMORY.md/USER.md)
-- **Identity**: who the agent is, personality, speech, the boss (never call Jordan
-  terms of endearment — only Vanito).
+- **Identity**: who the agent is, personality, speech, the boss (never call <the user>
+  terms of endearment — only <family-member>).
 - **Core rails/keys**: payment rails, wallets, canonical repos, the strategy that
   shapes every decision.
 - **Standing rules/red lines**: "never fake receipts," "spend less," "blockers flag
   immediately," "build first talk later."
-- **Recurring topics** (per Jordan Aug 20): agentic treasury, x402, AWS, APIs — these
+- **Recurring topics** (per <the user> Aug 20): agentic treasury, x402, AWS, APIs — these
   come up every session, keep them.
 - **Active commitments with near deadlines.**
 

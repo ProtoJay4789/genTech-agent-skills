@@ -9,7 +9,7 @@ Never prints the bot token (any accidental echo is masked).
 
 Usage:
   python3 room-membership-probe.py --chat <telegram-group-id> \
-      --person 7105876857=jordan --person 8722596779=josephine
+      --person 7105876857=<the user> --person 8722596779=josephine
 
   # token comes from --env (default: $HERMES_HOME/.env, else --profile's .env)
   python3 room-membership-probe.py --profile /opt/data/profiles/<seat> \

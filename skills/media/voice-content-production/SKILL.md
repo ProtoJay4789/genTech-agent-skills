@@ -16,11 +16,11 @@ trigger: "When the user wants voice content created — diss tracks, raps, podca
 | Steve Harvey | `Rxk9LQxvNFEplpjjsjuN` | Punchy, confident, **SLOW** | Social storytelling, daily content |
 | Optimus Prime (Peter Cullen) | `xQbwtCgzouB5QdCSd0Z7` | Gravelly, authoritative | Bad cop, dramatic narration, rap |
 | Uncle Iroh | `NqA7ncEPGGt1nDbCrDex` | Warm, wise | Good cop, comedy, wisdom drops |
-| Vanito | `eMQtaKLvw87ksRqmQVpS` | Energetic, competitive | Roasts, reactions, self-deprecation |
+| <family-member> | `eMQtaKLvw87ksRqmQVpS` | Energetic, competitive | Roasts, reactions, self-deprecation |
 | Christel | `kb3G0tkYW7pEGVlHEdu5` | Warm, supportive | Good cop, positive reinforcement |
 | Jocelyn (English) | `dwPf6y3q42Kdh7xBSGKx` | Warm, Filipino accent | GenTech Academy, narration, educational content |
 
-> **Voice naming convention (Jordan, Aug 13, 2026):** voices are named after the VOICE itself, NOT the agent they're tied to. "YoYo"→"Optimus Prime", "Gentech-Iroh"→"Uncle Iroh". Real people's voices (Vanito, Christel, Jocelyn, Steve Harvey, IvanOnTech) keep their names. **Mako (`TkEJnN27nf5BsX1xwrLB`) was DELETED** — it wasn't distinctive. Do not reference it.
+> **Voice naming convention (<the user>, Aug 13, 2026):** voices are named after the VOICE itself, NOT the agent they're tied to. "YoYo"→"Optimus Prime", "Gentech-Iroh"→"Uncle Iroh". Real people's voices (<family-member>, Christel, Jocelyn, Steve Harvey, IvanOnTech) keep their names. **Mako (`TkEJnN27nf5BsX1xwrLB`) was DELETED** — it wasn't distinctive. Do not reference it.
 
 ## Rename / Delete an ElevenLabs Voice
 **Correct rename endpoint — `POST /v1/voices/{voice_id}/edit` with form-data `-F name=...`:**
@@ -251,7 +251,7 @@ For analyzing/reviewing existing music files (not generating), use the `audio-an
 - **Payment fallback chain:** Prefer `mcp_blockrun_blockrun_speech` tool for ElevenLabs voice (x402, no key needed). If it fails (gateway error 502, low wallet), fall back to **direct ElevenLabs API via curl** with the configured API key — this is the reliable path for custom clone voices. The `text_to_speech` tool (Edge TTS) is last-resort-only for informational/non-character audio — the user explicitly rejects it for character voices. Verify audio output with `file` command (should return "Audio file with ID3" not "JSON data").
 - **Voice ID search failures:** Custom voice IDs from voice lists may return "Not Found" errors. Have backup voices ready (e.g., Brian `nPczCjzI2devNBz1zQrb` for deep/warm tones). Test voice IDs before production use.
 - **Audio format verification:** Use `file /tmp/audio.mp3` to confirm proper audio format. Should show "Audio file with ID3 version 2.4.0, contains: MPEG ADTS..." for MP3 or "Ogg data, Opus audio" for OGG. JSON responses indicate authentication or format issues. **Format is not completeness** — a valid MP3 header on a truncated or partial render passes `file` and plays three seconds of a forty-second script. Read the DURATION too: `ffprobe -v quiet -show_entries format=duration,bit_rate -of default=nw=1 out.mp3`, then compare the seconds against `words ÷ 2.4` at speaking pace. A render that is short by more than a few percent was cut, not spoken; re-synthesise rather than shipping it.
-- **Edge TTS fallback:** When ElevenLabs API key is invalid or credits are depleted, use Edge TTS as a free fallback. Voice mapping: Steve Harvey → `en-US-AndrewNeural` (rate=-5%, pitch=-2Hz), Vanito → `en-US-BrianNeural`. See `speech-engine` skill for full integration pattern.   <!-- ⚠️ not installed (checked 2026-11-17): no skill named `speech-engine` exists on this seat -->
+- **Edge TTS fallback:** When ElevenLabs API key is invalid or credits are depleted, use Edge TTS as a free fallback. Voice mapping: Steve Harvey → `en-US-AndrewNeural` (rate=-5%, pitch=-2Hz), <family-member> → `en-US-BrianNeural`. See `speech-engine` skill for full integration pattern.   <!-- ⚠️ not installed (checked 2026-11-17): no skill named `speech-engine` exists on this seat -->
 - **Cron job TTS silence:** When writing cron job prompts that should generate voice, the prompt MUST explicitly say "You MUST call the text_to_speech tool" and "If you only output text without calling the tool, the voice message will not be delivered." Without this, the cron runner writes the script text but never generates audio. Proven on Daily Digest cron (May 25, 2026).
 
 ## Demo Video Voiceover Workflow
@@ -265,7 +265,7 @@ For hackathon demo video voiceover (segmented generation, cleaning, concatenatio
 - **Diss tracks:** Multiple voices roasting a target (comedy)
 - **Roasts (educational):** Roast a topic to make learning fun — history, science, math. "Let me tell you about Napoleon, this short king syndrome having—" makes facts stick better than a textbook.
 - **Roasts (social):** Roast a trend, news event, or public figure. Comedy gold for social clips.
-- **Roasts (self-deprecation):** Vanito voice roasting himself or the team. Relatable, shareable.
+- **Roasts (self-deprecation):** <family-member> voice roasting himself or the team. Relatable, shareable.
 - **Podcast intros:** Steve Harvey voice introducing topics
 - **Agent-Repairathy:** Good cop (Christel/Iroh) + Bad cop (Optimus) therapy sessions
 - **Daily digest:** Steve Harvey voice + market summary
@@ -281,7 +281,7 @@ Categories with ready-to-use scripts:
 - **Crypto/DeFi Roasts:** Rug pulls, NFT holders, "not financial advice", yield farmers
 - **Self-Roasts:** Friday deploys, agent stack chaos, GenLayer Builder Program grind
 - **Educational Roasts:** Napoleon, black holes, imaginary numbers
-- **Roast Battles:** Optimus vs Vanito, Steve Harvey vs Uncle Iroh (multi-voice)
+- **Roast Battles:** Optimus vs <family-member>, Steve Harvey vs Uncle Iroh (multi-voice)
 
 **Social clip format:** 15-30 seconds, pick punchiest 2-3 lines, add captions.
 **Hashtags:** #Roast #TechHumor #CryptoRoast #AgentArena #GenTechLabs

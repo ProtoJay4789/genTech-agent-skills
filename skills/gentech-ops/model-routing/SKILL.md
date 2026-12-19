@@ -173,7 +173,7 @@ probes each rail's model list **separately from the chat lane** — it never inf
   input_tokens, cached_input_tokens, output_tokens}` plus per-day `buckets`. It is **USD**, not a percent. Read it
   instead of counting our own calls. (`/v1/usage` still 404s — the path is `/api/usage`.)
 
-### Rail failover — standing rules (Jordan: *"when opencode go fills up, we switch everything to ollama cloud and use the same models. We should have rules for this"*)
+### Rail failover — standing rules (<the user>: *"when opencode go fills up, we switch everything to ollama cloud and use the same models. We should have rules for this"*)
 
 1. **A monitor READS the binding, never hardcodes it.** `model.provider` in `config.yaml` is the answer. A gate
    with a constant rail in it keeps reporting on the wrong rail forever — and, worse, reports GREEN about the
@@ -196,7 +196,7 @@ probes each rail's model list **separately from the chat lane** — it never inf
 6. **Return only on evidence** — the primary's window has reset *and* a completion succeeds there. Never on a
    timer: a timer does not know whether the provider actually reset.
 7. **Never silently.** Record from, to, the measured percentage, the reason, and the reset that will undo it.
-8. **Report EVERY rail in the chain, each against its own meter** (Jordan: *"This should have the primary and
+8. **Report EVERY rail in the chain, each against its own meter** (<the user>: *"This should have the primary and
    fallback usage"*). A fallback is not decoration — it serves traffic the moment the primary runs dry, and on a
    metered rail it is also money. Reporting only the primary hides both the bill and the capacity that actually
    carries the fleet. Read the chain from `fallback_providers` in `config.yaml`, in order, and label each rung.
@@ -274,7 +274,7 @@ a reply of `OK` is the same string whether the primary or the fallback produced 
 - **Subagents:** **no `delegation` config exists on any seat — subagents INHERIT the parent seat's model.** Set `delegation.provider`/`delegation.model` only if you deliberately want to change that.
 - **Cron jobs (30 fleet-wide):** **0 declare an explicit model or provider** — every job inherits the seat
   model. That is an unfilled decision, not a policy: mechanical jobs (backups, list audits, liveness probes)
-  are on the same tier as reasoning work. **Routing is Jordan's to set; propose, never switch on an inference.**
+  are on the same tier as reasoning work. **Routing is <the user>'s to set; propose, never switch on an inference.**
 
 ### Route by job SHAPE, not by department
 
@@ -294,7 +294,7 @@ Treasury's position polling is no-LLM. Media generation is not a router job at a
 record it when you pin a tier.
 
 **⚠️ Pin the TIER, never the model name**, and keep one name→tier map. Names change; tiers do not.
-(Jordan: *intent is the constant; model names are the variable.*)
+(<the user>: *intent is the constant; model names are the variable.*)
 - **Newest DeepSeek model:** V4.1-Flash (released 10 Sep 2026) — **we already run it.** A newer *build*, `-1017` (17 Oct 2026), is what our fallback points at. V4.1-**Pro** is named but not announced.
 - **Metering:** `GET /usage` on the OpenCode Go rail. Gate on the **monthly** percent — it binds before weekly/rolling. See `provider-quota-diagnosis`.
 
@@ -468,7 +468,7 @@ blockrun_chat(
   ```
   `GET https://inference-api.nousresearch.com/v1/models` lists 426 models including `moonshotai/kimi-k2.7-code` and `moonshotai/kimi-k3`. Direct API calls need a browser User-Agent header (Cloudflare 403 otherwise) — full recipe in `references/nous-inference-api-direct.md`. **The portal REST API is not at portal.nousresearch.com/api/* — every guessed path 404s. The headers are the reliable surface.**
   - **⚠️ Sep 12 correction:** `glm-5.3-flash` is **dead as an AUDIT model** (Z.AI `1113`; Ollama Cloud weekly-capped 429). AUDIT second-opinion now = **Kimi K2.7-code via Nous** (`moonshotai/kimi-k2.7-code`, live). Same for the Critic slot — keep it off glm until Z.AI is re-funded. See E-17 in the error runbook.
-- **OpenCode Go / Go Plus — LIVE PRIMARY (Jordan's directive, 2026-10-15 — this REPLACES the stale "RETIRED" note that used to sit here).** We run `provider: opencode-go`, `base_url https://opencode.ai/zen/go/v1`, on **Go Plus** ($40/mo). Models are included against a **per-model monthly dollar allowance**, e.g. DeepSeek V4.1 Flash **$160**, GLM-5.3-Flash **$180**, GLM-5.3 **$120**, Kimi K2.6 **$240**. **Token prices are identical on Go and Go Plus — the plan buys ALLOWANCE, not cheaper tokens.** The binding constraint is the **monthly** cap per model (5-hour = 20%, weekly = 50%, monthly = 100% of the allowance); past it, **free models (LongCat 2.5 Preview Free, Step 5 Preview Free, Cat Jam Free) remain usable rather than hard-blocking**. Requests MUST carry a stable **`x-opencode-session`** header — OpenCode uses it for routing and prompt caching, and without it you pay full price for uncached tokens. Hermes sends it only on builds after v0.21.0; ours is v0.21.5 (verified 2026-10-15). DeepSeek V4.1 Flash is **half price off-peak** — see `provider-quota-diagnosis/references/opencode-go-cost-model.md`.
+- **OpenCode Go / Go Plus — LIVE PRIMARY (<the user>'s directive, 2026-10-15 — this REPLACES the stale "RETIRED" note that used to sit here).** We run `provider: opencode-go`, `base_url https://opencode.ai/zen/go/v1`, on **Go Plus** ($40/mo). Models are included against a **per-model monthly dollar allowance**, e.g. DeepSeek V4.1 Flash **$160**, GLM-5.3-Flash **$180**, GLM-5.3 **$120**, Kimi K2.6 **$240**. **Token prices are identical on Go and Go Plus — the plan buys ALLOWANCE, not cheaper tokens.** The binding constraint is the **monthly** cap per model (5-hour = 20%, weekly = 50%, monthly = 100% of the allowance); past it, **free models (LongCat 2.5 Preview Free, Step 5 Preview Free, Cat Jam Free) remain usable rather than hard-blocking**. Requests MUST carry a stable **`x-opencode-session`** header — OpenCode uses it for routing and prompt caching, and without it you pay full price for uncached tokens. Hermes sends it only on builds after v0.21.0; ours is v0.21.5 (verified 2026-10-15). DeepSeek V4.1 Flash is **half price off-peak** — see `provider-quota-diagnosis/references/opencode-go-cost-model.md`.
 - **ClawRouter (BlockRun)** — NEW fallback provider, installed + enabled Aug 7, 2026. Local proxy on `127.0.0.1:8402/v1`, 71 models/12 labs behind ONE provider, wallet-signature auth, USDC per-request via x402 on Base/Solana. By BlockRun (same as blockrun wallet). **Run as durable systemd service `clawrouter-proxy.service` (NOT a session background process — that dies on restart and kills the provider for all 4 groups).** Wallet `0xf5f99007...9280D` (Base USDC, default chain) + Solana `BX9ELMCG...`. Default pinned to `free/deepseek-v4-flash` (exact id — `free` alias routes to gpt-oss-120b). All 4 TG groups share one Hermes config, so the provider propagates automatically. Setup + pitfalls in `references/clawrouter-provider.md`.
   - **Free-tier congestion is the #1 failure mode.** `free/deepseek-v4-flash` is hammered by everyone; a slow upstream stalls the shared provider and ALL 4 groups go silent at once (looks like "Entertainment is down" but it's global). Symptom in clawrouter journal: `All models in fallback chain failed` + `Socket timeout, destroying connection`; gateway logs `httpx.ReadTimeout`. **Fix: configure a paid fallback** so a free stall auto-routes instead of going silent — see `references/clawrouter-provider.md` §Fallback chain config.
   - **Fallback chain config (Aug 2026):** `fallback_providers` is a LIST of `{provider, model, base_url}` dicts. The legacy single-dict `fallback_model` key is deprecated — `hermes config set fallback_model.*` warns "not a recognized config key". **`hermes config set fallback_providers '[…]'` DOES work on current builds** — it parses the JSON list, and `hermes fallback list` then shows the chain correctly. An older revision of this line claimed the value landed as a quoted string that `get_fallback_chain` could not parse; that is no longer true and the claim would push you off the one command that survives. **Verify with `hermes fallback list`, not grep** — the owner's rendering is the receipt, and a direct file grep proves only what is on disk, not what the running process loaded.
@@ -519,11 +519,11 @@ python3 ${PROFILE_DIR}/scripts/cron-provider-sync.py
 ```
 This reads the session's current `model.default` + `provider` from `config.yaml`, then re-pins every LLM cron job in `jobs.json` to match. Takes ~2 seconds. After the sync, re-run any jobs that failed during the stale window.
 
-**NOTE (Aug 17, 2026):** The `cron-provider-sync` cron job was **removed** at Jordan's direction — we now keep most usage on Ollama Cloud and switch to OpenCode Go only occasionally, managing the two subscriptions manually. Run the script above **on demand** whenever Jordan switches providers/models. It is no longer scheduled.
+**NOTE (Aug 17, 2026):** The `cron-provider-sync` cron job was **removed** at <the user>'s direction — we now keep most usage on Ollama Cloud and switch to OpenCode Go only occasionally, managing the two subscriptions manually. Run the script above **on demand** whenever <the user> switches providers/models. It is no longer scheduled.
 
 **Detection:** `hermes config get model` shows the NEW model, but `cronjob list` shows jobs still on the OLD model/provider. If you see 429 errors on cron jobs while the interactive session works, this is almost certainly the cause.
 
-**Observed:** Aug 9, 2026 — Jordan switched from V4 Flash to V4 Pro. Three cron jobs (Hub Nightly Sync, Revenue Monitor, Harness Evolution) hit 429 within the hour. All 41 LLM cron jobs were still on V4 Flash. Ran `cron-provider-sync.py` → all green.
+**Observed:** Aug 9, 2026 — <the user> switched from V4 Flash to V4 Pro. Three cron jobs (Hub Nightly Sync, Revenue Monitor, Harness Evolution) hit 429 within the hour. All 41 LLM cron jobs were still on V4 Flash. Ran `cron-provider-sync.py` → all green.
 
 ## Rule of Thumb
 If you're not sure, use Flash. If Flash fails or the output is clearly wrong, retry on K2.7. Only reach for K3 when the answer matters enough that you'd pay $15 for it.
@@ -536,4 +536,4 @@ If you're not sure, use Flash. If Flash fails or the output is clearly wrong, re
 - **7.3.0** (Aug 7, 2026) — Added the fully-automatic provider auto-switch (Ollama ⇄ OpenCode Go): script `~/.hermes/scripts/provider-auto-switch.py`, daily cron, context-save-before-restart, resume-cue message. Full mechanism in `references/provider-auto-switch.md`. Also documented the real usage endpoints: Ollama `GET /api/usage` (NOT `/v1/usage` which 404s), and OpenCode Go has NO usage endpoint (detect via live model test with `minimax-m3`).
 - **7.2.0** (Aug 7, 2026) — Corrected OpenCode Go model format: BARE names, not slash (slash returns "Model not supported"). Documented that OpenCode Go's binding constraint is the MONTHLY cap (weekly/rolling can read 0% while monthly is 100%). Documented Ollama Cloud's WEEKLY reset cadence as the reason it's primary, the two-subscription flip strategy (works only when reset windows are desynced), and that `/v1/usage` + `/v1/plan` don't exist on the live API.
 - **7.1.0** (July 27, 2026) — Added Kimi K3 reality check: requires extra credits, not in base plan. Harness Critic uses kimi-k2.7-code instead. Provider notes updated: Ollama Cloud is now primary, OpenCode Go is fallback.
-- **7.0.0** (July 27, 2026) — V3 three-tier system. DeepSeek V4 Flash as default. Kimi K2.7 for medium. Kimi K3 for big jobs. Added K3 thinking config requirement. Jordan's directive.
+- **7.0.0** (July 27, 2026) — V3 three-tier system. DeepSeek V4 Flash as default. Kimi K2.7 for medium. Kimi K3 for big jobs. Added K3 thinking config requirement. <the user>'s directive.

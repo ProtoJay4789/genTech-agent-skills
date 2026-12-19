@@ -9,7 +9,7 @@ staked-validator / node / infra question.
    - Ops = hardware/VPS, uptime, monitoring, setup → **agents + a 24/7 VPS already make this cheap.**
    - Capital = the self-stake / locked tokens → **this is the real gate, and agents do NOT make it cheap.**
 2. **State the capital wall in dollars, not just tokens.** 2,000 AVAX means nothing until you
-   multiply by price (~$6.50 → ~$13K). Dollars is what Jordan weighs against treasury reality.
+   multiply by price (~$6.50 → ~$13K). Dollars is what <the user> weighs against treasury reality.
 3. **Know every lane to participation** — the "cheap lanes" are where agents genuinely win:
    - **Full validator (Primary Network):** highest stake (2,000 AVAX self-stake).
    - **Delegator:** tiny stake (25 AVAX ≈ $163), earns yield, no node to run.
@@ -36,7 +36,7 @@ Retroactive grant program rewarding real on-chain activity. Two relevant lanes:
 - Portal: retro9000.avax.network.
 
 ## Generalization: "agent as bypass"
-Jordan's framing — "Use an agent as a bypass if you don't want to use your own electricity."
+<the user>'s framing — "Use an agent as a bypass if you don't want to use your own electricity."
 When infra has a high entry cost, ask: **can the agent (a) run it 24/7 so we don't buy/run
 hardware, and (b) generate the activity a retroactive-grant program pays for?** The agent
 turns a fixed hardware/capital cost into an ops activity that can be funded retroactively.

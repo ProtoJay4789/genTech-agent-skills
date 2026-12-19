@@ -1,7 +1,7 @@
 # Professional Dashboard Preview Pattern
 
 Use when building a preview for a management surface (DeFi treasury, portfolio, agent
-operations) where Jordan wants it to "look professional" rather than just display data.
+operations) where <the user> wants it to "look professional" rather than just display data.
 The deliverable is a product-shaped HTML page, not a dashboard.
 
 ## Surface distinction
@@ -43,7 +43,7 @@ support channel. Build them as separate surfaces with separate jobs.
 
 ## Cost model for K3/T3 design passes
 
-Use this when Jordan asks how much a professional redesign costs.
+Use this when <the user> asks how much a professional redesign costs.
 
 - Kimi K3 (T3) is roughly **$15 per million output tokens** (check the current routing
   table for exact rate).

@@ -13,14 +13,14 @@ The `home_channel` entries in `config.yaml` use a flat string format instead of 
 
 **Wrong (string format):**
 ```yaml
-home_channel: telegram:-1003863540828
+home_channel: telegram:<your-hq-group-id>
 ```
 
 **Correct (dict format):**
 ```yaml
 home_channel:
   platform: telegram
-  chat_id: "-1003863540828"
+  chat_id: "<your-hq-group-id>"
 ```
 
 ### Locations to Check
@@ -40,7 +40,7 @@ home_channel:
 ### Environment Variable Format
 If using `${TELEGRAM_HOME_CHANNEL}`, ensure the env var contains only the chat ID:
 ```
-TELEGRAM_HOME_CHANNEL=-1003863540828
+TELEGRAM_HOME_CHANNEL=<your-hq-group-id>
 ```
 
 Then reference it as:

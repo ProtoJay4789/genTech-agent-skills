@@ -12,9 +12,9 @@ When the user asks to reorganize the build queue by priority, renumber items, or
    - **Quick wins (easy)** — content, docs, light integrations
    - **Medium builds** — agents, dashboards, features
    - **Hard builds** — complex infrastructure, character APIs, journals
-   - **Blocked → Jordan** — any item with `needs_jordan: true` OR `status: blocked`
+   - **Blocked → <the user>** — any item with `needs_jordan: true` OR `status: blocked`
 3. Sort within each group: `in_progress` first, then by priority (high > medium > low)
-4. Concatenate groups in order: Revenue → Quick → Medium → Hard → Jordan
+4. Concatenate groups in order: Revenue → Quick → Medium → Hard → <the user>
 5. Renumber sequentially from 1
 6. Write back to file
 
@@ -23,7 +23,7 @@ When the user asks to reorganize the build queue by priority, renumber items, or
 - Use `insert()` at position, not append + sort, when adding new revenue items
 - **Never do a full file rewrite** from `execute_code(json.dumps(data))` — use targeted array operations instead
 - The tick script (`build_queue_tick.py`) is READ-ONLY — it never writes the queue
-- Blocked items get `status: "blocked"` + `blocked_on: "jordan"` so the tick auto-routes them to the Jordan list
+- Blocked items get `status: "blocked"` + `blocked_on: "<the user>"` so the tick auto-routes them to the <the user> list
 
 ## Concurrent Write Protection Pitfall
 

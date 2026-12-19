@@ -18,7 +18,7 @@
 - Open-source Suno alternative — free, local, unlimited AI music generation
 - Spotify-like UI with library, playlists, search, player
 - Runs ACE-Step 1.5 model locally (needs GPU for generation, CPU for playback)
-- **Decision: Integrate** — Arcade cabinet soundtracks, demo video music, GenTech branding, Vanito's music studio for KAGE films. Runs on Forge's desktop GPU, not VPS.
+- **Decision: Integrate** — Arcade cabinet soundtracks, demo video music, GenTech branding, <family-member>'s music studio for KAGE films. Runs on Forge's desktop GPU, not VPS.
 
 ## Cesium Flight Sim (WilliamAvHolmberg/cesium-flight-simulator) — 422⭐, TypeScript
 - 3D flight sim using Cesium's global terrain data
@@ -37,14 +37,14 @@
 - AI-powered job application framework built on Claude Code
 - /setup → /scrape → /apply → /interview workflow
 - Creator used it to land AI engineer role (69 apps → 20 interviews → 1 offer)
-- **Decision: Fork + Integrate** — Jordan's job hunt + GenTech Academy module. Target companies: Zapier, Supabase, Temporal, Render, Linear, Cresta, Fieldguide, Chainguard, Vanta, RevenueCat.
+- **Decision: Fork + Integrate** — <the user>'s job hunt + GenTech Academy module. Target companies: Zapier, Supabase, Temporal, Render, Linear, Cresta, Fieldguide, Chainguard, Vanta, RevenueCat.
 
 ## Agent Builders Cup (Hummingbot)
 - $15K prize pool, $1K USDC starting capital per agent (builder keeps P&L)
 - 6 sponsors: Botcamp, Orca, XRPL, Gate, DeriveXYZ, Bitget
 - Only 10 open seats — limited entry
 - Build window opens in ~5 days
-- **Decision: Enter** — Jordan confirmed go. Register at botcamp.xyz/hackathons/agent-builders-cup-1.
+- **Decision: Enter** — <the user> confirmed go. Register at botcamp.xyz/hackathons/agent-builders-cup-1.
 
 ## Circle $50K Agentic Payments Prize (Build with Gemini XPRIZE)
 - $50K prize, part of $2M total, $500K grand prize
@@ -72,4 +72,4 @@
 - Open Knowledge Format v0.2 — vendor-neutral format for knowledge as markdown + YAML frontmatter
 - Standardized fields: type, generated, verified, sources, status, stale_after
 - Designed for agents to produce, consume, and curate knowledge bundles
-- **Decision: Integrate** — Our vault is already markdown + frontmatter. OKF makes it portable to any agent (Hermes, ADK, Claude, etc.). Jordan described it as a "kanban for knowledge."
+- **Decision: Integrate** — Our vault is already markdown + frontmatter. OKF makes it portable to any agent (Hermes, ADK, Claude, etc.). <the user> described it as a "kanban for knowledge."

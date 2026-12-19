@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Queue router — READ-ONLY. Shows what department routing would do; changes nothing.
 
-Why: Jordan, 2026-11-01 — *"let Gentech decide who should work on what project based on their department and
+Why: <the user>, 2026-11-01 — *"let Gentech decide who should work on what project based on their department and
 what's relevant to them. That way nobody has too much on their plate."*
 
 That decision needs a `department` field the build queue does not have (0 of 102 items as measured

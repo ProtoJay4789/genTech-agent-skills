@@ -10,7 +10,7 @@ A timestamped session snapshot saved to `09-Green Room/context-bridge/context-{t
 | Pre-restart bridge | `daily-gateway-restart.sh` | 6:25 AM ET daily (before gateway restart) |
 | Memory ≥85% | session-hygiene auto-detect | During any session on any memory() save |
 | Memory ≥90% (emergency) | session-hygiene auto-detect | Immediate — stops all new saves |
-| Manual | Jordan says "save progress" | Any time |
+| Manual | <the user> says "save progress" | Any time |
 
 ## What Goes In The Bridge
 

@@ -24,8 +24,8 @@ cd /root/genTech-frame
 # Single URL → laptop frame + gentech branding
 python3 frame.py shot https://gentechlabs.net --device laptop --brand gentech
 
-# Vanito's hub → laptop frame + vanito branding
-python3 frame.py shot https://vanito.gentechlabs.net --device laptop --brand vanito
+# <family-member>'s hub → laptop frame + <family-member> branding
+python3 frame.py shot https://<family-member>.gentechlabs.net --device laptop --brand <family-member>
 
 # Local screenshot (skip Playwright capture)
 python3 frame.py shot path/to/image.png --device phone --brand academy --no-capture
@@ -48,7 +48,7 @@ python3 frame.py batch urls.txt --device laptop --brand gentech -o output/hubs/
 | Name | Accent | Tagline |
 |------|--------|---------|
 | `gentech` | #3b82f6 | Agent Economy Infrastructure |
-| `vanito` | #cc0000 | Music · Games · Creation |
+| `<family-member>` | #cc0000 | Music · Games · Creation |
 | `academy` | #8b5cf6 | GenTech Academy |
 
 Add new brands by creating `brands/<name>.yaml` with `name`, `accent`, `tagline` fields.
@@ -66,8 +66,8 @@ Each framed image includes:
 ```bash
 # From URL list (one per line)
 echo "https://gentechlabs.net
-https://vanito.gentechlabs.net
-https://gentechlabs.net/jordan.html" > urls.txt
+https://<family-member>.gentechlabs.net
+https://gentechlabs.net/<the user>.html" > urls.txt
 python3 frame.py batch urls.txt --device laptop --brand gentech -o output/hubs/
 
 # From image directory

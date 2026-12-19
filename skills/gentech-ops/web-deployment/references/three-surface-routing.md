@@ -1,4 +1,4 @@
-# Three-Surface Content Routing (Jordan-endorsed, Aug 2026)
+# Three-Surface Content Routing (<the user>-endorsed, Aug 2026)
 
 There are THREE public surfaces that must stay cleanly separated. They are NOT
 duplicates — each has a distinct job, and content must be routed to the right one
@@ -7,7 +7,7 @@ every time a change is made (same discipline as model routing / cron routing).
 | Surface | URL | Job | What goes here |
 |---------|-----|-----|----------------|
 | **Main site** | `gentechlabs.net` | The story | Company narrative, problems we solve, roadmap, AAE stack, API services, case studies |
-| **Portfolio** | `/var/www/portfolio/` | The person | Jordan's personal work history, career, skills, experience, connect |
+| **Portfolio** | `/var/www/portfolio/` | The person | <the user>'s personal work history, career, skills, experience, connect |
 | **Demo site** | `gentechlabs.net/demo.html` | The proof | Live, working, touchable artifacts — demos, videos, endpoints, walkthroughs |
 
 **The rule in one line:** *Main site = the story. Portfolio = the person. Demo
@@ -27,7 +27,7 @@ site = the proof. Internal = never public.*
 ## Audit finding (Aug 2026)
 
 The portfolio had drifted into ~80% duplication of the main site (same title
-"Jordan the ProtoJay", same Core Projects cards: Agent Arena, Agent Kit, Rugcheck,
+"<the user> the ProtoJay", same Core Projects cards: Agent Arena, Agent Kit, Rugcheck,
 Agent Credit Score, AgentEscrow, Speech Engine) AND carried internal ops content
 (Mess Hall, Support Ecosystem, stale Hackathon status, One-Liner Deploy).
 
@@ -39,5 +39,5 @@ sections entirely.
 
 Every time content is added or changed, ask "which of the three surfaces does
 this belong on?" before deploying. Route it there, don't duplicate it across
-surfaces. This is the same routing discipline Jordan applies to model routing and
+surfaces. This is the same routing discipline <the user> applies to model routing and
 cron routing — content routing is a first-class routing layer.

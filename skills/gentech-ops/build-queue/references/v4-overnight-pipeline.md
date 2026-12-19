@@ -7,9 +7,9 @@
 
 ## Core Philosophy
 
-**Night work is silent work.** Jordan is asleep. No notifications, no Telegram pings. The agent works through the build queue, logs everything to the vault, and only reports in the morning digest.
+**Night work is silent work.** <the user> is asleep. No notifications, no Telegram pings. The agent works through the build queue, logs everything to the vault, and only reports in the morning digest.
 
-**Quiet hours** means "don't send notifications to Jordan while he's asleep" — NOT "stop working." The old quiet-hours gate on cron jobs that blocked builds has been removed from the Build Queue job. It still applies to jobs that would spam Jordan overnight (market alerts, social posts, etc.).
+**Quiet hours** means "don't send notifications to <the user> while he's asleep" — NOT "stop working." The old quiet-hours gate on cron jobs that blocked builds has been removed from the Build Queue job. It still applies to jobs that would spam <the user> overnight (market alerts, social posts, etc.).
 
 ---
 
@@ -17,7 +17,7 @@
 
 | Time (ET) | Job | Type | What It Does | Silent? |
 |-----------|-----|------|-------------|---------|
-| **Every 30m** | **Build Queue Tick** | `no_agent` script | Scan queue → generate Forge task list + Jordan items → print summary | ✅ Silent |
+| **Every 30m** | **Build Queue Tick** | `no_agent` script | Scan queue → generate Forge task list + <the user> items → print summary | ✅ Silent |
 | **12:00 AM** | **Nightly Build Session** | LLM agent (gets tick output via context_from) | Read handoff files → work cloud items → update queue → log to vault | ✅ Silent |
 | **12:00 AM** | V4 Nightly Maintenance | `no_agent` script | Git pull/add/commit/push vault | ✅ Silent |
 | **8:00 AM** | **Morning Digest** | LLM agent (gets night session output via context_from) | Read night session output + handoff files → deliver to HQ | 📬 Delivers |
@@ -43,7 +43,7 @@ Every 30 minutes the tick script generates two documents in `Gentech/handoffs/ge
 - Ready vs blocked items clearly marked
 - Self-serve instructions for independent work
 
-**`<date>-jordan-items.md`** — Jordan's action items:
+**`<date>-<the user>-items.md`** — <the user>'s action items:
 - Items needing signup, auth, wallet, or decision
 - Clean bullets scannable during a work break
 
@@ -59,11 +59,11 @@ Every 30 minutes the tick script generates two documents in `Gentech/handoffs/ge
 
 1. Read `${VAULT_DIR}/scripts/build_queue.json`
 2. Focus on items with `assigned_to: "gentech"` and `status` not in `["shipped", "blocked", "cancelled"]`
-3. Skip items `assigned_to: "forge"` and `assigned_to: "jordan"`
+3. Skip items `assigned_to: "forge"` and `assigned_to: "<the user>"`
 4. Per item: **develop → verify → ship** (see `build-queue-processor` skill)
 5. **Before each item:** log plan to `11-Mess Hall/nightly-build-log.md`
-6. **After each item:** log results, blockers, Jordan needs
-7. If blocked by Jordan decision, add to "Jordan Needs" list, move to next item
+6. **After each item:** log results, blockers, <the user> needs
+7. If blocked by <the user> decision, add to "<the user> Needs" list, move to next item
 8. At stopping point: write final summary
 
 ### Build Log Format
@@ -83,10 +83,10 @@ GLM-5.2 audit: 2 minor issues fixed
 Status: → shipped
 
 ## Blocked: Agent Registration API
-Needs Jordan → Decide pricing tier
+Needs <the user> → Decide pricing tier
 
 ## Summary
-2 items: 1 shipped, 1 blocked, 1 awaiting Jordan
+2 items: 1 shipped, 1 blocked, 1 awaiting <the user>
 ```
 
 ---
@@ -100,7 +100,7 @@ Needs Jordan → Decide pricing tier
 ### What it does:
 1. Reads `nightly-build-log.md` (if exists)
 2. Reads `build_queue.json`
-3. Generates digest: Overnight Summary, Jordan Needs, Forge's Next Up, Deadlines Today
+3. Generates digest: Overnight Summary, <the user> Needs, Forge's Next Up, Deadlines Today
 
 ### Output format:
 ```
@@ -108,7 +108,7 @@ Needs Jordan → Decide pricing tier
 • Deal Tracker — shipped (12/12 tests)
 • Agent Registration API — blocked (needs pricing)
 
-📋 Jordan Needs
+📋 <the user> Needs
 • Agent Registration API — set pricing tier
 • Pika Subscription — sign up by Jul 14
 
@@ -129,5 +129,5 @@ If nothing happened: `Nothing was built overnight — first session starts tonig
 - **Nightly Build Session is silent** — `deliver: local` = no Telegram. Only Morning Digest sends.
 - **Morning Digest is an LLM agent** — Not a no_agent script. Reads nightly-build-log.md and generates a contextual report.
 - **Build log is a rolling log** — One file per night. Morning digest reads it, next night overwrites.
-- **Quiet hours philosophy** — Blocks NOTIFICATIONS to Jordan, not work. Build work ignores quiet hours. Market alerts still respect them.
+- **Quiet hours philosophy** — Blocks NOTIFICATIONS to <the user>, not work. Build work ignores quiet hours. Market alerts still respect them.
 - **Nightly maintenance + night build same time** — Maintenance is fast no_agent (~seconds). Build session runs after. No conflict.

@@ -1,6 +1,6 @@
 # Character Action Sheets for Seedance 2.0
 
-**Discovered: 2026-08-09 — Vanito church combat film production session**
+**Discovered: 2026-08-09 — <family-member> church combat film production session**
 
 ## The Problem
 When animating a character with Seedance 2.0, a static keyframe (single pose) doesn't give the model enough reference for complex action sequences. The character's appearance degrades — morphing into a shadow, losing facial features, or changing proportions.

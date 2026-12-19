@@ -129,7 +129,7 @@ find . -path ./.git -prune -o -type f -size -5000k -print0 | xargs -0 stat -c%s 
   upload-and-error → block, old failure outside the window → no block.
 
 **It is a fleet/account decision, not a seat-level edit.** Deleting peer media or vendored trees to buy
-quota headroom is a call Jordan owns; report the measurements and the cheapest options, delete nothing.
+quota headroom is a call <the user> owns; report the measurements and the cheapest options, delete nothing.
 
 **⚠️ A local prune alone does NOT clear `Vault limit exceeded` — because a WRITER refills what you delete.**
 Measured: 47.6 MB of logs moved out (209 MB → 162 MB on disk) and the next run still answered

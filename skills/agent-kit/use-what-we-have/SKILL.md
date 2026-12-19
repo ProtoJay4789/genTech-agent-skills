@@ -13,7 +13,7 @@ metadata:
 
 # Use what we already have
 
-**Jordan's directive, 2026-10-24, verbatim:**
+**<the user>'s directive, 2026-10-24, verbatim:**
 > *"Before considering doing certain moves or doing certain things, why not consider what we have internally
 > already, whether that be tools, skills, behaviors, check the brain… just more proactiveness."*
 
@@ -165,7 +165,7 @@ and say which side it is on when you propose it.
 
 ### The credential surface is the one most often rebuilt by hand
 
-**Before building any "secret keeper", inventory the engine's own credential commands.** Jordan's rule, stated
+**Before building any "secret keeper", inventory the engine's own credential commands.** <the user>'s rule, stated
 before a keeper was designed: *"before we build one, let's see what tools we have built into Hermes."* The engine
 shipped three tiers, and the fleet was using none of them:
 

@@ -92,7 +92,7 @@ Evolution's job is to **fix** problems, not file them. If it identifies:
 - A broken config → fix the config
 - A dormant skill → archive it
 
-Only escalate to Jordan if the fix requires his input, credentials, or a decision.
+Only escalate to <the user> if the fix requires his input, credentials, or a decision.
 
 ## The Constitution (Articles I-V)
 
@@ -277,14 +277,14 @@ When a cron job or probe script reports a false failure because a stale env var 
 
 **Real-world example (evolve-6):** The `GITHUB_TOKEN` env var was an expired `ghp_` token. The valid token lived in `~/.config/gh/hosts.yml`. `gh auth status` checks `GITHUB_TOKEN` first, so it always failed. Fix: `unset GITHUB_TOKEN` in `credential-health.sh` before `gh auth status`.
 
-## Delivery: silent by default (Jordan Aug 12)
+## Delivery: silent by default (<the user> Aug 12)
 
-Jordan explicitly asked the Harness jobs to **stop spamming the chat**. All four
+<the user> explicitly asked the Harness jobs to **stop spamming the chat**. All four
 crons (Evolution, Critic, Verifier, Gardener) are set to `deliver: local` — they
 save output to files and only surface in the chat when something genuinely needs
-Jordan's attention. Do NOT change these back to `origin`/`telegram` delivery.
+<the user>'s attention. Do NOT change these back to `origin`/`telegram` delivery.
 The daily digest (7 AM) and EOD digest (11 PM) are the only jobs that deliver to
-Jordan's chat, and they summarize harness state there.
+<the user>'s chat, and they summarize harness state there.
 
 ## Overgrown Cron Prompt Pattern
 
@@ -329,7 +329,7 @@ When the harness reaches a healthy steady state — all predictions have outcome
 
 This is NOT stagnation. The constitution (Article III) explicitly grants the right to remain silent. Three consecutive no-ops trigger a review of cycle frequency, not a panic to justify existence.
 
-**Real-world example (evolve-13, Jul 28 2026):** The Verifier ran at 18:04Z on the new 6-hour schedule, produced outcomes for #11 and #12, added the evolve-12 critique entry, and cleaned up old resolved entries from witness-log.md. Evolution committed these changes to git (5fa098f, c2e4b0f), updated state files, and reported no-op. The only unresolved witness entry (Pay wallet NO_ACCOUNT) requires Jordan's decision — no tool-available fix exists.
+**Real-world example (evolve-13, Jul 28 2026):** The Verifier ran at 18:04Z on the new 6-hour schedule, produced outcomes for #11 and #12, added the evolve-12 critique entry, and cleaned up old resolved entries from witness-log.md. Evolution committed these changes to git (5fa098f, c2e4b0f), updated state files, and reported no-op. The only unresolved witness entry (Pay wallet NO_ACCOUNT) requires <the user>'s decision — no tool-available fix exists.
 
 **Real-world example (evolve-14, Jul 29 2026):** No-op cycle with a bonus bugfix. While committing the Critic's evolve-13 critique entry, discovered that `read-external-feedback()` in `execution-loop.sh` was silently broken — `awk '{print $2}'` on `- Verdict: HEALTHY` returns `Verdict:` (the label), not `HEALTHY` (the value at `$3`). Fixed all three field extractions (verdict, severity, action) from `$2` → `$3`. Verified: log now shows `verdict=HEALTHY severity=low` instead of broken `verdict=Verdict: severity=Severity:`.
 
@@ -383,7 +383,7 @@ The Gardener cron (`0 4 1,8,15,22 * *`) runs five maintenance passes:
    whose origin repo has moved past the commit we pinned, read from `.origin.json` beside
    the skill. Silent when clean.
 
-**Why passes 4 and 5 exist (Jordan, Sep 13 2026):** *"we have a drifting issue, a stale
+**Why passes 4 and 5 exist (<the user>, Sep 13 2026):** *"we have a drifting issue, a stale
 data issue... we don't have a way of identifying it, and completely crushing it... this is
 our opportunity to add to the self-healing."* The self-audit checked SCRIPTS; nothing
 checked whether the **documentation still described the system**. A single fed-council

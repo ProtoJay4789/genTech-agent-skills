@@ -2,14 +2,14 @@
 
 ## The problem
 A résumé that lives in one file goes stale, and a résumé that lives in five files drifts.
-Jordan asked for the master résumé to be hosted on the website suite AND "always kept
+<the user> asked for the master résumé to be hosted on the website suite AND "always kept
 updated." The solution is a single vault source-of-truth + generated artifacts + a sync cron.
 
 ## Source of truth
 Vault: `${VAULT_DIR}/10-Labs/Resumes/Jordan_Master_Resume.{md,html,pdf}`
 
 - The `.md` is the editable master (header rule: email + GitHub org + portfolio + Telegram —
-  NO location, per Jordan's format preference).
+  NO location, per <the user>'s format preference).
 - The `.html` is the print-styled version (WeasyPrint-compatible: @page letter, 9.5pt,
   single page target). Regenerate PDF from HTML whenever HTML changes:
   `python3 -c "from weasyprint import HTML; HTML('Jordan_Master_Resume.html').write_pdf('Jordan_Master_Resume.pdf')"`
@@ -55,7 +55,7 @@ side* is invisible. Measured 2026-09-16 on the master résumé: the `GitHub` lin
 account — so "64 shipped public repositories" is not publicly checkable either. **Two of four contact
 lines broken while the weekly check kept calling them "clean" because they were spelled correctly.**
 Repointing them is an identity decision that collides with the standing "all work uses `GentechLabs`"
-directive → **flag to Jordan, do not edit.**
+directive → **flag to <the user>, do not edit.**
 
 ## The push path has its own failure mode — check the credential, not just the diff
 
@@ -142,7 +142,7 @@ If they differ: `git add resume.md` — stage that file **alone** (the clone rou
 agents' unpushed commits), commit, push, then re-verify `git show origin/main:resume.md | md5sum`
 against the vault. Disclose any commits the push carried that were not yours.
 
-## Content rules encoded (Jordan's standards)
+## Content rules encoded (<the user>'s standards)
 - Work GitHub = `github.com/gentechlabs` org (personal GentechLabs unused for work)
 - Portfolio URL = `gentechlabs.github.io` (after rename; `protojay4789.github.io` is dead)
 - AI-training/evaluation gig platforms (Outlier, Mercor, DataAnnotation, Surge AI) count as

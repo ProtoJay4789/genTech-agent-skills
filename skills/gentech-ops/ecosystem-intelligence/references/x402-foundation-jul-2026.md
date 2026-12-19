@@ -34,7 +34,7 @@
 - Proposed "deferred" payment scheme for batch/delayed settlement
 - X402 playground at playground.x402.cloudflare.com
 - Pay-per-crawl private beta
-- Jordan already on Gateway waitlist, has DNS via Cloudflare
+- <the user> already on Gateway waitlist, has DNS via Cloudflare
 
 ### Ripple / XRPL
 - XRPL AI Starter Kit (Jun 9, 2026) — x402-powered payments via XRP + RLUSD

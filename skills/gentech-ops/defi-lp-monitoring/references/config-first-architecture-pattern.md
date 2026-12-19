@@ -86,6 +86,6 @@ If dashboard corruption persists despite config-first fixes:
 
 ## Key Learning
 
-**User intent > Auto-detection.** When Jordan sets `shape: "bid-ask"`, that's not a suggestion — it's a command. Automated scripts must respect user choices unless explicitly overridden.
+**User intent > Auto-detection.** When <the user> sets `shape: "bid-ask"`, that's not a suggestion — it's a command. Automated scripts must respect user choices unless explicitly overridden.
 
 Auto-detection is a tool for when the user doesn't know the shape or wants to verify their manual classification. It should never override an explicit user choice.

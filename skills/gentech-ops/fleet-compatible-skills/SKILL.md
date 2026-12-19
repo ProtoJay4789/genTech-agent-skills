@@ -6,7 +6,7 @@ version: "1.1.0"
 
 # Fleet-Compatible by Default
 
-Jordan, Sep 17: *"We need to make all of us consider making all of our skills fleet
+<the user>, Sep 17: *"We need to make all of us consider making all of our skills fleet
 compatible... there are times where we're doing something that everybody needs to be able
 to do, and I didn't even think about compatibility."*
 
@@ -22,9 +22,9 @@ Before writing a new skill or script, answer one question:
 If yes (and the honest answer is usually yes), it goes in the shared core and works
 fleet-wide from the first commit. Do not build it in one profile and hope.
 
-## Rule 0 — SEARCH, then STACK. Never fork a variation. (Jordan, 2026-10-17)
+## Rule 0 — SEARCH, then STACK. Never fork a variation. (<the user>, 2026-10-17)
 
-Jordan: *"Sometimes we make variations of the same skills instead of stacking or adding."*
+<the user>: *"Sometimes we make variations of the same skills instead of stacking or adding."*
 
 **Before writing a NEW skill, search the library for one that already covers it.** The failure mode here is
 not duplication — it is a **variation**: the same lesson, restructured, under a new name, so that **neither
@@ -34,7 +34,7 @@ copy looks wrong** and a search for either one finds only half the doctrine.
 
 - the receiver-side ACK doctrine existed as **three skills** — `checkpoint-ack` (protojay),
   `fleet-checkpoint-acknowledgement` (treasury), `restart-checkpoint-ack` (gentech) — the same lesson, one per
-  seat, which is exactly how Jordan's FINISH→LOG→VERIFY rule stayed **invisible in two of them**;
+  seat, which is exactly how <the user>'s FINISH→LOG→VERIFY rule stayed **invisible in two of them**;
 - `gentech-ops/host-task-handoff` and `devops/host-access-delegation` — **same author, same trigger, the same
   rules renumbered.** Body-vocabulary similarity was only **34%**, so no duplicate-detector would ever have
   flagged it as a copy: the wording differs while the lesson does not.
@@ -152,7 +152,7 @@ Nightly propagation is `nightly-skills-sync.py` — silent on 0 changes, prints 
 
 ## The sharing boundary — what is shared, what is NEVER copied
 
-Jordan: *"everybody has a copy of GenTech, but everybody can create their own memories as they
+<the user>: *"everybody has a copy of GenTech, but everybody can create their own memories as they
 work on stuff."*
 
 **Shared by default:** skills, scripts, plugins, the vault, shared secrets, model/provider config,

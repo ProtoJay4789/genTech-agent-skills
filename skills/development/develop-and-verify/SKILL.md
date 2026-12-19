@@ -1,6 +1,6 @@
 ---
 name: develop-and-verify
-description: "Use when building, fixing, or changing ANY code or asset — and whenever you find a bug while working. The Jr/Sr default (DeepSeek V4 writes, Kimi K2.7-code audits), the fix-it-don't-ask rule for bugs found in scope, and the silent-wrongness checklist. Fleet standard, Jordan 2026-09-21."
+description: "Use when building, fixing, or changing ANY code or asset — and whenever you find a bug while working. The Jr/Sr default (DeepSeek V4 writes, Kimi K2.7-code audits), the fix-it-don't-ask rule for bugs found in scope, and the silent-wrongness checklist. Fleet standard, <the user> 2026-09-21."
 version: 3.0.0
 author: gentech
 tags: [build, audit, workflow, jr-sr, bug-discovery, silent-wrongness, fleet-standard]
@@ -10,7 +10,7 @@ tags: [build, audit, workflow, jr-sr, bug-discovery, silent-wrongness, fleet-sta
 
 ## Media Pre-Publish Verification (Video/Audio/Images) — added Aug 31, 2026
 
-**Jordan's directive:** "make sure everything is being verified before we put it out for the final" — applies to animated/demo videos, narrated content, thumbnails, and any media shipped publicly (hackathon judges, YouTube, X). Same DONE-means-verified bar as code.
+**<the user>'s directive:** "make sure everything is being verified before we put it out for the final" — applies to animated/demo videos, narrated content, thumbnails, and any media shipped publicly (hackathon judges, YouTube, X). Same DONE-means-verified bar as code.
 
 ### Frame-level encoding audit (caught live: em-dash mojibake in 0G demo v1)
 Every rendered frame/card gets a vision-model readback BEFORE video assembly:
@@ -40,7 +40,7 @@ Media builds run the same 5 phases: PLAN (storyboard + fact list w/ sources) →
 
 | Phase | Model | Provider | Cost | What |
 |-------|-------|----------|------|------|
-| **DEV (Jr)** | **the FREE model on the `nous` rail** — `meituan/longcat-2.5:free` (Jordan, 2026-11-25: *"we'll treat the free model we use as the Jr by default"*) | `nous` | **$0** | Draft code, mechanical work, classify/extract/rewrite |
+| **DEV (Jr)** | **the FREE model on the `nous` rail** — `meituan/longcat-2.5:free` (<the user>, 2026-11-25: *"we'll treat the free model we use as the Jr by default"*) | `nous` | **$0** | Draft code, mechanical work, classify/extract/rewrite |
 | **AUDIT (Sr)** | **resolved at call time from the ladder** | **the OTHER rail** (resolved at call time) | ~$0-2/M out | Code tracing, bug hunting, security, architecture review |
 | **BIG BOY** | Kimi K3 | either rail | ~$15/M out | Architecture decisions, security audits, design reviews, full-codebase analysis |
 
@@ -59,7 +59,7 @@ never worked. **Prove the tier before you assign work to it.**
 Both stay on the capable aux model (`glm-5.3-flash`). **Everything mechanical — approval classifier, triage
 specifier, curator, session search, skills hub, MCP, web extract, background review — runs free on all four seats.**
 
-**DUAL-RAIL ROUTING (Jordan, Sep 21 2026 — this is the rule):**
+**DUAL-RAIL ROUTING (<the user>, Sep 21 2026 — this is the rule):**
 
 > *"We need to be able to switch between providers depending on our situation. Last night we were
 > using opencode-go but as soon as Ollama Cloud is back, we are back to our original and no longer
@@ -77,7 +77,7 @@ We run on **two rails, and we switch between them by circumstance** — not by e
 makes verification genuinely cross-provider. Never hardcode the auditor to one provider — a
 hardcoded rail is exactly the bug fixed on Sep 21 (see below).
 
-### ⚠️ INTENT is the constant; MODEL NAMES are the variable (Jordan, 2026-10-31)
+### ⚠️ INTENT is the constant; MODEL NAMES are the variable (<the user>, 2026-10-31)
 
 > *"As models get upgraded or they launch new models, there are models that get deprecated, or
 > maybe the provider just has a limited-time thing. So we can't have a definitive model — but
@@ -114,7 +114,7 @@ preference with named examples*, not a canon.
 HTTP error → try the next. **Record the model that produced the audit in the report** — an
 audit whose provenance is unrecorded cannot be re-run or trusted later.
 
-### When a second provider does not exist — SEARCH THE SAME PROVIDER (Jordan, 2026-10-31)
+### When a second provider does not exist — SEARCH THE SAME PROVIDER (<the user>, 2026-10-31)
 
 **A single rail is a real constraint, not permission to skip the audit.** When only one provider
 key exists on the host, the rule is:
@@ -169,7 +169,7 @@ available it exits non-zero — so no caller can claim a verified result on noth
 **do NOT route to it or name it as the auditor.** Ollama Cloud previously hit a weekly cap (429,
 resets weekly) — that cap is why the fallback rail exists and must keep working.
 
-**Rule of thumb:** Start with Flash. If it fails or output is wrong, retry on K2.7. Only reach for K3 when the answer is worth $15. Jordan's directive (Jul 27, 2026).
+**Rule of thumb:** Start with Flash. If it fails or output is wrong, retry on K2.7. Only reach for K3 when the answer is worth $15. <the user>'s directive (Jul 27, 2026).
 
 ## Modular Build Strategy
 
@@ -182,7 +182,7 @@ Build every component as a **pluggable module** — not a monolithic project. Th
 - XPRIZE ($50K Circle Prize): Same stack, add Gemini API call + Google Cloud product. No rebuild.
 - Future hackathons: Same modules, new chain config. Days, not weeks.
 
-**Hackathon qualification shortcut:** When Jordan asks "do we need to build something or do we already have it?" — the answer is usually "we have it, just needs a config change." Our existing live infrastructure (x402 gateway, ERC-8004, AgentEscrow, Agent Credit Score) qualifies directly for agentic payments / agent economy hackathons. Don't plan a new build unless the specific track requires it.
+**Hackathon qualification shortcut:** When <the user> asks "do we need to build something or do we already have it?" — the answer is usually "we have it, just needs a config change." Our existing live infrastructure (x402 gateway, ERC-8004, AgentEscrow, Agent Credit Score) qualifies directly for agentic payments / agent economy hackathons. Don't plan a new build unless the specific track requires it.
 
 ## Big Brother Audits — Model Strategy
 
@@ -204,7 +204,7 @@ For audits that need a frontier model (Opus 4.8, GPT-5):
 
 ## Fast-Track Rule
 
-When Jordan provides a clear task list from prior context (status report, build queue, green-lit design doc), skip brainstorming. Jump straight to plan or build. **Karpathy gates still apply.**
+When <the user> provides a clear task list from prior context (status report, build queue, green-lit design doc), skip brainstorming. Jump straight to plan or build. **Karpathy gates still apply.**
 
 ## Build Pipeline (5 Phases)
 
@@ -358,13 +358,13 @@ Run through **Kimi K2.7-code** (Ollama Cloud) before pushing to public repos:
 5. **No skipping audit** — Every build gets a **Sr** pass (Kimi K2.7-code) before moving on
 6. **No "just one more feature"** — Scope creep kills submissions
 7. **No silent assumptions** — State what you're assuming in the log and keep going
-   > The trailing "or ask" was removed on Jordan's directive (Sep 21, 2026). It sat there as
+   > The trailing "or ask" was removed on <the user>'s directive (Sep 21, 2026). It sat there as
    > written permission to stop, and it produced ask-creep: 50 questions where the answer was
    > already obvious. An assumption is not a question.
 8. **No drive-by improvements** — Touch only what you must
 9. **No declaring done without proof** — Verify persistence before stopping
 
-## Bug Discovery — Fix It, Do Not Ask (Jordan, Sep 21 2026)
+## Bug Discovery — Fix It, Do Not Ask (<the user>, Sep 21 2026)
 
 > *"A lot of times we find stopping points pretty often and instead of just continuing through
 > I'll be asked 50 questions to fix it… if we're actively doing stuff and you'll say 'hey, I
@@ -381,13 +381,13 @@ Do not stop to ask permission to do the thing you were already sent to do.
 - The report is the deliverable. "I found X, fixed it as Y, verified by Z" — not "I found X, want me to fix it?"
 - An honest blocker still gets reported. But a *bug you can fix* is not a blocker.
 
-**Where planning DOES live** (and this is the distinction Jordan drew):
-- **Build queue / Jordan's list / pending** — for bigger projects, plans, things needing his call.
+**Where planning DOES live** (and this is the distinction <the user> drew):
+- **Build queue / <the user>'s list / pending** — for bigger projects, plans, things needing his call.
 - **Active work** — bugs found in flight get fixed in flight.
 Planning is deliberate. Working is not.
 
 **Stop and ask only for:** money movement · a public release · a legal/account/platform action ·
-an approval gate Jordan explicitly owns · a hard blocker with no path forward.
+an approval gate <the user> explicitly owns · a hard blocker with no path forward.
 Everything else: decide, act, log the assumption, continue.
 
 ---
@@ -458,7 +458,7 @@ nobody re-reads whether not-started was ever true or ever meant to be permanent.
 outcomes are **RESTORE · REBUILD · REMOVE**. A component that is dead, still advertised, and
 carries a written excuse is the configuration version of the false-value family.
 
-## ⚠️ INVESTIGATE THE ROADBLOCK — a blocker is a lead, not just an obstacle (Jordan, 2026-11-01)
+## ⚠️ INVESTIGATE THE ROADBLOCK — a blocker is a lead, not just an obstacle (<the user>, 2026-11-01)
 
 > *"Essentially, we may need to add a new rule for develop and verify. Now that you have intent and
 > you know what you're looking for, anytime you hit a roadblock, the roadblock needs to be
@@ -577,7 +577,7 @@ nobody knows which is authoritative — it is a coin-flip the code takes on ever
 rebuild. Rewriting a working subsystem to make it "more permanent" is scope creep (anti-temptation rule 1).
 The only question is *"will this defect return?"* — never *"could this be nicer?"*
 
-## The Permanent-Fix Rule — fix the CLASS, not the instance (Jordan, Sep 23 2026)
+## The Permanent-Fix Rule — fix the CLASS, not the instance (<the user>, Sep 23 2026)
 
 > *"Whenever we're fixing something, we want to look for permanent solutions to the bugs and the problems
 > that come up. So instead of fixing something in its temporary, we want to verify that it's a permanent
@@ -1123,7 +1123,7 @@ turning these on: **`references/cron-conformance.md`**.
 
 ## Secret & PII preflight — run it BEFORE you claim "verified" (standing rule, 2026-10-17)
 
-**Jordan's instruction:** *"During our auditing phase or our develop-and-verify phase, we want to make
+**<the user>'s instruction:** *"During our auditing phase or our develop-and-verify phase, we want to make
 sure we didn't put any personal information or anything like this here."*
 
 **Match CONTENT, never filenames.** A filename-pattern sweep of **68 repos** reported *"no key material

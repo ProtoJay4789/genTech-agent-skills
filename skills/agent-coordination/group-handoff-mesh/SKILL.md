@@ -26,7 +26,7 @@ Gentech still consumes ALL returns overnight, so nothing is lost regardless of
 who sent it to whom.
 
 ## Routing rules
-- **Approval/decision** → hand off to `hq` (Jordan's lane) or the group that owns the decision.
+- **Approval/decision** → hand off to `hq` (<the user>'s lane) or the group that owns the decision.
 - **Context** → hand off to the group that holds it (e.g. a finance decision needing Labs' technical read → `labs-to-treasury/`).
 - **Build** → `labs` (or `forge` for desktop-only work).
 - **Content/social** → `entertainment`.

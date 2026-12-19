@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """what-they-say.py — the PA's answer to "what are the agents actually saying?"
 
-WHY THIS EXISTS (Jordan, 2026-11-24)
+WHY THIS EXISTS (<the user>, 2026-11-24)
     "The personal assistant was also supposed to let me know what we need to be doing, what's important and who's
     working on what ... I'll know the agents are communicating when I check the brain, but the personal assistant
     will let me know what they're ACTUALLY SAYING."
@@ -16,7 +16,7 @@ WHAT IT READS, AND WHY IT IS SAFE
 
 WHAT IT SKIPS, ON PURPOSE
     * its own reports TO the fleet ("**Treasury** (`seat`) · session …"), wake probes, cron deliveries and internal
-      notifications — those are on the record already, and quoting them back to Jordan is the noise this job exists
+      notifications — those are on the record already, and quoting them back to <the user> is the noise this job exists
       to remove;
     * anything under 80 characters, and any message with no sentence in it.
 

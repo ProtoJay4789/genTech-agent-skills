@@ -36,7 +36,7 @@ Close by tying the whole application together: first-time honesty, real strength
 
 ## Session-specific facts (TheDAO Security Fund, Aug 2026)
 - Program: TheDAO Security Fund on Gitcoin — revived the 2016 DAO's 75,000+ ETH (~$220M) to fund Ethereum security via quadratic funding, retroactive grants, ranked-choice RFPs. ~$8M/yr staking yield. $220M+ matching pool.
-- Jordan's chosen focus: **AI-agent / autonomous-payment security** (agents hold keys, sign txs with no human per-step) — wallet-authorization UX, phishing, prompt-injected txs, spending caps.
+- <the user>'s chosen focus: **AI-agent / autonomous-payment security** (agents hold keys, sign txs with no human per-step) — wallet-authorization UX, phishing, prompt-injected txs, spending caps.
 - Decision-quality standard chosen: **A (AI-assisted decision-making)** — the honest, achievable pick for a first-time operator.
 - Allocation: **D (Hybrid)** — open voters (QF) + curated voters (ETHSecurity Badge holders) + AI (anti-sybil/auditability).
 - Pool size: min $25K / ideal $75–100K / max $250K.

@@ -145,7 +145,7 @@ Offset jobs by 15-minute intervals:
 Portfolio Health Check: 12:00 → 12:00 (keep)
 Gaming Hub Sync: 12:00 → 12:15
 POE2 Build Health: 09:00 → 09:30
-Vanito Music Sync: 18:00 → 18:15
+<family-member> Music Sync: 18:00 → 18:15
 ```
 
 ### Priority 2: Robust Coordination (This Week)
@@ -831,7 +831,7 @@ print(f"VALID, {len(data)} items")
 2. Dedupe consecutive duplicate keys — if two identical `"detail"` lines are adjacent, drop the first (keep the escaped canonical form)
 3. `json.loads()` must succeed AND the item count must match the pre-conflict count (e.g. 51 items) — a silent drop of an item is worse than a parse error
 
-**When to keep the INCOMING (second) block instead of the first:** If the incoming commit adds real content (e.g. a `note` field updated with "JORDAN REGISTERED Aug 6"), keep the second block. Inspect the conflict region first — don't blindly keep the first block. The escaped-vs-literal difference is cosmetic; a genuine content addition is not.
+**When to keep the INCOMING (second) block instead of the first:** If the incoming commit adds real content (e.g. a `note` field updated with "<the user> REGISTERED Aug 6"), keep the second block. Inspect the conflict region first — don't blindly keep the first block. The escaped-vs-literal difference is cosmetic; a genuine content addition is not.
 
 **Prevention — normalize escaping before commit:** If a repo has mixed `ensure_ascii` writers, standardize on one. `json.dump(data, f, indent=2, ensure_ascii=True)` everywhere (escaped form is the git-friendly canonical) avoids these cosmetic conflicts entirely.
 

@@ -304,7 +304,7 @@ def check_conditions(metrics):
 
 ### 9a. Suppress-Until-Resolution Pattern (Alert Once Per Condition)
 
-**When to use:** Jordan's preferred pattern (May 7, 2026) — after alerting on a condition, stay **completely silent** until the condition **resolves**, then re-arm for next occurrence.
+**When to use:** <the user>'s preferred pattern (May 7, 2026) — after alerting on a condition, stay **completely silent** until the condition **resolves**, then re-arm for next occurrence.
 
 **Key difference from standard debounce:**
 - Standard debounce: alert → rate-limit → alert again after interval
@@ -346,13 +346,13 @@ if out_of_range and not oor_alerted:
 
 **Why this works:** Each condition instance gets exactly one alert. The flag resets only when the condition resolves, creating a clean cycle: detect → alert → suppress → resolve → re-arm.
 
-**Jordan's rule:** "There can be one notification... but after that, everything else could be silent until there's an action done."
+**<the user>'s rule:** "There can be one notification... but after that, everything else could be silent until there's an action done."
 
 ### 9b. Other Variations
 
 - **Adaptive delay:** If false positive rate high, auto-increase `CONFIRMATION_DELAY_MIN` (max 15min)
 - **Multi-condition AND:** Only confirm if BOTH efficiency low AND out-of-range (reduces false positives further)
-- **Escalation ladder:** Pending → Confirmed → Critical (if persists >2h) → page Jordan
+- **Escalation ladder:** Pending → Confirmed → Critical (if persists >2h) → page <the user>
 - **Histogram bins:** For continuous metrics, bucket into bins and confirm bin movement (e.g., efficiency dropped from 55% → 42% → 28%, confirm each step)
 - **Cross-validation:** require second data source agreement before confirming (DexScreener + on-chain reader)
 
@@ -380,7 +380,7 @@ Script runs every 2h (no_agent=true, free)
 - Agent prompt should tell the agent exactly what to do with the data (search news, format report, etc.)
 
 ### Example: Watchlist News Alert
-Jordan wanted token-specific news (exploits, partnerships, regulatory) on his CMC watchlist, but not every 2 hours — only when tokens move >5%.
+<the user> wanted token-specific news (exploits, partnerships, regulatory) on his CMC watchlist, but not every 2 hours — only when tokens move >5%.
 
 **Trigger script** (`cmc-news-trigger.py`): Reads watchlist state, checks 24h/7d changes and since-last-check movement against 5% threshold. If any token exceeds threshold, outputs token details + "ACTION REQUIRED: Search for news on each big mover." If no big movers, empty stdout.
 
@@ -613,7 +613,7 @@ it is measuring the derivation, and it will be right up until the moment the der
 **Linked files** — use `skill_view(name='stateful-alert-monitoring', file_path='...')` to read:
 
 - `references/state-helpers-template.py` — boilerplate `load_state()` / `save_state()` with atomic write + time helpers
-- `references/defi-milestone-case-2026-05-02.md` — ⚠️ case study: DeFi Master Cron enhancement, Jordan's voice-approved rules (5-min debounce, efficiency≤30% immediate, bid-ask edge), implementation handoffs to DMOB + YoYo
+- `references/defi-milestone-case-2026-05-02.md` — ⚠️ case study: DeFi Master Cron enhancement, <the user>'s voice-approved rules (5-min debounce, efficiency≤30% immediate, bid-ask edge), implementation handoffs to DMOB + YoYo
 - `references/port-health-monitor-pattern.md` — TCP-level service health monitoring when services lack `/health` endpoints. Two-level check (OS port listening + HTTP response). Bypasses Cloudflare SSL for definitive VPS-local checks.
 - `templates/state-schema.json` — JSON schema for state file (pending_breakout, last_alert_sent, alert_history)
 - `templates/telegram-alert-template.md` — mini-warning vs confirmed alert markdown templates for all three tiers
@@ -621,6 +621,6 @@ it is measuring the derivation, and it will be right up until the moment the der
 **Implementation example in production:**  
 `03-Strategies/scripts/defi-master-cron.py` (post-enhancement) — watch for this file to appear with stateful debounce logic.
 
-*Last updated: 2026-05-07 20:25 UTC — Added §9a "Suppress-Until-Resolution Pattern" (Jordan's alert-once-per-condition preference). Added reference: suppress-until-resolution-case-2026-05-07.md with implementation details and comparison table.*
+*Last updated: 2026-05-07 20:25 UTC — Added §9a "Suppress-Until-Resolution Pattern" (<the user>'s alert-once-per-condition preference). Added reference: suppress-until-resolution-case-2026-05-07.md with implementation details and comparison table.*
 
 **Absorbed:** `signal-watcher-monitor` — its full body and references now live at `references/signal-watcher-monitor/signal-watcher-monitor.md`. Do NOT re-create `signal-watcher-monitor` as its own skill: it is this one.

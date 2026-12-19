@@ -116,7 +116,7 @@ curl -X POST https://ollama.com/v1/alerts \
   -H "Content-Type: application/json" \
   -d '{
     "threshold_pct": 90,
-    "email": "jordan@example.com",
+    "email": "<the user>@example.com",
     "frequency": "weekly"
   }'
 ```

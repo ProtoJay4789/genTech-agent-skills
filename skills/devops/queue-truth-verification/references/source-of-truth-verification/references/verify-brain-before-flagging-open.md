@@ -1,9 +1,9 @@
 # Verify the Vault Brain Before Flagging an Opportunity as "Open" (Aug 26, 2026)
 
-## The recurring correction (Jordan)
+## The recurring correction (<the user>)
 A scanner / Personal Assistant repeatedly flags a grant/hackathon as **"apply now"** or a
 **blocker** when it was **already applied / submitted / interviewed / resolved** long ago.
-Jordan (Aug 26): *"the personal assistant has to catch these things by confirming with info
+<the user> (Aug 26): *"the personal assistant has to catch these things by confirming with info
 in the brain. Already applied for GOAT network, and Circle development grant."* This erodes
 trust in every flag and wastes his time.
 
@@ -13,7 +13,7 @@ Before ANY cron or agent flags an opportunity as open/apply-now/needs-signup —
 
 ```bash
 grep -rn -i "<opportunity-or-program-name>" ${VAULT_DIR}/ \
-  --include="*.md" -l | grep -E "09-Green Room|HQ/jordan-queue|01-HANDOFFS|10-Labs"
+  --include="*.md" -l | grep -E "09-Green Room|HQ/<the user>-queue|01-HANDOFFS|10-Labs"
 ```
 
 Apply the verdict:
@@ -29,7 +29,7 @@ Circle Developer Grant (circle.questbook.app, Jul 2026), GOAT Network AI Builder
 Engineering, 0G Bridge Wave 3, BUIDL CTC, CALL-E, Arc Programmable Money.
 
 ## Known resolved/closed (do NOT re-flag)
-payTo `0xF9dc…734` stranded $33.63 (Jordan took the L Aug 22 — keyless wallet), Gemini XPRIZE
+payTo `0xF9dc…734` stranded $33.63 (<the user> took the L Aug 22 — keyless wallet), Gemini XPRIZE
 (dropped), Octant Epoch 13 (skipped), Shutter Melee 3 (skipped).
 
 ## Where it must be embedded

@@ -17,7 +17,7 @@ container listens on, and widening the container bind is not the fix if the peer
 ## The defect that looks like a working proxy
 
 **A container on a bridge has its OWN `127.0.0.1`.** The host's loopback is a different namespace. So a
-host-level forward aimed at loopback — `tailscale serve --tcp=8642 tcp://127.0.0.1:8642`, a systemd socket
+host-level forward aimed at loopback — `tailscale serve --tcp=8642 tcp://<your-gateway>:8642`, a systemd socket
 proxy, an SSH `-L` — **proxies to the HOST's loopback, where nothing is listening.**
 
 Measured: the forward reported success and listed the tailnet address it was serving on, while every

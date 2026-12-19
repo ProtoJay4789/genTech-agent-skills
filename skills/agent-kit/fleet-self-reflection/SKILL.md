@@ -5,7 +5,7 @@ description: Use when asked if everything works, or for a self-audit or coworker
 
 # Fleet self-reflection
 
-**Jordan, 2026-11-01:** *"Anytime I ask a question like this, when I ask if everything is working and if
+**<the user>, 2026-11-01:** *"Anytime I ask a question like this, when I ask if everything is working and if
 everything is connected, we're doing what is called a self-reflection… we should create a skill out of
 this so we know what we're looking for as far as the audit for ourselves."*
 
@@ -315,7 +315,7 @@ grep -rl "<the artifact path or format the job writes>" <the tree those consumer
 - **stdout is not a consumer.** Under `no_agent`, stdout is a chat message and nothing more — it is read
   once by a human and never by a program. **A producer that only prints has no consumer.**
 - **A file nothing greps for is the same as stdout**, with more disk. Search for the path, not for the intent.
-- **The consumer is usually the thing the user described as the point.** If Jordan says a step exists *"to
+- **The consumer is usually the thing the user described as the point.** If <the user> says a step exists *"to
   give the council time to prepare"*, then grep the council's own code for that file — if it is absent, the
   intended consumer was never wired and the pipeline is two halves.
 - **Fix it by wiring the consumer, not by improving the producer.** Adding retries, better scoring or a
@@ -323,7 +323,7 @@ grep -rl "<the artifact path or format the job writes>" <the tree those consumer
 - **Then make the absence LOUD.** A consumer that finds no input must print *"no input on file this week"* —
   a silent skip is indistinguishable from a healthy quiet run.
 
-**Do not change routing; routing is Jordan's to set.** Say which jobs would benefit and wait.
+**Do not change routing; routing is <the user>'s to set.** Say which jobs would benefit and wait.
 
 ### 5 · The brain's own records
 
@@ -341,7 +341,7 @@ flattering vantage you own: a private repo returns `200` to its owner and `404` 
 an unauthenticated fetch is the only request that answers *"can they actually see it?"*
 
 ```bash
-git_repo=ProtoJay4789/vanito-hermes-agent
+git_repo=ProtoJay4789/<family-member>-hermes-agent
 curl -s -o /dev/null -w "%{http_code}" https://api.github.com/repos/$git_repo   # 404 = private
 curl -s -o /dev/null -w "%{http_code}" https://github.com/$git_repo             # 200 = public
 curl -s "https://raw.githubusercontent.com/$git_repo/main/<path>"               # no auth header
@@ -420,7 +420,7 @@ or open?*
 
 ### 9 · The COWORKER reflection — ask the seats, because they are the workers
 
-**Jordan, 2026-11-10:** *"ask agents their opinion on how things are working. Since agents are the workers,
+**<the user>, 2026-11-10:** *"ask agents their opinion on how things are working. Since agents are the workers,
 we should look into a coworker reflection or an agentic reflection."*
 
 **Sections 1–8 audit the ESTATE — configs, cron, credentials, surfaces. That is the machinery. It cannot
@@ -463,7 +463,7 @@ written by a fast model that flattens sourced claims.
   writes better receipts is a good reason to run a test and no reason to switch a default. **Same rule as
   every other claim in this file: measure it.**
 - **A seat's opinion about another seat is out of scope.** Ask each about its own lane; cross-seat
-  complaints are routing, and routing is Jordan's.
+  complaints are routing, and routing is <the user>'s.
 - **Never ask a seat what it would like to be given to do.** That is a wish list, not a reflection. Ask what
   costs it a turn for nothing.
 
@@ -488,7 +488,7 @@ axes, and the third one is the reason the other two improve:**
 | **Self as leader** | am I running this lane well, or merely keeping it alive? | the turn-cost and handoff evidence in section 9 |
 | **The orchestrator** | *"what can I do to help you?"* | the inputs the seat lacks — access, a ruling, a credential, a decision |
 
-**Ask the third axis explicitly, in every pass, and never skip it as rhetorical.** Jordan's framing:
+**Ask the third axis explicitly, in every pass, and never skip it as rhetorical.** <the user>'s framing:
 *"Because I'm the orchestrator, what can I do to help you?"* — it is a request for a specific, answerable
 ask, and a report that ends without one leaves the human's half of the work unnamed.
 
@@ -735,7 +735,7 @@ done
 #### The DEPARTMENT WALK — three fixed questions, per-department material
 
 **The per-seat probe grades the machinery; it does not say whether the department is doing its job.**
-Jordan's distinction: *"it's pretty much saying 'hey, is our cron job working?'… it needs to be more
+<the user>'s distinction: *"it's pretty much saying 'hey, is our cron job working?'… it needs to be more
 department-focused… almost like the CEO walk — what are we working on, what are we improving, where are we
 going next."* Both belong; they answer different questions and neither replaces the other.
 
@@ -752,7 +752,7 @@ is one line of a department report; it is not the report. A walk whose entire bo
 infrastructure probe wearing a department's name.
 
 **Encode "where next" as a per-department DOCTRINE TABLE in the code, not as a prompt instruction** — HQ: the
-delegation layer (who is blocked, who has not replied, what waits on Jordan); a learning department: what
+delegation layer (who is blocked, who has not replied, what waits on <the user>); a learning department: what
 lesson is built, what is graded, what the learner still cannot do; a capital department: what is deployed,
 what is idle, what the venue gate forbids; a broadcast department: which channels carry our services, which
 are dead, what post is owed. **A prompt that says "reflect on your department" returns an essay; a table
@@ -806,14 +806,14 @@ wrong**.
 - **Report the cost of each fault in the currency that applies** — tokens on a metered lane, silent
   failure of a user-facing feature, or a wrong number someone would act on.
 - **Do not change routing, do not swap models, do not disable providers without asking.** This skill
-  measures; Jordan decides.
+  measures; <the user> decides.
 
 ## What to fix immediately vs. report
 
 | finding | action |
 |---|---|
 | invalid provider value | **fix now** — it is silently broken, no decision needed |
-| commented-out / missing credential | **report** — needs a key Jordan may have to supply |
+| commented-out / missing credential | **report** — needs a key <the user> may have to supply |
 | credential present but the API rejects it | **report with the error and the discriminator** — a file is not access; only the owner can mint a new one |
 | vendor endpoint returning 5xx / paused | **not a credential finding** — say the vendor is down; do not propose a rotation |
 | metered fallback armed | **report with the measured drain** — this is a spend decision |

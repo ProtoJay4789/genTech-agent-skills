@@ -79,8 +79,8 @@ Register as a verified data source → Lens AI cites our Token Security + Wallet
 |---|------|--------|
 | 63 | Arc x402 Gateway — deploy on Arc testnet | Pending |
 | 64 | Lens AI Integration — verified data source + revenue | Pending |
-| 65 | Arc Programmable Money Hackathon — submission | Pending (needs Jordan) |
-| 66 | Circle Developer Grant — application | Pending (needs Jordan) |
+| 65 | Arc Programmable Money Hackathon — submission | Pending (needs <the user>) |
+| 66 | Circle Developer Grant — application | Pending (needs <the user>) |
 
 ## Key Contacts / Links
 

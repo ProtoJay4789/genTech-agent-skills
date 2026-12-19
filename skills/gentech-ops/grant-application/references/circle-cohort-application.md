@@ -57,7 +57,7 @@ See `00-HQ/circle-2026-cohort2-application.md` for the full drafted application.
 
 ### July 22, 2026 — Full Application Drafted
 - **Project:** GenTech Labs — Agentic Treasury
-- **Applicant:** Jordan Jones (solo founder, Cebu Philippines)
+- **Applicant:** <the user> Jones (solo founder, Cebu Philippines)
 - **Website:** gentechlabs.net
 - **X handle:** @ProtoJay4789
 - **Live in production:** Yes (x402 gateway, $TREASURY on Robinhood Chain)

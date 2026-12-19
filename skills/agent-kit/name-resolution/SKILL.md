@@ -5,7 +5,7 @@ version: 1.0.0
 author: gentech-treasury
 license: MIT
 tags: [stt, transcription, names, search, fleet]
-trigger: "When Jordan (or anyone) names a product, person, agent or tier and a brain search returns zero hits, or the name looks like a speech-to-text mangling of one of our own nouns. NOT for genuinely new names — an UNKNOWN result means report it, not invent a variant."
+trigger: "When <the user> (or anyone) names a product, person, agent or tier and a brain search returns zero hits, or the name looks like a speech-to-text mangling of one of our own nouns. NOT for genuinely new names — an UNKNOWN result means report it, not invent a variant."
 metadata:
   hermes:
     tags: [stt, transcription, names, search, fleet]
@@ -16,7 +16,7 @@ metadata:
 
 **A name that returns zero hits is more often misheard than missing.**
 
-This fleet runs on voice. Jordan dictates, speech-to-text renders our own proper nouns as
+This fleet runs on voice. <the user> dictates, speech-to-text renders our own proper nouns as
 near-misses, and the agent takes the mangling literally — then searches the brain for a product
 that was never called that, finds nothing, and reports a clean "not found." **That is a false
 negative dressed as a finding**, and it is worse than an error: it looks like diligence.

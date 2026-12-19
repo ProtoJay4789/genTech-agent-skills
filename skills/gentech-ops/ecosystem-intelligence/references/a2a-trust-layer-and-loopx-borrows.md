@@ -1,13 +1,13 @@
 # a2a Borrows — LoopX + Multi-Agent Trust Layer (worked examples, Aug 3 2026)
 
-Two framework evaluations the same session, both using the "eat the meat, spit out the bones" borrow pattern. Both wired into the a2a design (Jordan's #1 priority: agent-to-agent comms).
+Two framework evaluations the same session, both using the "eat the meat, spit out the bones" borrow pattern. Both wired into the a2a design (<the user>'s #1 priority: agent-to-agent comms).
 
 ## 1. LoopX (huangruiteng/loopx) — borrow 3 primitives, don't adopt
 
 - **Repo:** 680★, 55 forks, MIT, Python 3.11+ stdlib-only, v0.4.x. Agent-agnostic "state kernel / control plane" for long-running agent work — "agent-native Kanban."
 - **Why NOT adopt:** our Hermes cron + queue + kanban already cover orchestration better (decomposition playbook, parent-link dependency graph, reclaim/reassign recovery). 953-branch churn = heavy. Bytedance-adjacent author — don't build a2a core on a corporate-owned control plane.
 - **Borrowed 3 primitives** (wired into `agent-handoff-enforcement`):
-  1. **Explicit user gates** — every human-gated item = stated question + owner + deadline + no-response fallback. Never vague "waiting on Jordan."
+  1. **Explicit user gates** — every human-gated item = stated question + owner + deadline + no-response fallback. Never vague "waiting on <the user>."
   2. **Quota-aware `should-run`** — before a scheduled run, ask "is there a useful transition left?" If no → stay quiet, spend no tokens. Formalizes the `no_agent` silent-on-empty-stdout watchdog pattern.
   3. **Evidence lineage** — every handoff carries a 3-line stub: `changed:` / `validated:` / `next-todo:`.
 - **Vault note:** `09-Green Room/specs/loopx-a2a-handoff-borrow.md`

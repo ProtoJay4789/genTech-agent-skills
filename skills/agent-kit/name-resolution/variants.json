@@ -8,7 +8,7 @@
       "canonical": "GenTech",
       "kind": "org",
       "variants": ["Jintek", "Jintech", "Jintec", "JinTek", "Gen Tek", "Gen-Tech", "Gentech"],
-      "note": "Jordan addresses the HQ agent as 'Jintek' in speech. identity/SKILL.md corrected the written form to 'Gentech' (Jul 25). NOT 'JinTech'."
+      "note": "<the user> addresses the HQ agent as 'Jintek' in speech. identity/SKILL.md corrected the written form to 'Gentech' (Jul 25). NOT 'JinTech'."
     },
     {
       "canonical": "GenTech Milestone",
@@ -29,16 +29,16 @@
       "note": "Activated by 'hey Jintek, activate EDU'."
     },
     {
-      "canonical": "Dadrian",
+      "canonical": "<collaborator>",
       "kind": "person",
       "variants": ["Dadrion", "Darian", "Dadrianne", "Adrian", "Daydream", "Daydream Veneto", "Day Dream"],
-      "note": "Jordan's cousin; second book. His Telegram username is @Daydream (STALE — Telegram reports no username now; the durable handle is the ID 6842745592). 'Daydream Veneto' observed 2026-10-18 as a mishearing of 'Dadrian'."
+      "note": "<the user>'s cousin; second book. His Telegram username is @Daydream (STALE — Telegram reports no username now; the durable handle is the ID 6842745592). 'Daydream Veneto' observed 2026-10-18 as a mishearing of '<collaborator>'."
     },
     {
-      "canonical": "Vanito",
+      "canonical": "<family-member>",
       "kind": "person",
-      "variants": ["Veneto", "Vanito's", "Benito"],
-      "note": "Vanito and Jordan are the same person."
+      "variants": ["Veneto", "<family-member>'s", "Benito"],
+      "note": "<family-member> and <the user> are the same person."
     },
     {
       "canonical": "Scout",

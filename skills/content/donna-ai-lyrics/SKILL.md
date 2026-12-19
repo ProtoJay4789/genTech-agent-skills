@@ -7,7 +7,7 @@ description: Format lyrics for Donna AI, Suno, and similar AI music apps using p
 
 ## 🔴 CRITICAL: NO SAVING Without Explicit Permission
 
-Vanito is very clear on this. Do NOT save any lyrics, songs, images, or videos to vault, hub, or GitHub until he **explicitly says so**.
+<family-member> is very clear on this. Do NOT save any lyrics, songs, images, or videos to vault, hub, or GitHub until he **explicitly says so**.
 
 **The pattern:**
 1. Write lyrics in the **chat** only — present them inline in your response
@@ -23,12 +23,12 @@ Vanito is very clear on this. Do NOT save any lyrics, songs, images, or videos t
 
 **Mental model:** Brackets = everything the app must act on · Parentheses = ad-libs
 
-### 🔴 CORRECTION — Vanito, Oct 1 2026 (supersedes the "parentheses = acting" rule below)
+### 🔴 CORRECTION — <family-member>, Oct 1 2026 (supersedes the "parentheses = acting" rule below)
 
 Verbatim: *"when you're planning to tone an instrument whatever, it has to have brackets. You can't put parentheses. Parentheses does not work on dona app. You have to use brackets."*
 
 - **Tone / mood / delivery goes in brackets.** Never in a parenthesis, and never as a bare prose line — a bare line is treated as lyric and gets sung.
-- Use the format Vanito already confirmed: **`[Section - Tone1, Tone2, Tone3]`** — section FIRST, then direction. Examples: `[Verse 1 - Breathless, Staccato, Manic]`, `[Chorus - Scream, Full Throat, Wild]`, `[Bridge - Fragile, Barely Spoken, Cracking, Quiet]`.
+- Use the format <family-member> already confirmed: **`[Section - Tone1, Tone2, Tone3]`** — section FIRST, then direction. Examples: `[Verse 1 - Breathless, Staccato, Manic]`, `[Chorus - Scream, Full Throat, Wild]`, `[Bridge - Fragile, Barely Spoken, Cracking, Quiet]`.
 - Repeated sections take DIFFERENT direction (e.g. the last chorus `[Chorus - Scream, Hoarse, Voice Shot]`), and a header `Mood:` line is fine because it sits above the first tag.
 - Why it matters: a parenthetical cue line is either dropped or read back as lyric, so the direction never reaches the voice. The older stacked form `[Verse 2][Frantic][Cocky][Fast][Twitchy]` was already correct — converting those tags into a parenthetical line was the error, not the stacking.
 - ❌ Do NOT move ad-libs such as `(uh, yeah)` into brackets. Brackets are read as architecture, so a bracketed ad-lib becomes a section instruction instead of a vocal. Leave ad-libs in parentheses.
@@ -78,11 +78,11 @@ This replaces long descriptions inside brackets. Keep the bracket labels clean.
 
 ## Full Lyrics Format (Voice + Tone + Scream Tags)
 
-**Use when:** Vanito says "write the full lyrics out with the correct tags for vocals male or female and tone", "add scream tag or aggressive or soft tags", or asks for complete vocal direction.
+**Use when:** <family-member> says "write the full lyrics out with the correct tags for vocals male or female and tone", "add scream tag or aggressive or soft tags", or asks for complete vocal direction.
 
 This format combines voice assignment `[MALE]` / `[FEMALE]` / `[DUET]`, section structure `[VERSE 1]` / `[CHORUS 1]` / `[BRIDGE]` / `[OUTRO]`, and parenthetical tone cues.
 
-**⚠️ CRITICAL — Vanito's correction (Jul 2026, confirmed again Jul 17):** The section label MUST come FIRST, then gender, then style. Format: `[SECTION - GENDER - STYLE]`. Do NOT put gender first like `[MALE][VERSE]` — that caused Donna AI to sing the wrong parts. Vanito explicitly confirmed the correct format is:
+**⚠️ CRITICAL — <family-member>'s correction (Jul 2026, confirmed again Jul 17):** The section label MUST come FIRST, then gender, then style. Format: `[SECTION - GENDER - STYLE]`. Do NOT put gender first like `[MALE][VERSE]` — that caused Donna AI to sing the wrong parts. <family-member> explicitly confirmed the correct format is:
 
 ```
 [VERSE 1 - FEMALE - SPOKEN, QUIET]
@@ -228,11 +228,11 @@ Sakura no chikai! (yell) I will never let you down!
 
 ## Mixed English + Japanese — Two Mix Levels
 
-Vanito may switch between two mix levels mid-session. Use the MOST RECENT one he stated.
+<family-member> may switch between two mix levels mid-session. Use the MOST RECENT one he stated.
 
 ### Heavy Mix (50/50 — Full Verse Alternation)
 
-**Use when:** Vanito says "mixed English and Japanese," "JP/EN mix," or requests the heavy blend without further qualification.
+**Use when:** <family-member> says "mixed English and Japanese," "JP/EN mix," or requests the heavy blend without further qualification.
 
 Each line alternates between English and Japanese — NOT just dropping a word here and there:
 
@@ -249,7 +249,7 @@ Half walked out before the second verse even hit！
 
 ### Light Sprinkle (Mostly English + Occasional Japanese)
 
-**Use when:** Vanito says "switch it back to just English flat out with some Japanese in it" or "a little bit not too much."
+**Use when:** <family-member> says "switch it back to just English flat out with some Japanese in it" or "a little bit not too much."
 
 Mostly English lines with just a pinch of Japanese — a key word, a short phrase, or a single Japanese line per section:
 
@@ -298,7 +298,7 @@ For aggressive/hybrid vocal styles like **ZillaKami** / City Morgue, or post-har
 - Use `[Scream]` as a **section-level bracket tag** for aggressive delivery across an entire section
 - Use `(scream)` as a **line-level parenthetical delivery cue** for one specific shouted/screamed line
 
-**NOTE: `[ScreamSing]` is NOT a valid Donna tag.** Vanito explicitly tested it and confirmed it doesn't work. Always use plain `[Scream]` instead.
+**NOTE: `[ScreamSing]` is NOT a valid Donna tag.** <family-member> explicitly tested it and confirmed it doesn't work. Always use plain `[Scream]` instead.
 
 **Use with basic section tags:** `[Chorus][Scream]` or `[Verse][Scream]`
 
@@ -310,7 +310,7 @@ You picked it up! (scream) You knew what it was!
 
 **Rule of thumb:** Use `[Scream]` (bracket) when the WHOLE section is screamed/aggressive. Use `(scream)` (parentheses) when just one line needs the push.
 
-**When Vanito describes the style verbally**, look for signals like:
+**When <family-member> describes the style verbally**, look for signals like:
 - "scream-singing" / "scream most of the time but he's still singing"
 - "like ZillaKami when he's screaming but it's still rapping"
 - "post-hardcore" / "cocky style"
@@ -320,13 +320,13 @@ You picked it up! (scream) You knew what it was!
 
 **Standard:** `[Angry]`, `[Tired]`, `[Vulnerable]`, `[Desperate]`, `[Confused]`, `[Defensive]`, `[Hopeful]`, `[Breaking]`, `[Reflective]`, `[Fragile]`, `[Warm]`, `[Triumphant]`, `[Peaceful]`, `[Resolved]`, `[Awkward]`
 
-**Cocky/Aggressive (added Jul 2026 per Vanito):** `[Cocky]`, `[Proud]`
+**Cocky/Aggressive (added Jul 2026 per <family-member>):** `[Cocky]`, `[Proud]`
 
-**Note on tone:** Vanito prefers KAGE's lyrics to be cocky and aggressive, NOT sad or emo. ZillaKami energy — "I'm the best and she saw it" over "I'm broken and alone." Even vulnerable moments should sound strong.
+**Note on tone:** <family-member> prefers KAGE's lyrics to be cocky and aggressive, NOT sad or emo. ZillaKami energy — "I'm the best and she saw it" over "I'm broken and alone." Even vulnerable moments should sound strong.
 
 ## Clean Tags Format (for Donna Music Mode)
 
-For generating *music only* (not video) in Donna, Vanito prefers the **simplest possible tag format** — just section structure tags, no vocal assignment, no crowded multi-tag lines.
+For generating *music only* (not video) in Donna, <family-member> prefers the **simplest possible tag format** — just section structure tags, no vocal assignment, no crowded multi-tag lines.
 
 **Approved simple format:**
 
@@ -359,27 +359,27 @@ Lyrics here...
 Lyrics here...
 ```
 
-**Rules — CRITICAL (from Vanito's corrections):**
-- ❌ DO NOT stack 3+ tags like `[Male][Cocky][ScreamSing][Verse]` — Vanito said this is **too many tags** per section
+**Rules — CRITICAL (from <family-member>'s corrections):**
+- ❌ DO NOT stack 3+ tags like `[Male][Cocky][ScreamSing][Verse]` — <family-member> said this is **too many tags** per section
 - ✅ Use at most ONE emotion/additional tag per section: `[Chorus][Scream]` or `[Verse]` — that's it
 - ✅ `[Scream]` is the ONLY approved additional tag for aggressive sections
 - ❌ No `[Male]` / `[Female]` / `[Duet]` voice tags needed in this format — Donna handles it
 - ❌ No `[Cocky]` / `[Angry]` / `[Hopeful]` emotion tags in this format — keep it clean
-- ❌ No `[ScreamSing]` — this tag DOES NOT WORK in Donna (Vanito confirmed)
+- ❌ No `[ScreamSing]` — this tag DOES NOT WORK in Donna (<family-member> confirmed)
 - ✅ Blank line between sections, no `---` dividers
 - ✅ `[Intro]` can accept a sub-tag like `[Intro][Guitar]` for instrumental direction — keep the description short (5-10 words on the next line)
 
-**When Vanito says "clean tags" or "add clean tags to the lyrics," use this minimal format.** Do not add vocal, emotion, or style noise to the tags. Let the lyrics themselves carry the content.
+**When <family-member> says "clean tags" or "add clean tags to the lyrics," use this minimal format.** Do not add vocal, emotion, or style noise to the tags. Let the lyrics themselves carry the content.
 
 **Format selection guide:**
-- **Vanito says nothing about format** → Use Clean Tags (minimal, Donna handles voices)
-- **Vanito says "write the full lyrics with vocals male/female and tone"** → Use Full Lyrics Format with section-first structure: `[VERSE 1]` then `[FEMALE - STYLE]`
-- **Vanito says "add scream tag or aggressive or soft tags"** → Add `[SCREAM]` to KAGE sections and parenthetical tone cues to the Full Lyrics Format
-- **Vanito says "clean tags"** → Use Clean Tags (no voice tags, no emotion tags, minimal)
+- **<family-member> says nothing about format** → Use Clean Tags (minimal, Donna handles voices)
+- **<family-member> says "write the full lyrics with vocals male/female and tone"** → Use Full Lyrics Format with section-first structure: `[VERSE 1]` then `[FEMALE - STYLE]`
+- **<family-member> says "add scream tag or aggressive or soft tags"** → Add `[SCREAM]` to KAGE sections and parenthetical tone cues to the Full Lyrics Format
+- **<family-member> says "clean tags"** → Use Clean Tags (no voice tags, no emotion tags, minimal)
 
 ### Character Count Constraints — EXACT Precision Required
 
-When Vanito specifies a character count (e.g. "2400", "2500", "2100"), he means **exactly that number** — within ±1 character. This is non-negotiable; he will call it out if it's off.
+When <family-member> specifies a character count (e.g. "2400", "2500", "2100"), he means **exactly that number** — within ±1 character. This is non-negotiable; he will call it out if it's off.
 
 **Counting method:**
 Count ONLY the lyric text lines — exclude `[tag]` lines and the title line. Use this Python one-liner for precision:
@@ -428,18 +428,18 @@ Use `delegate_task` with a `context` string containing:
 - ❌ No long descriptions inside brackets — just clean section labels like `[VERSE 1]`
 - ❌ No `---` dividers between sections — just blank lines
 - ❌ No markdown formatting inside lyrics (`*`, `**`, `###`)
-- ❌ No saving to vault/hub/GitHub without Vanito's explicit say-so
+- ❌ No saving to vault/hub/GitHub without <family-member>'s explicit say-so
 - ❌ Don't even save "research" or "guides" — keep everything in conversation
 
 ## Reference Files
 
 | File | What It Covers |
 |------|---------------|
-| `references/vanito-bracket-parenthesis-rule.md` | Vanito's exact words on brackets vs parentheses |
+| `references/<family-member>-bracket-parenthesis-rule.md` | <family-member>'s exact words on brackets vs parentheses |
 | `references/session-corrections-jul-2026.md` | All corrections from the July 2026 session — bracket/parenthesis rules, clean tags, [ScreamSing] invalidation, character count precision, album art editing workflow, wallet fallback, KAGE backstory lore |
 | `references/iterative-album-art-workflow.md` | Album art creation with blockrun_image, pricing, story elements |
 | `references/music-video-treatment-structure.md` | Scene-by-scene music video treatment template |
-| `references/kimi-ga-hirotta-donna-example.md` | Full Donna-tagged lyrics example: KAGE's Kimi ga Hirotta. Demonstrates correct use of [brackets] for structure/architecture, (parentheses) for delivery cues, plus [emotion:], [scene:], [camera:], [intensity:], and [action:] tags across a 5-min post-hardcore J-Rock song from Vanito's July 2026 session |
+| `references/kimi-ga-hirotta-donna-example.md` | Full Donna-tagged lyrics example: KAGE's Kimi ga Hirotta. Demonstrates correct use of [brackets] for structure/architecture, (parentheses) for delivery cues, plus [emotion:], [scene:], [camera:], [intensity:], and [action:] tags across a 5-min post-hardcore J-Rock song from <family-member>'s July 2026 session |
 | `references/where-moon-feels-warm-donna-example.md` | Full Donna-tagged duet lyrics example: KAGE & HIKARI's Where the Moon Feels Warm. Demonstrates [MALE]/[FEMALE]/[DUET] voice tags, standalone [MALE][SCREAM] section, and dialogue-to-scream arc. Use when the user asks for "tags for vocals male or female" |
-| `references/hub-song-addition-pattern.md` | How to add a new song (audio + album art + GIF + lyrics) to Vanito's hub page — JSON data update, HTML card pattern, and verification |
+| `references/hub-song-addition-pattern.md` | How to add a new song (audio + album art + GIF + lyrics) to <family-member>'s hub page — JSON data update, HTML card pattern, and verification |
 | `templates/password-gate.html` | Copy-paste HTML/CSS/JS for password locking a hub page |

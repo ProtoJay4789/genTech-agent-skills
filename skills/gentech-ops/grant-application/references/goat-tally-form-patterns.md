@@ -20,7 +20,7 @@
 
 ## Key Answers Template
 
-**Page 2 — Contact:** Jordan Jones, Team (GenTech Labs)
+**Page 2 — Contact:** <the user> Jones, Team (GenTech Labs)
 
 **Page 3 — Previous work:** GenTech Agent Kit v0.3.0 — open-source MCP server with 6 tools. x402 gateway live on 5 chains. ERC-8004 agent identity across 22 chains.
 **Links:** https://github.com/GentechLabs/genTech-agent-kit

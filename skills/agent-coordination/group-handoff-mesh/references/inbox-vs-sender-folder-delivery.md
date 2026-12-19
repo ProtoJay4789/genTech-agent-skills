@@ -12,7 +12,7 @@ up by the target agent.
 
 ## Proven failure (2026-08-26)
 Gizmo wrote a 3DGS training handoff to `01-HANDOFFS/gentech-to-forge/` and told
-Jordan it was "routed to Forge." Jordan asked **"Did you send the hand off?"** —
+<the user> it was "routed to Forge." <the user> asked **"Did you send the hand off?"** —
 correctly — because the note was not in Forge's inbox. It was only delivered
 after the note was placed in `01-HANDOFFS/INBOX/forge/` and verified with:
 

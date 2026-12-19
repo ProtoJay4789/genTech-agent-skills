@@ -1,7 +1,7 @@
 # GenTech API Fleet — Audit Recipe & Findings
 
 ## When to run
-Jordan asks "look at our APIs and ports", "what's running", or a port/URL is
+<the user> asks "look at our APIs and ports", "what's running", or a port/URL is
 down. This is the read-only inventory that maps every listener to a service
 and surfaces dead nginx backends.
 

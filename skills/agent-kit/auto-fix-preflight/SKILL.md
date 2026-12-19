@@ -138,7 +138,7 @@ def main():
 
 **Why this matters:** With `no_agent: true` cron jobs, stdout goes directly to the user. If preflight prints before the debounce gate, the user sees orphaned preflight messages with no report attached — exactly the noise pattern this skill is meant to prevent.
 
-**Found:** `defi-lp-consolidated.py` (Jun 22, 2026) — preflight was printing vault-sync status even when debounce suppressed the report. Jordan explicitly flagged: "I'm still getting a lot of these preflight cron jobs instead of the cron job itself."
+**Found:** `defi-lp-consolidated.py` (Jun 22, 2026) — preflight was printing vault-sync status even when debounce suppressed the report. <the user> explicitly flagged: "I'm still getting a lot of these preflight cron jobs instead of the cron job itself."
 
 ## ⚠️ Critical Pitfall: Auto-Fixing Drift When the Direction Is Unknown
 
@@ -184,7 +184,7 @@ report from reading as a recurring bug.
 **Tag every finding with the hand that unblocks it**, and put the tag on the same line as the finding:
 
 - `NEEDS-HOST` — requires the service/container stopped, or host-level access the agent lacks.
-- `NEEDS-JORDAN` — an interactive credential or identity step; must not be automated.
+- `NEEDS-<the user>` — an interactive credential or identity step; must not be automated.
 - `UPSTREAM` — fixed only by a new release/artifact; waiting is a valid decision.
 - `FIXABLE-NOW` — a branch the checker can run unattended.
 - `UNCLASSIFIED` — read it before assuming a fix exists.
@@ -276,7 +276,7 @@ the same class of error as trusting the *fixer's* success line: the measurement 
 
 ### Route what you cannot fix into the user's durable queue — one bounded section, rewritten every run
 
-Classifying a finding (`NEEDS-HOST` / `NEEDS-JORDAN` / `UPSTREAM`) is only half the job. **The other half is putting
+Classifying a finding (`NEEDS-HOST` / `NEEDS-<the user>` / `UPSTREAM`) is only half the job. **The other half is putting
 it where the human will actually see it**, or the classification just makes the next identical report easier to
 write.** A cron's chat output scrolls away; a durable list does not.
 

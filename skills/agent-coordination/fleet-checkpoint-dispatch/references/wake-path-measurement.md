@@ -26,7 +26,7 @@ PY
 | state | what you see | what it means |
 |---|---|---|
 | DOWN | `hermes peer list` → *"No peers registered"* | nothing to announce; the vault file is the delivery |
-| UP | a peer registered (e.g. `fleet http://127.0.0.1:8642 …`) **and** a port LISTENING | dispatch over it, and prove the reply |
+| UP | a peer registered (e.g. `fleet http://<your-gateway>:8642 …`) **and** a port LISTENING | dispatch over it, and prove the reply |
 
 **`:8642` is the multiplexer itself** after a gateway convergence — that is the port to LOOK FOR, not
 evidence of death. Only a live probe (registered peer + listening port + a reply from a named seat) tells

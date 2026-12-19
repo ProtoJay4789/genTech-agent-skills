@@ -4,7 +4,7 @@ description: "Use when hardening a system or after fixing bugs."
 tags: [audit, self-healing, verification, core-pattern]
 version: 1.1.0
 author: Gentech
-trigger: "When Jordan says 'audit', 'what could I be missing', 'self-heal', or after fixing any bug — turn the fix into a permanent check."
+trigger: "When <the user> says 'audit', 'what could I be missing', 'self-heal', or after fixing any bug — turn the fix into a permanent check."
 ---
 
 # Bug-Class Self-Audit
@@ -207,7 +207,7 @@ should leave behind a check that closes its entire class.
 
 ## Pitfalls
 
-- **Don't ship a report when Jordan says "audit."** Fix every instance in one
+- **Don't ship a report when <the user> says "audit."** Fix every instance in one
   pass, verify, then report what changed. See `audit-fix-verify`.
 - **Verify you're editing what actually runs.** Editing a stale mirror or a
   synced copy that gets overwritten produces work that changes nothing. See

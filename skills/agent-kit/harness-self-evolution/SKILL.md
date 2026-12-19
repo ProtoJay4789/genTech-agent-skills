@@ -69,13 +69,13 @@ not. See `00-HQ/harness-audit-2026-10-31.md` before citing any behavioural claim
 
 ## External proposals when the gate is closed (human greenlights a NEW hypothesis)
 
-The gate above governs the Evolution cron's own cycles. A DIFFERENT situation: Jordan (or another session) approves a brand-new improvement idea while the last critique is still open / a counter-recommendation is already bound to the next cycle. Do NOT write it to `facts/recommendation.md` — that file is owned by the cycle queue, and injecting a fresh hypothesis overwrites or collides with the bound counter-recommendation (the exact anti-pattern the gates exist to stop). Instead:
+The gate above governs the Evolution cron's own cycles. A DIFFERENT situation: <the user> (or another session) approves a brand-new improvement idea while the last critique is still open / a counter-recommendation is already bound to the next cycle. Do NOT write it to `facts/recommendation.md` — that file is owned by the cycle queue, and injecting a fresh hypothesis overwrites or collides with the bound counter-recommendation (the exact anti-pattern the gates exist to stop). Instead:
 
 1. **Stage it in the vault build queue** (`10-Labs/build-queue.md`) as a numbered item with the source, the idea, and an explicit `Do NOT inject into facts/recommendation.md now — evolve-N (timestamp) is bound to the open critique; a new hypothesis is gate-blocked until it clears.`
 2. Optionally add a one-line pointer in `11-Mess Hall/considerations.md` if it also needs a go/no-go decision.
 3. Report honestly to the user: the idea is captured and will be lifted as the sanctioned hypothesis on a future cycle once the pending critique is ADDRESSED — do not claim it is queued for the immediate next run.
 
-Worked example (Aug 2, 2026): Jordan approved "metacognitive self-modification" for the harness (from facebookresearch/HyperAgents research). The evolve-36 counter-recommendation was already bound at 16:00 UTC for an open WATCH/high critique, so the idea went to build-queue #35 as a staged candidate instead of into `recommendation.md`. A future Evolution cycle lifts it when the gate allows a new hypothesis.
+Worked example (Aug 2, 2026): <the user> approved "metacognitive self-modification" for the harness (from facebookresearch/HyperAgents research). The evolve-36 counter-recommendation was already bound at 16:00 UTC for an open WATCH/high critique, so the idea went to build-queue #35 as a staged candidate instead of into `recommendation.md`. A future Evolution cycle lifts it when the gate allows a new hypothesis.
 
 ## Cycle steps
 1. Write the chosen capability + one measurable improvement to `facts/recommendation.md` BEFORE reading state (STEP 0).
@@ -207,7 +207,7 @@ dispatching row's own DETAIL — *measure the artefact, not the receipt*. Emit `
 ## When the operator asks about a critique delivery (Aug 1, 2026)
 
 The Harness Critic cron delivers its audit to the user's channel (e.g. Telegram
-HQ). When Jordan replies "is there anything for me to do?", the answer comes
+HQ). When <the user> replies "is there anything for me to do?", the answer comes
 from the critique's own **"Operator Action Required"** line, not from re-reading
 the whole audit:
 

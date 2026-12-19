@@ -13,16 +13,16 @@ metadata:
 
 # Opportunity vetting
 
-Jordan forwards money offers, fellowships, curricula, grants, tool launches and job leads constantly. The job
+<the user> forwards money offers, fellowships, curricula, grants, tool launches and job leads constantly. The job
 is **not** to summarise them — it is to say whether they are real, whether they fit, and what the honest gate
 is. Four always-on rules, then the procedure.
 
 ## When to Use
 
-- Jordan forwards a funding offer, fellowship, grant, accelerator or prize.
-- Jordan shares a curriculum, course, roadmap or skill list and asks what to do with it.
-- Jordan shares a job posting, or asks you to pull up roles (entry-level, remote).
-- Jordan asks *"is this real?"*, *"should we do this?"* or *"how long would this take me?"* about any of the
+- <the user> forwards a funding offer, fellowship, grant, accelerator or prize.
+- <the user> shares a curriculum, course, roadmap or skill list and asks what to do with it.
+- <the user> shares a job posting, or asks you to pull up roles (entry-level, remote).
+- <the user> asks *"is this real?"*, *"should we do this?"* or *"how long would this take me?"* about any of the
   above.
 - A tool or rail launch is shared and the question is whether to adopt, park, or ignore it.
 - An old build is being **revived** for a programme that once accepted contributions — then the question is
@@ -116,7 +116,7 @@ curl -s "https://api.ashbyhq.com/posting-api/job-board/<token>"
 
 ### 2. The ARTIFACT RULE — an item is complete only when it produces a public artifact with a receipt
 
-A repo, a live URL, a measured number. **Never a completed module, certificate, or course.** Jordan's record
+A repo, a live URL, a measured number. **Never a completed module, certificate, or course.** <the user>'s record
 is scored on what he built, and a curriculum's finish line must not be presented as a credential.
 
 ### 3. Two clocks — never let one stand for the other

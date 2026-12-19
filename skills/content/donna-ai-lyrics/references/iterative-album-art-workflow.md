@@ -1,6 +1,6 @@
 # Album Art Iterative Workflow (with blockrun_image)
 
-Lessons learned from the Vanito session (July 2026) about creating album art using AI image editing.
+Lessons learned from the <family-member> session (July 2026) about creating album art using AI image editing.
 
 ## Process
 
@@ -25,7 +25,7 @@ Lessons learned from the Vanito session (July 2026) about creating album art usi
 
 ### 🔴 CRITICAL: AI Cannot Do Surgical Edits
 
-**This is the single most important lesson from the Vanito session (Jul 13-14, 2026):**
+**This is the single most important lesson from the <family-member> session (Jul 13-14, 2026):**
 **AI image-to-image generators CANNOT make surgical edits while keeping the original image identical.**
 
 Every time you use `image_generate` or `blockrun_image` with `image_url`/`image`, the AI **regenerates the entire image** — it does NOT edit like Photoshop. This means:
@@ -42,11 +42,11 @@ Every time you use `image_generate` or `blockrun_image` with `image_url`/`image`
 3. **Accept that the characters will be slightly different** — it's unavoidable
 4. **Let the user choose the closest iteration** rather than trying to perfect one
 
-The Vanito poster took 8+ attempts because each edit changed the characters slightly, then Vanito said "put them back how they looked." By attempt 7, the image had drifted so much that going back to the original source was the only option.
+The <family-member> poster took 8+ attempts because each edit changed the characters slightly, then <family-member> said "put them back how they looked." By attempt 7, the image had drifted so much that going back to the original source was the only option.
 
 ### The Simplification Pattern: "Add Everything, Then Strip Back"
 
-Vanito's poster editing cycle follows a consistent pattern:
+<family-member>'s poster editing cycle follows a consistent pattern:
 
 1. **First request** — Wants many changes at once (title change, character swap, add guitar, remove papers, add crumpled paper, change shirt text, change background text)
 2. **Mid-cycle** — Each AI generation drifts further from the original. User says "they look different from what I had"
@@ -62,7 +62,7 @@ Vanito's poster editing cycle follows a consistent pattern:
 
 **Neither FLUX 2 (image_generate) nor GPT-Image-2 (blockrun_image) can render specific text reliably, especially Japanese.**
 
-Over 8 attempts during the Vanito session:
+Over 8 attempts during the <family-member> session:
 - "闇の中で" was hallucinated as: 隠して, 捨てて, 隅肉わて, 陽の灯で, and several other wrong variants
 - No Japanese text survived correctly in any attempt
 - English text was mangled but occasionally close ("Yami road my wordz" instead of "Yami no Naka De")
@@ -112,9 +112,9 @@ Over 8 attempts during the Vanito session:
 - **image_generate (FLUX 2 Klein 9B via FAL)** = FREE (no wallet charge, no API key needed)
 - Budget ~$0.48 for 8 edit iterations, ~$20-35 for full music video treatment
 
-### Vanito's Hard Stop Signal — "Why do they look different"
+### <family-member>'s Hard Stop Signal — "Why do they look different"
 
-Vanito's most direct frustration signal is: **"Why do they look different from what I had"** or **"What the ? GenTech? Why they look different."**
+<family-member>'s most direct frustration signal is: **"Why do they look different from what I had"** or **"What the ? GenTech? Why they look different."**
 
 **When you hear this, STOP what you're doing IMMEDIATELY.** Do NOT:
 - ❌ Try another AI generation with a more detailed prompt
@@ -123,11 +123,11 @@ Vanito's most direct frustration signal is: **"Why do they look different from w
 
 **Instead:**
 1. ✅ Acknowledge the problem — the AI changed the characters
-2. ✅ Immediately offer to **delegate to Forge** — Vanito already knows Forge is the compositing agent
+2. ✅ Immediately offer to **delegate to Forge** — <family-member> already knows Forge is the compositing agent
 3. ✅ Package up all references (original image + reference images + numbered change list)
 4. ✅ Include the EXACT appearance description of each character so Forge can reconstruct them
 
-**Early detection saves time:** If after 3 AI image edits you see KAGE's hair, clothes, or face changing, don't wait for Vanito to notice. Proactively offer to hand off to Forge.
+**Early detection saves time:** If after 3 AI image edits you see KAGE's hair, clothes, or face changing, don't wait for <family-member> to notice. Proactively offer to hand off to Forge.
 
 ### Seedance Video — Image URL Must Be Publicly Reachable
 
@@ -141,15 +141,15 @@ When running `blockrun_video` with an image from the hub:
 
 ### The "Edit the Original" Pattern
 
-When Vanito wants character-accurate album art, the most efficient workflow is:
+When <family-member> wants character-accurate album art, the most efficient workflow is:
 
-1. **Vanito sends a reference image** (the base scene he likes)
+1. **<family-member> sends a reference image** (the base scene he likes)
 2. **Edit that exact image** via `blockrun_image(action="edit")` — change character hair, clothes, accessories to match KAGE/HIKARI
 3. **Keep the room/background identical** — only change the characters
 4. **If the style is wrong** (too anime, too photorealistic), send a style reference video/image and regenerate from scratch with that style baked in, rather than trying to edit the style of an existing image
-5. **If Vanito then sends the ORIGINAL image** (the one he found, not the AI-generated one), edit THAT instead — it's the source he actually likes
+5. **If <family-member> then sends the ORIGINAL image** (the one he found, not the AI-generated one), edit THAT instead — it's the source he actually likes
 
-**Key insight:** Vanito's preferred workflow is:
+**Key insight:** <family-member>'s preferred workflow is:
 - Find a base image he likes → edit characters onto it → if style is off, generate new with style reference → if that's still off, go back to the original base image and edit that one directly
 
 This is faster than generating from scratch with text prompts, because the base image's composition, lighting, and mood are already what he wants.
@@ -172,8 +172,8 @@ When the BlockRun wallet drops below ~$0.03, `blockrun_image` rejects with "out 
 ### FAL Local File Limitation
 `image_generate` with `image_url` CANNOT read local paths. Always upload to GitHub first and use the `raw.githubusercontent.com` URL.
 
-### Album Art Editing — Per-Round Workflow (Vanito Pattern)
-Vanito's typical cycle runs 5-12 iterations:
+### Album Art Editing — Per-Round Workflow (<family-member> Pattern)
+<family-member>'s typical cycle runs 5-12 iterations:
 
 1. **Title + subtitle** → prompt exact replacement text describing the font style
 2. **Character appearance** → "Keep as in original" or specify changes precisely

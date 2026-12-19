@@ -74,7 +74,7 @@ json.dump(dashboard, f)  ← OVERWRITES MANUAL FIXES
 
 ### Step 3: Investigated Shape Detection Logic
 
-The detector uses `analyze_bin_distribution()` and `classify_shape()` functions to determine shape from bin data. For Jordan's Trader Joe bid-ask position, it incorrectly returned "curve".
+The detector uses `analyze_bin_distribution()` and `classify_shape()` functions to determine shape from bin data. For <the user>'s Trader Joe bid-ask position, it incorrectly returned "curve".
 
 ## Temporary Emergency Fix
 

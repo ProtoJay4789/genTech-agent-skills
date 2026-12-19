@@ -84,7 +84,7 @@ as-of stamp, no guarantees, and no directed call to an individual.**
   carries all three disclosures in his own voice, in the body of the video. Drop any one in the edit and the
   protection goes with it. **And lint the host's lines too** — a second-person call from an identifiable person is
   closer to the regulated conduct than the same words in an agent voice.
-- **"The council comes in from time to time" is an appearance, not a role.** (Jordan, 2026-11-02: *"I'll just be
+- **"The council comes in from time to time" is an appearance, not a role.** (<the user>, 2026-11-02: *"I'll just be
   the talking point and the council will come in from time to time."*) A segment where an agent voice speaks must
   open by naming it aloud and on screen — *"this is the council's read, produced by our agents"* — and close back
   to the host. A recurring segment is exactly where attribution gets dropped in the edit, because it feels

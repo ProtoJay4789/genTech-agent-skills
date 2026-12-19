@@ -2,9 +2,9 @@
 
 ## The Problem
 
-Hermes runs from `${PROFILE_DIR}/` (HERMES_HOME), but Jordan's manual rebalances update files at `/root/.hermes/scripts/` (global). Cron scripts read from the profile path. If they drift, the monitor reports stale ranges and false "OUT OF RANGE" alerts.
+Hermes runs from `${PROFILE_DIR}/` (HERMES_HOME), but <the user>'s manual rebalances update files at `/root/.hermes/scripts/` (global). Cron scripts read from the profile path. If they drift, the monitor reports stale ranges and false "OUT OF RANGE" alerts.
 
-**Root cause (Jun 24, 2026):** Jordan rebalanced to $6.30–$6.559 on June 23, updating the global tracker. The profile tracker still had $9.30–$9.60 from June 21. The cron script read the stale profile file and reported "OUT OF RANGE" with 0% efficiency.
+**Root cause (Jun 24, 2026):** <the user> rebalanced to $6.30–$6.559 on June 23, updating the global tracker. The profile tracker still had $9.30–$9.60 from June 21. The cron script read the stale profile file and reported "OUT OF RANGE" with 0% efficiency.
 
 ## The Fix
 
@@ -45,7 +45,7 @@ In `verify_on_chain()`:
 
 ## Manual Rebalancing
 
-When Jordan rebalances manually, always update BOTH paths:
+When <the user> rebalances manually, always update BOTH paths:
 
 ```bash
 # After extracting new values from LFJ screenshot

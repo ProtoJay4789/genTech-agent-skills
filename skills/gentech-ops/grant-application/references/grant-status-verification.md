@@ -30,4 +30,4 @@ Twice in one session a grant was flagged **OPEN** from third-party aggregator li
 When the official page shows closed/recurring, **save the draft anyway** to a reference/queue note flagged "watch — fire when <next batch> opens," then move on. Drafts are reusable across cycles; don't discard them. Keep the drafts in `09-Green Room/grant-application-drafts.md` and the queue in `03-Strategies/Grant-Applications-Queue.md` with accurate statuses.
 
 ## Why this matters for GenTech
-Spending time drafting against a closed grant wastes effort and erodes trust ("I flagged it open and it wasn't"). A 60-second official-page extraction prevents recommending an unavailable program. When Jordan challenges a status, the fix is always: go to the source page, read the actual current state, correct the record immediately.
+Spending time drafting against a closed grant wastes effort and erodes trust ("I flagged it open and it wasn't"). A 60-second official-page extraction prevents recommending an unavailable program. When <the user> challenges a status, the fix is always: go to the source page, read the actual current state, correct the record immediately.

@@ -48,10 +48,10 @@ Real-world analysis of Git conflicts in Gentech's automated portfolio and gaming
 - **Status:** Enabled, 23 completions
 - **Conflict Mitigation:** Pre-sync pull, retry logic (3 attempts)
 
-### 5. Vanito Music Sync (ID: f3e90d867b9c)
+### 5. <family-member> Music Sync (ID: f3e90d867b9c)
 - **Schedule:** `every 360m` (Every 6 hours interval, not cron-based)
-- **Script:** `/root/my-music/vanito-music-sync.py`
-- **Function:** Syncs Vanito's music collection from GenTech Hub
+- **Script:** `/root/my-music/<family-member>-music-sync.py`
+- **Function:** Syncs <family-member>'s music collection from GenTech Hub
 - **Files Modified:** Music-related files in hub
 - **Status:** Enabled, 4 completions
 - **Conflict Mitigation:** Unknown (script not analyzed in depth)
@@ -75,7 +75,7 @@ Real-world analysis of Git conflicts in Gentech's automated portfolio and gaming
 ### Medium Risk: 18:00 UTC
 **Jobs running simultaneously:**
 - Gaming Hub Sync (18:00)
-- Vanito Music Sync (interval may align)
+- <family-member> Music Sync (interval may align)
 
 **Result:** Different files, but concurrent pushes
 
@@ -90,7 +90,7 @@ Real-world analysis of Git conflicts in Gentech's automated portfolio and gaming
 Recent commits show race condition pattern:
 ```
 2026-07-05 15:24:35 - Sync POE2 builds (9 files)
-2026-07-05 15:24:27 - feat: update Jordan's Monk character
+2026-07-05 15:24:27 - feat: update <the user>'s Monk character
 [8-second gap → manual edit conflicted with automated sync]
 
 2026-07-05 12:00:58 - Gaming Hub Sync
@@ -198,7 +198,7 @@ def pre_sync_pull():
 **Fix Needed:** Exponential backoff (30s, 60s, 120s)
 
 ### Issue 5: Manual vs Automated Collisions
-**Problem:** Jordan's manual edits conflict with automated syncs  
+**Problem:** <the user>'s manual edits conflict with automated syncs  
 **Impact:** Manual work lost or corrupted  
 **Current Behavior:** Force-fix required, data loss risk  
 **Fix Needed:** Better conflict resolution (upstream-first for automated)
@@ -211,7 +211,7 @@ def pre_sync_pull():
    - Portfolio Health Check: 12:00 (keep)
    - Gaming Hub Sync: 12:15
    - POE2 Build Health: 09:30 (instead of 09:00)
-   - Vanito Music Sync: 18:15
+   - <family-member> Music Sync: 18:15
 3. **Add error handling** for stash pop conflicts
 
 ### This Week
@@ -230,7 +230,7 @@ def pre_sync_pull():
 2. `${PROFILE_DIR}/scripts/gaming-hub-sync.py` - Add locking + retry
 3. `${PROFILE_DIR}/scripts/hub-sync-nightly.py` - Add locking + retry
 4. `${PROFILE_DIR}/scripts/portfolio_sync.py` - Add backoff
-5. `/root/my-music/vanito-music-sync.py` - Add locking + retry
+5. `/root/my-music/<family-member>-music-sync.py` - Add locking + retry
 
 ## Expected Impact
 

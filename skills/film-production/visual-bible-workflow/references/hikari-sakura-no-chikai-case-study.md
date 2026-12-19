@@ -3,7 +3,7 @@
 ## Overview
 - **Title:** 桜の約束 (Sakura no Chikai) — "A Promise Under the Cherry Blossoms"
 - **Artist:** HIKARI
-- **Director:** Vanito Vanzant
+- **Director:** <family-member> Vanzant
 - **Studio:** GenTech Labs
 - **33 clips, ~3:02 runtime** (expanded from original 25 clips, 2:24)
 - **Song:** 269.3s (4:29) — `hikari-sakura-no-chikai-final.mp3`
@@ -79,23 +79,23 @@ HIKARI sits in her room playing guitar on a rainy day. The song is a promise to 
 
 ## Key Techniques Used
 
-### PRIMARY: Bangs-Over-Eye / Hair Forward (Vanito's preference)
+### PRIMARY: Bangs-Over-Eye / Hair Forward (<family-member>'s preference)
 - Compose shots so hair falls forward, partially covering the face
 - One eye visible through strands — enough to see emotion
 - Tears catch the light through the hair (like T7 sunlight scene)
 - Character's face stays exactly as GPT Image 2 designed it
 - No fog, no grid, no third system
-- **CRITICAL RULE:** If flagged, STOP. Report to Vanito. Do NOT try alternatives or burn funds.
+- **CRITICAL RULE:** If flagged, STOP. Report to <family-member>. Do NOT try alternatives or burn funds.
 
 ### SECONDARY: Scenery Blend Bypass (NOT 100% reliable)
 - Overlay soft cloudy texture at ~50% opacity over face area
 - Works for most angles but some still trigger detection
-- Only use if Vanito explicitly approves
+- Only use if <family-member> explicitly approves
 
 ### Virtual Portrait / RealFace — NOT PREFERRED
-- Tested and rejected by Vanito on Jul 29, 2026
+- Tested and rejected by <family-member> on Jul 29, 2026
 - Risk: reference image becomes source for every animation, can shift character's look
-- Only mention if Vanito asks directly
+- Only mention if <family-member> asks directly
 
 ### Continuity Chain
 - Every clip ends in the next clip's start position
@@ -125,7 +125,7 @@ HIKARI sits in her room playing guitar on a rainy day. The song is a promise to 
 - Room Reference v3 — locked
 - Official Style Reference — locked
 
-## Vanito's Strategy
+## <family-member>'s Strategy
 1. Character sheet EVERYTHING before generating
 2. Finish full film first
 3. One complete review pass after all clips done

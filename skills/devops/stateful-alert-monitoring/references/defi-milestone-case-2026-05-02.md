@@ -9,7 +9,7 @@ vault_doc: 03-Strategies/Defi-Monitor/defi-milestone-enhancements-2026-05.md
 
 ## Context
 
-Jordan voice-approved (May 2, 12:42 PM) enhancements to the DeFi Milestone monitoring cron job. The original script ran 4× daily and fired alerts immediately on condition changes (out-of-range, low efficiency). This caused noise when price ping-pongged across boundaries.
+<the user> voice-approved (May 2, 12:42 PM) enhancements to the DeFi Milestone monitoring cron job. The original script ran 4× daily and fired alerts immediately on condition changes (out-of-range, low efficiency). This caused noise when price ping-pongged across boundaries.
 
 ## Problem → Pattern Mapping
 
@@ -45,7 +45,7 @@ Three tiers implemented:
 ### 3. Timing Parameters
 | Parameter | Value | Rationale |
 |-----------|-------|-----------|
-| `CONFIRMATION_DELAY_MIN` | 5 | Matches Jordan's spec; short enough to be responsive, long enough to filter wicks |
+| `CONFIRMATION_DELAY_MIN` | 5 | Matches <the user>'s spec; short enough to be responsive, long enough to filter wicks |
 | Cron frequency | 4× daily (8:15, 12:15, 4:15, 8:15 EDT) | 3–4 hour spacing means 5min is negligible overhead |
 | `MIN_ALERT_INTERVAL_MIN` | 60 (implicit) | Prevent duplicate confirmed alerts if condition persists across many runs |
 

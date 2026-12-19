@@ -32,7 +32,7 @@ Hermes cron jobs deliver through the Telegram gateway — **all groups the user 
 | `origin` | Default — delivers to the chat where the job was created. Safe choice for single-user. |
 | `local` | Internal maintenance only (vault sync, health checks). No Telegram delivery. |
 | `telegram:<telegram-group-id>` | HQ — coordination, decisions, status reports |
-| `telegram:<telegram-group-id>` | Social Media — games, deals, social content, Vanito |
+| `telegram:<telegram-group-id>` | Social Media — games, deals, social content, <family-member> |
 | `telegram:<telegram-group-id>` | **Treasury** — finance, DeFi, portfolio, yield, market signals (renamed from "Strategies" Sep 7, 2026; chat ID unchanged) |
 | `telegram:<telegram-group-id>` | Labs — code, SDKs, technical output |
 
@@ -57,14 +57,14 @@ When multiple users have cron jobs targeting the same group:
 | Risk | Scenario | Fix |
 |------|----------|-----|
 | **Same time collision** | Two jobs fire at :00 to same group | Move one to :00, the other to :15 |
-| **Cross-user overlap** | Jordan + Vanito both at 12:00 Wed | Stagger by 1+ hour |
-| **Same-user pileup** | Two Vanito jobs at 13:00 Wed | Offset by 15 min |
+| **Cross-user overlap** | <the user> + <family-member> both at 12:00 Wed | Stagger by 1+ hour |
+| **Same-user pileup** | Two <family-member> jobs at 13:00 Wed | Offset by 15 min |
 
 **GenTech convention (established Jul 2026):**
-- Jordan's shop jobs → Wed 12:00
-- Vanito's Game Release Intel → Sun/Wed 13:00
-- Vanito's Weekly Sales Sweep → Wed 13:15 (staggered by 15 min)
-- Name jobs with user prefix: `[Jordan]` / `[Vanito]`
+- <the user>'s shop jobs → Wed 12:00
+- <family-member>'s Game Release Intel → Sun/Wed 13:00
+- <family-member>'s Weekly Sales Sweep → Wed 13:15 (staggered by 15 min)
+- Name jobs with user prefix: `[<the user>]` / `[<family-member>]`
 
 ## Audit Checklist
 
@@ -98,7 +98,7 @@ cronjob action=update job_id=<id> prompt="...actual script path..."
 **Pitfall:** The job shows `last_status: ok` even when the path is bad, because the agent ran its full lifecycle (looked for file, didn't find it, returned a no-op result). This makes stale path errors invisible on the cron dashboard. Check agent logs for `No such file or directory` when status is `ok` but expected output is missing:
 
 ```bash
-grep "vanito-music-sync\|No such file" ${PROFILE_DIR}/logs/agent.log
+grep "<family-member>-music-sync\|No such file" ${PROFILE_DIR}/logs/agent.log
 ```
 
 ### Step 1: List All Jobs with Schedules + Deliveries
@@ -116,7 +116,7 @@ Scan for jobs with identical cron expressions targeting the same group. Common c
 ### Step 3: Verify Names Are Clear
 
 Jobs should be self-explanatory in the group feed. Prefix with user name:
-- `[Jordan] GenTech Shop — Weekly Sales Sweep` ✅
+- `[<the user>] GenTech Shop — Weekly Sales Sweep` ✅
 - `Sales Sweep` ❌ — whose?
 
 ## Fix Patterns
@@ -134,7 +134,7 @@ cronjob action=update job_id=<id> schedule="15 13 * * 3"
 
 **Rename for clarity:**
 ```bash
-cronjob action=update job_id=<id> name="[Jordan] GenTech Shop — Weekly Sales Sweep"
+cronjob action=update job_id=<id> name="[<the user>] GenTech Shop — Weekly Sales Sweep"
 ```
 
 ## Common Job Types and Recommended Delivery
@@ -145,7 +145,7 @@ cronjob action=update job_id=<id> name="[Jordan] GenTech Shop — Weekly Sales S
 | Team-wide updates (Daily Digest) | HQ (`<telegram-group-id>`) | Everyone sees it |
 | Internal maintenance — **producer** (backup, drill, sync, metrics, staleness) | `local` | The artifact IS the product; there is nothing to say |
 | Internal maintenance — **reporter** (anything that can only speak on FAILURE) | **a real room, never `local`** | `local` means saved, not known — see the section below |
-| Vanito-specific content | Social Media (`<telegram-group-id>`) | Kept separate from Jordan's ops |
+| <family-member>-specific content | Social Media (`<telegram-group-id>`) | Kept separate from <the user>'s ops |
 
 ## `deliver: local` is SAVED, not KNOWN — a failure-only job must never have it
 
@@ -245,7 +245,7 @@ an old chat. Resolve each `origin` to its stored `chat_id` and `user_id`; if any
 a leaver or defunct group, re-target it. Then decide whether to convert **all** long-lived
 `origin` jobs to explicit targets as a hygiene pass — that is the durable fix.
 
-**Pitfall — false positives from name search:** six jobs may match the string "vanito" but
+**Pitfall — false positives from name search:** six jobs may match the string "<family-member>" but
 only three involve him; the other three mention him to exclude him. A naive search-and-stop
 would pause the owner's own reports.
 
@@ -391,7 +391,7 @@ field after every schedule change instead of trusting the edit's success line.
 | A closure vocabulary that ignores the note's TYPE | Every directive (`must…`, `finish…`) reported as "nobody agreed", forever | Accept `## Receipt` for directives; keep `## Agreement` required for briefings |
 | Time collision | Two messages arrive simultaneously in one group | Offset one by 15+ min |
 | Unclear job name | User asks "what's this?" | Prefix with `[User]` |
-| Wrong group delivery | Vanito content in HQ | Set explicit `telegram:-10038...` target |
+| Wrong group delivery | <family-member> content in HQ | Set explicit `telegram:-10038...` target |
 | Empty output | Job shows "ok" but no message | Check script output, maybe `no_agent` mode |
 | Hardcoded old chat ID | Job delivers to defunct group | Update `deliver:` to current target |
 | Stale stagger | Both jobs at same time after timezone change | Re-audit after DST or schedule overhaul |
@@ -446,8 +446,8 @@ hermes cron list | grep -B 5 "schedule:" | grep -E "name:|schedule:"
 ```
 
 **Safe defaults for GenTech:**
-- Jordan → HQ or topic group
-- Vanito → Entertainment
+- <the user> → HQ or topic group
+- <family-member> → Entertainment
 - Stagger like-jobs by 15+ min
 - Name with `[User]` prefix
 
@@ -466,8 +466,8 @@ listed job IDs explicitly. It is a reader, not a writer.
 - Topic routing: `routing` skill
 - Single-agent multi-channel: `single-agent-multi-channel` skill   <!-- ⚠️ not installed (checked 2026-11-17): no skill named `single-agent-multi-channel` exists on this seat -->
 
-## Quiet Hours Discipline (Jordan, Sep 1 2026)
-Fleet-wide quiet hours = **3–7am ET** (Jordan asleep). Jobs may RUN overnight (backup, sweeps, sync — silence is fine), but NO chat deliveries may land in that window:
+## Quiet Hours Discipline (<the user>, Sep 1 2026)
+Fleet-wide quiet hours = **3–7am ET** (<the user> asleep). Jobs may RUN overnight (backup, sweeps, sync — silence is fine), but NO chat deliveries may land in that window:
 - Recurring jobs firing 03:00–06:59 ET that post to chats → change `deliver=local`, or re-anchor the schedule to waking hours. `deliver=local` + `context_from` chaining keeps data flowing to the PA/overnight scanners with zero human noise.
 - One-shot reminders created overnight (e.g. "fires 09:00 UTC = 5am ET") → re-anchor to waking hours (13:00+ UTC).
 - Per-agent bot-chat wakers (`bot-chat:<agent>`) → constrain cron hours, e.g. `*/10 11-22 * * *` UTC.

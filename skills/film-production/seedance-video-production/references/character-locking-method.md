@@ -13,14 +13,14 @@ it can drift into another on-screen entity (KAGE became a shadow creature when c
 ### 1. Clean single render seed (NOT a multi-panel grid)
 - Seed EVERY clip from ONE clean image of the character (a single full render, the "reference image").
 - A multi-panel grid as seed makes Seedance render the grid itself in the video AND misread
-  skin tone/complexion. Vanito: "you showed the character sheet and his skin tone changed."
+  skin tone/complexion. <family-member>: "you showed the character sheet and his skin tone changed."
   A grid is a reference for the artist, not a Seedance seed.
 
 ### 2. Match the text description to the sheet's ACTUAL appearance
 - Run `vision_analyze` on the approved character sheet FIRST to get the real skin tone, hair,
   complexion, undertone.
 - Write text that MATCHES it. Do not invent adjectives.
-  - ❌ WRONG: "very pale skin" (invented → fought the reference, caused drift; Vanito: "the pale
+  - ❌ WRONG: "very pale skin" (invented → fought the reference, caused drift; <family-member>: "the pale
     prompt is messing the character up")
   - ✅ RIGHT: "pale white porcelain skin with cool ashy undertone" (verified against the sheet)
 
@@ -49,13 +49,13 @@ This tells the model it's one continuous film, not a fresh guess at the characte
 Feeding clip N's last frame as clip N+1's seed causes drift over generations (KAGE degraded
 into the shadow creature). Always re-seed independently from the clean render.
 
-## Rejected approaches (all failed with Vanito)
+## Rejected approaches (all failed with <family-member>)
 | Approach | Failure |
 |----------|---------|
 | Multi-panel grid as seed | Grid renders in video; skin tone misread |
 | Invented skin/description text | Fought the reference; "pale prompt is messing the character up" |
 | Last-frame chaining | KAGE morphs into the shadow creature |
-| Panel grid from a different render | Vanito: "I like the other one better what we have" — use the approved seed |
+| Panel grid from a different render | <family-member>: "I like the other one better what we have" — use the approved seed |
 | Parallel same-keyframe | Jumps back to static image each clip |
 
 ## Why the blood-moon skateboard film worked

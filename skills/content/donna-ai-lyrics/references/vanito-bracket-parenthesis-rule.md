@@ -1,6 +1,6 @@
-# Vanito's Own Words: Brackets vs Parentheses (July 11, 2026)
+# <family-member>'s Own Words: Brackets vs Parentheses (July 11, 2026)
 
-Direct quote from Vanito on how Suno AI / Donna AI treat brackets and parentheses:
+Direct quote from <family-member> on how Suno AI / Donna AI treat brackets and parentheses:
 
 ---
 
@@ -34,7 +34,7 @@ Suno relies on brackets to understand song structure, section changes, and voice
 - Use [brackets] to control structure and voices.
 - Use (parentheses) sparingly to shape delivery — overuse can cause Suno to half-ignore lines or glitch them.
 
-## Rule of thumb (Vanito's mental model)
+## Rule of thumb (<family-member>'s mental model)
 - Brackets = architecture
 - Parentheses = acting
 

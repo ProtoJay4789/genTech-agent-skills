@@ -245,15 +245,15 @@ Queue the fork for a human one-click.
 ## Contribution-Ready Handoff (proven Aug 2, 2026)
 
 When the fix is committed locally and ONLY the manual fork blocks the PR, don't
-leave the work in limbo — hand it to Jordan as a queue item with everything he
+leave the work in limbo — hand it to <the user> as a queue item with everything he
 needs to complete in one click:
 
 1. Commit the fix locally, run the project's own test suite + typecheck, verify green.
-2. Add to `HQ/jordan-queue.md` under a "Manual GitHub Forks" section:
+2. Add to `HQ/<the user>-queue.md` under a "Manual GitHub Forks" section:
    - Exact fork URL: `https://github.com/ORG/REPO/fork`
    - Commit hash + what it fixes + test status (e.g. "13/13 + 27/27 green")
    - The instruction: "Tell Gentech the fork URL → Gentech pushes branch + opens PR"
-3. When Jordan returns the fork URL: add the fork as a remote, push the branch,
+3. When <the user> returns the fork URL: add the fork as a remote, push the branch,
    open the PR via API or compare URL, verify it lists "Closes #NNN".
 
 **Reality check (Aug 2, 2026):** of a batch of "manual forks", only some repo names

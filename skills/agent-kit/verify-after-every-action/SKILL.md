@@ -2,7 +2,7 @@
 name: verify-after-every-action
 description: "After any change, verify it took effect; if not, fix now."
 tags: [verification, self-healing, fleet, model-routing, deploy, agent-kit]
-trigger: "After ANY state-changing action: config change, model/provider switch, fleet sync, deploy, cron edit, handoff. Jordan's standing rule: verify it worked, and if not, fix it now."
+trigger: "After ANY state-changing action: config change, model/provider switch, fleet sync, deploy, cron edit, handoff. <the user>'s standing rule: verify it worked, and if not, fix it now."
 related_skills:
   - ../deploy-and-verify/SKILL.md
   - ../cron-truth-layer/SKILL.md
@@ -14,7 +14,7 @@ author: Gentech Labs
 
 # Verify After Every Action — Universal Post-Action Verification Layer
 
-> "After almost everything we do, we should add a verification layer to it so that we always verify that things are being done. If it does work, we immediately troubleshoot, fix it, and then... because this happens a lot." — Jordan, Sep 7 2026
+> "After almost everything we do, we should add a verification layer to it so that we always verify that things are being done. If it does work, we immediately troubleshoot, fix it, and then... because this happens a lot." — <the user>, Sep 7 2026
 
 ## Measure with an independent fetch per target (the shared-scratch trap)
 
@@ -201,7 +201,7 @@ looks real. A wrong finding costs a peer a teardown and costs you their trust in
 
 ## The Fleet-Model-Change Worked Example (the trigger for this skill)
 
-**The problem:** Jordan changes HQ's model/provider, expects the fleet to follow, but treasury/gizmo/pixel stay on the old provider. The config on disk is correct but the running gateways serve stale config, or cron jobs keep their baked-in pins.
+**The problem:** <the user> changes HQ's model/provider, expects the fleet to follow, but treasury/gizmo/pixel stay on the old provider. The config on disk is correct but the running gateways serve stale config, or cron jobs keep their baked-in pins.
 
 **The verified sequence after ANY fleet model/provider change:**
 
@@ -696,7 +696,7 @@ the state of a whole lane.
 
 ## Why This Matters
 
-Jordan's words: "this happens a lot." The fleet-model-change is one instance of a recurring class: config changes that don't propagate, deploys that don't take effect, cron edits that don't stick. The verification layer catches these BEFORE the user does — turning the user from QA tester back into the boss.
+<the user>'s words: "this happens a lot." The fleet-model-change is one instance of a recurring class: config changes that don't propagate, deploys that don't take effect, cron edits that don't stick. The verification layer catches these BEFORE the user does — turning the user from QA tester back into the boss.
 
 **The agent that verifies is the agent that can be trusted to act autonomously.**
 
@@ -722,7 +722,7 @@ exhaustive recursive walk of every profile's config tree.
 
 ## Negative Findings Need Proof Too
 
-**Jordan, 2026-09-14:** *"you didn't think — let me check out their GitHub first, let me look at
+**<the user>, 2026-09-14:** *"you didn't think — let me check out their GitHub first, let me look at
 their docs first before I do this, to make sure to verify everything is in order."*
 
 **"I looked and didn't find it" is NOT "it doesn't exist."** A negative finding is a claim like
@@ -1033,7 +1033,7 @@ Proving a guard works by planting a defect directly into the **live** artifact i
 outage. The window is small, which is exactly why it survives review — and it has one fatal property:
 **if the run is killed between plant and restore, the restore assertion can never fire.** The mutation
 simply stays, on a production page, with nobody watching for it. This happened: a test that copied
-`/var/www/gentechlabs/hub-vanito.html`, planted a dead link in it, and restored it afterwards left a
+`/var/www/gentechlabs/hub-<family-member>.html`, planted a dead link in it, and restored it afterwards left a
 visitor clicking a planted 404 on the live hub for ~34 seconds.
 
 The rule: **the test writes to a throwaway copy, never to production.** Three properties make it work:

@@ -45,8 +45,8 @@ When memory hits 85% or higher:
    - Merge similar entries
    - Remove task-progress entries (PR numbers, commit SHAs, completed-work logs)
    - Keep identity facts, user preferences, environment details
-4. **Tell Jordan:** "Memory at [X]% — here's what's saved. Time for /new?" Follow with a 2-sentence summary of what's preserved.
-5. **Wait for confirmation** — Jordan says /new or says "save it"
+4. **Tell <the user>:** "Memory at [X]% — here's what's saved. Time for /new?" Follow with a 2-sentence summary of what's preserved.
+5. **Wait for confirmation** — <the user> says /new or says "save it"
 
 ### Context Bloat (>25 messages in session)
 
@@ -55,9 +55,9 @@ When conversation exceeds 25 messages:
 1. **Assess** — Are we in the middle of something critical? If yes, finish it first.
 2. **Save to vault** — Write a context bridge snapshot (same as the memory trigger path).
 3. **Suggest fresh session** — "This conversation is getting long. I've saved context — want to /new?"
-4. **Don't force it** — If Jordan declines, keep going but note context is accumulating.
+4. **Don't force it** — If <the user> declines, keep going but note context is accumulating.
 
-## 🔄 SAVE AT EVERY STOPPING POINT (Jordan directive — 2026-08-17)
+## 🔄 SAVE AT EVERY STOPPING POINT (<the user> directive — 2026-08-17)
 
 The old "save at midnight" approach loses work done 12:00–4 AM (the 6:25 AM bridge
 was a blank template, not real content). Fixed: the auto-save now pulls REAL content
@@ -72,7 +72,7 @@ so nothing depends on a clock or a memory threshold.
 - The handoff is the REAL resume point the 6 AM wake-up reads. The bridge is a fallback.
 - Save small and often. Every completed chunk is already safe if the session dies.
 
-**HARD RULE — route it to the RIGHT folder, don't save blindly (Jordan directive — 2026-08-17):**
+**HARD RULE — route it to the RIGHT folder, don't save blindly (<the user> directive — 2026-08-17):**
 At a stopping point you have the whole brain in front of you — use it. Before you write,
 decide WHERE each piece belongs:
 - **Group-specific work** → save to that Telegram group's own folder/lane first (e.g.
@@ -86,7 +86,7 @@ decide WHERE each piece belongs:
 Saving isn't a dump — it's routing each piece of the brain where the next reader will
 look for it.
 
-**HANDOFF IS A FORM OF SAVING (Jordan directive — 2026-08-17):**
+**HANDOFF IS A FORM OF SAVING (<the user> directive — 2026-08-17):**
 Routing a project onward into the build pipeline is its own kind of save. When a
 stopping point means a project is ready to move to another lane, don't leave it sitting
 in your own notes — **hand it off to where it gets built:**
@@ -101,7 +101,7 @@ Same principle as the rest: at a stopping point, use the whole brain to put the 
 where the next reader/doer will pick it up — not in a generic log. A project that's
 handed off correctly is saved AND scheduled.
 
-**COMPLETION MUST SHOW DONE + HAND OFF TO THE ORIGIN GROUP (Jordan directive — 2026-08-17):**
+**COMPLETION MUST SHOW DONE + HAND OFF TO THE ORIGIN GROUP (<the user> directive — 2026-08-17):**
 When a build item is completed, "done" isn't enough — close the loop so the *why* is
 recoverable. Every completion must BOTH:
 1. **Mark it complete** — flip `status` to shipped/completed in `build_queue.json` (and
@@ -114,28 +114,28 @@ leave a trace of what was done and the reasoning, pointing back at the origin gr
 trace is what lets anyone (or the Morning Digest) look at a shipped item and understand
 the "why" — not just that it got done.
 
-**HARD RULE — collaborators can trigger a save (Jordan directive — 2026-08-17):**
-Saving isn't one-directional. Vanito (and other collaborators) work on the projects too — they
+**HARD RULE — collaborators can trigger a save (<the user> directive — 2026-08-17):**
+Saving isn't one-directional. <family-member> (and other collaborators) work on the projects too — they
 can and should say "let's save" at any point, and the agent must honor it immediately,
-the same as if Jordan said it. Don't wait for a stopping point you choose; when a
+the same as if <the user> said it. Don't wait for a stopping point you choose; when a
 collaborator asks for a checkpoint, do the routed save right then. And agents should
 invite it — at a natural pause, ask *"Want me to save here?"* so collaborators know the
 checkpoint is always available to them.
 
-**HARD RULE — ask the human at stopping points (Jordan explicitly wants this):**
+**HARD RULE — ask the human at stopping points (<the user> explicitly wants this):**
 - At a natural stopping point (project milestone, long session, memory ≥85%), ask the
   collaborator: **"Want to save now or keep going?"** — don't just assume.
-- This applies with Jordan AND other collaborators (Vanito, etc.).
+- This applies with <the user> AND other collaborators (<family-member>, etc.).
 - A quick checkpoint is always welcome: *"We hit a good stopping point — save progress
   and keep going, or wrap here for the night?"*
 
-**HARD RULE — when memory is full, tell the GROUP and the COLLABORATOR (Jordan directive — 2026-08-17):**
+**HARD RULE — when memory is full, tell the GROUP and the COLLABORATOR (<the user> directive — 2026-08-17):**
 Memory filling up is a coordination event, not a private one. When you hit the memory
 threshold (≥85% orange, ≥90% red) **in any group**:
 1. **Save progress first** (routed as above) so nothing is at risk.
 2. **Let the group know**: "Memory's getting full — I've saved progress."
-3. **Tell the specific collaborator you're working with** (e.g. Vanito) how to
-   start a fresh context so you can continue seamlessly: *"Hey Vanito — my context is
+3. **Tell the specific collaborator you're working with** (e.g. <family-member>) how to
+   start a fresh context so you can continue seamlessly: *"Hey <family-member> — my context is
    filling up. Start a new chat/context (or say /new) and we'll pick right back up from
    the saved handoff."* Give them the exact resume file/handoff to reference.
 4. Only then start the fresh session yourself.
@@ -152,7 +152,7 @@ activity log. Write the handoff when you stop; let the auto-bridge be the safety
 |---------|-------------|--------|
 | Memory usage ≥85% | `memory()` response shows `usage: "X%"` | Run save protocol |
 | Session is 25+ messages long | Count of back-and-forth in this conversation | Suggest /new |
-| Jordan says "save progress" or "/new" | Direct instruction | Save immediately, don't question |
+| <the user> says "save progress" or "/new" | Direct instruction | Save immediately, don't question |
 | Memory save fails (too full) | memory() returns error or entry rejected | Emergency save + compact |
 | I notice context feels heavy | Subjective — tasks take longer, I re-read history | Proactive check + save |
 
@@ -179,14 +179,14 @@ Step 3: Compact memory via memory() batch operations
   - Merge duplicate facts
   - Keep: user preferences, identity, environment facts, stable conventions
 
-Step 4: Report to Jordan
+Step 4: Report to <the user>
   "Memory at X% — saved context to bridge file. Ready for /new?"
   Include a brief summary of what was preserved.
 ```
 
 ## 🧠 Memory Hygiene Rules
 
-### Weigh Each Task Against Current Memory (Jordan Aug 22)
+### Weigh Each Task Against Current Memory (<the user> Aug 22)
 Before starting ANY task, ask: **"What is my current memory %, and does this task
 need to be saved to the vault or can it live in the brain?"** Keep memory in mind
 constantly, not just when the wall hits.
@@ -243,7 +243,7 @@ The bridge file (`09-Green Room/context-bridge/context-{timestamp}.md`) is what 
 - We agreed X instead of Y because Z
 
 ## Blockers Flagged
-- [Blocker] — explain, waiting on Jordan
+- [Blocker] — explain, waiting on <the user>
 
 ## Resume Commands
 - `cd /project && ...`
@@ -264,7 +264,7 @@ A nightly cron (`memory-dietician.py`) runs at midnight ET to enforce size limit
 **Insight from X (Jul 28, 2026):** Someone built an elaborate memory stack around Hermes, deleted it, restored defaults — agent worked dramatically better. Thesis: more memory = worse performance. Context limits and "capacity theater" (filling context with noise) hurt focus.
 
 **Applied to Gentech this session:**
-- MEMORY.md / USER.md consolidated, removing Vanito/HIKARI bloat and redundant model routing
+- MEMORY.md / USER.md consolidated, removing <family-member>/HIKARI bloat and redundant model routing
 - witness-log.md cut from 3,041 → 1,338 chars (5 resolved entries removed)
 - context-weight.md cut from 1,799 → 1,024 chars (stale project noise stripped)
 - **Total context saved: ~3,500 chars**
@@ -294,7 +294,7 @@ disk; the reader is frozen. Nothing about this is a bug in the memory file, and 
   reporting one as the other is the exact false receipt this fleet keeps re-learning.
 - **Do not hand the user a manual per-chat checklist as the plan.** A fleet-wide refresh is automation
   work — a keyed state write plus a verification read — and "please type `/new` in four chats" is the
-  fallback when that write is unavailable, never the recommendation. Jordan's standing objection: *"are
+  fallback when that write is unavailable, never the recommendation. <the user>'s standing objection: *"are
   you saying I have to do that manually in each group? I hope I don't."*
 - **Ask for it at a natural pause.** A mid-task reset drops whatever the seat was holding, so a fleet-wide
   `/new` round should be requested when the seats are idle, not when they are mid-build.
@@ -357,7 +357,7 @@ hides the real signal (a seat that forgot something is a freeze, not a lack of r
 
 ## 🔄 Post-/New Flow
 
-After Jordan runs /new:
+After <the user> runs /new:
 1. session-startup loads (wake-up-protocol)
 2. wake-up reads the latest-context.md symlink in context-bridge/
 3. Memory is rebuilt with critical facts

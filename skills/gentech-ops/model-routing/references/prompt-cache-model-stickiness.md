@@ -17,7 +17,7 @@ If the gateway silently falls to a DIFFERENT model when the primary stutters
 This is the invisible version of the OpenRouter "auto-routed provider flip" failure
 Brett calls out in the same thread.
 
-## Canonical chain (Jordan directive, Aug 25, 2026)
+## Canonical chain (<the user> directive, Aug 25, 2026)
 
 ```
 Primary:    deepseek-v4-flash:0731  (ollama-cloud)   # weekly reset, fast
@@ -32,7 +32,7 @@ Fallback 2: blockrun/auto      (clawrouter)          # tertiary safety net only
 ## The bug we fixed (Aug 25)
 
 The live config had `clawrouter / blockrun/auto` as the ONLY fallback. That was
-(a) wrong per Jordan's intended chain (opencode-go is the backup) and
+(a) wrong per <the user>'s intended chain (opencode-go is the backup) and
 (b) a cache-invalidation risk because `blockrun/auto` lets the router choose a
 different model on failover. Fixed by writing the real YAML list via the config module.
 

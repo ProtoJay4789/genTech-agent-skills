@@ -61,7 +61,7 @@ only in the seat that owns it.
   reporting, and it is the only thing that turns a list of ids you already knew about into an inventory.
 - If it does **not** balance, you have found someone the registry does not know about — report the gap and
   the size of it, and do not guess at names.
-- State the arithmetic in the note ("3 = bot + jordan + dadrian"), so the reader can re-derive it without
+- State the arithmetic in the note ("3 = bot + <the user> + <collaborator>"), so the reader can re-derive it without
   re-running your calls.
 
 ## Status → membership, and the word that must not be used

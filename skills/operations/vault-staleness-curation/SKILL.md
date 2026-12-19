@@ -240,7 +240,7 @@ rule licenses the mess.
 
 The artifact sweep shrinks the vault; folder consolidation is a different job, and it is the one that breaks
 things. **A duplicate-looking folder is far more often a live hardcoded path than dead weight.** Measured on a
-vault with `HQ/` (14 files) beside `00-HQ/` (908): `HQ/jordan-queue.md` was actively written by one script and
+vault with `HQ/` (14 files) beside `00-HQ/` (908): `HQ/<the user>-queue.md` was actively written by one script and
 audited by two more — three hardcoded paths. Merging the folder would not have consolidated anything; it would
 have silently broken the user's own queue, which is the exact failure the routing index warns about ("an index
 that calls a folder dead while something still writes to it").
@@ -249,8 +249,8 @@ Classify every candidate by **who touches it**, before proposing a move:
 
 ```bash
 # 1 · is the path hardcoded anywhere live?
-grep -rn "HQ/jordan-queue\|'HQ/\|\"HQ/" scripts/ profiles/*/scripts/ 2>/dev/null | head
-grep -rln "Travel/travel-jordan.json\|DeFi/defi-data.json" . --include="*.py" --include="*.sh" --include="*.json"
+grep -rn "HQ/<the user>-queue\|'HQ/\|\"HQ/" scripts/ profiles/*/scripts/ 2>/dev/null | head
+grep -rln "Travel/travel-<the user>.json\|DeFi/defi-data.json" . --include="*.py" --include="*.sh" --include="*.json"
 # 2 · is it a routing stub already?  (a folder holding only .redirect.md / .gitkeep)
 find <folder> -type f | sed 's|.*/||' | sort -u
 # 3 · is it byte-identical to a canonical sibling?  (only then is it free to archive)

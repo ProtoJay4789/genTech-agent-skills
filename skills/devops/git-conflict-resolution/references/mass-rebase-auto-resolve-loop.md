@@ -4,7 +4,7 @@
 
 ## Symptom
 
-An interactive rebase of a large repo stalls at commit N because *every few commits* hits a conflict in the same set of cumulative log/registry files: `treasury-completions.md`, `marketplace-listings-registry.md`, `build_queue.json`, `jordan-queue.md`, handoff logs. Manual per-conflict resolution (each needs `add` + `--continue`) would take hours.
+An interactive rebase of a large repo stalls at commit N because *every few commits* hits a conflict in the same set of cumulative log/registry files: `treasury-completions.md`, `marketplace-listings-registry.md`, `build_queue.json`, `<the user>-queue.md`, handoff logs. Manual per-conflict resolution (each needs `add` + `--continue`) would take hours.
 
 ## Root cause
 
@@ -38,7 +38,7 @@ timeout 280 bash -c '
 
 ## When `--ours` (live HEAD) is the RIGHT choice
 
-- **Cumulative logs/registries** (`*-completions.md`, `marketplace-listings-registry.md`, `build_queue.json`, `jordan-queue.md`, handoff logs): ALWAYS keep HEAD.
+- **Cumulative logs/registries** (`*-completions.md`, `marketplace-listings-registry.md`, `build_queue.json`, `<the user>-queue.md`, handoff logs): ALWAYS keep HEAD.
 - **Duplicate / add-add conflicts** where both sides are identical: keep HEAD.
 - **Do NOT auto-resolve** production code/config where the incoming commit adds real content — inspect manually and stop the loop.
 

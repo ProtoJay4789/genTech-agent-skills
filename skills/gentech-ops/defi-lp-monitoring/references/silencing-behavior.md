@@ -6,7 +6,7 @@
 
 When price moves ≥1% OR ≥$0.20, the monitor **must reset silence** and resume 10-minute reporting.
 
-**Why**: Jordan wants visibility during volatile periods. Silence is for stagnant periods, not when the market is moving.
+**Why**: <the user> wants visibility during volatile periods. Silence is for stagnant periods, not when the market is moving.
 
 ### Implementation
 
@@ -33,7 +33,7 @@ if price_change_pct >= 1.0 or price_change_abs >= 0.20:
 | **<50%** | Warning | Alert once, then stay quiet until efficiency recovers ≥50% |
 | **<30%** | Critical | Alert once, then stay quiet until efficiency recovers ≥30% |
 
-**Why**: Jordan wants to know when efficiency drops below 50%, but doesn't want repeated warnings. One alert is enough to confirm awareness.
+**Why**: <the user> wants to know when efficiency drops below 50%, but doesn't want repeated warnings. One alert is enough to confirm awareness.
 
 ### Implementation
 

@@ -16,7 +16,7 @@ my build anytime").
 Gaming/
 ├── <game>.html          ← themed page, fetches the .json and renders cards
 ├── <game>-loadouts.json ← the saved builds (single source of truth)
-└── (poe2-jordan.html, poe2-characters.json … existing examples)
+└── (poe2-<the user>.html, poe2-characters.json … existing examples)
 ```
 Deploy copies BOTH files to `/var/www/gentechlabs/Gaming/` (nginx serves it at
 `https://gentechlabs.net/Gaming/<game>.html`).
@@ -27,7 +27,7 @@ Deploy copies BOTH files to `/var/www/gentechlabs/Gaming/` (nginx serves it at
   "loadouts": [
     {
       "id": "destruction-diver",
-      "player": "Jordan",
+      "player": "<the user>",
       "alias": "Destruction Diver",        ← the soldier's codename
       "warfront": "Automatons",            ← Bots / Bugs / Illuminate
       "role": "Anti-armor / Factory demolisher",

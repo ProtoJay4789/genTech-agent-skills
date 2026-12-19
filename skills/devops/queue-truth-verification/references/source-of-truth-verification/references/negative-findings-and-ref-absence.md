@@ -62,7 +62,7 @@ artifact and the rule permits it.
 
 ## Don't create a baseline to quiet an ownership-unresolved alarm
 
-If an artifact is recorded as owned by someone else (e.g. "Jordan's, never force") and the existing
+If an artifact is recorded as owned by someone else (e.g. "<the user>'s, never force") and the existing
 ref is absent, creating a fresh ref makes the failure metric go green without resolving who owns it
 or whether the old one is recoverable. That is compensation, not a fix.
 

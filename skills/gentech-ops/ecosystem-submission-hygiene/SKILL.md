@@ -322,7 +322,7 @@ answering 410 without the correction leaves the dead paths advertised for the ne
 - **Never claim a merge, a reply or an acknowledgement that did not happen.** Silence is data.
 - **Never re-open a withdrawn PR to "refresh" it.** Open a new one only after confirming the repo has none open.
 
-## Compliance-audit mode — the business use (Jordan, 2026-11-04)
+## Compliance-audit mode — the business use (<the user>, 2026-11-04)
 
 When we audit *someone else's* submission for them (the compliance service), the same three rules become three
 findings, and this is the checklist that makes the audit worth paying for:

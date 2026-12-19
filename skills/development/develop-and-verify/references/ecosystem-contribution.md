@@ -56,7 +56,7 @@ For community directories (cursor.directory/plugins/new):
 | **MCP** | Streamable-http server config with tool list |
 | **Skills** | 4 max: x402 payment, compliance scanner, treasury dashboard, API monetizer |
 
-Requires GitHub sign-in. Prep content in advance, save to vault, Jordan submits when ready.
+Requires GitHub sign-in. Prep content in advance, save to vault, <the user> submits when ready.
 
 ## Forking Workarounds
 
@@ -76,7 +76,7 @@ Some repos block automated forking (403 from API). Options:
 | near-examples/near-intents-agent-example | 9 | x402 integration PR draft (needs fork) |
 | HKUDS/OpenSpace | 6.8k | Added to queue: contribute + integrate |
 | Dexter-DAO/dexter-x402-sdk | 3 | PR ready (Zod validation, #36 + #41), fork blocked |
-| GOATNetwork/agentkit | 4⭐ | PR #7 (compliance plugin + ERC-8004 fix) — needs Jordan to submit |
+| GOATNetwork/agentkit | 4⭐ | PR #7 (compliance plugin + ERC-8004 fix) — needs <the user> to submit |
 | InjectiveLabs/iAgent | 50⭐ | x402 middleware built (15/15 tests), pushed to GentechLabs/iagent-x402 |
 | Circle (arc-p2p-payments) | 19⭐ | Evaluated — gasless P2P on Arc, our lane. Added to queue. |
 | Obsidian Mind (breferrari/obsidian-mind) | 3.6k⭐ | Issue #142 opened — proposal for x402 monetization skill |

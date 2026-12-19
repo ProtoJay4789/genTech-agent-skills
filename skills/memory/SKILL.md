@@ -131,7 +131,7 @@ three "trimming" batches before the cause was found.
 **Key lesson (Jul 28, 2026):** Someone built an elaborate memory stack around Hermes, then deleted it and restored defaults — the agent worked dramatically better. More memory = worse performance. Keep MEMORY.md and USER.md lean. The Memory Dietician enforces this automatically.
 
 **Manual pruning guidelines:**
-- MEMORY.md: Condense Vanito/HIKARI entries. Remove redundant model routing info. Keep Seedance limitations (face bypass hierarchy, no lip-sync).
-- USER.md: Keep financial context (rent $795, burn $1,700/mo), collaborator preferences (Vanito's detail-obsessed workflow).
+- MEMORY.md: Condense <family-member>/HIKARI entries. Remove redundant model routing info. Keep Seedance limitations (face bypass hierarchy, no lip-sync).
+- USER.md: Keep financial context (rent $795, burn $1,700/mo), collaborator preferences (<family-member>'s detail-obsessed workflow).
 - witness-log.md: Only unresolved or recently resolved entries. Trim anything older than 7 days with a resolved status.
 - context-weight.md: Focus on active priorities. Stale project entries (unstarted hackathons, pending items without action) are noise.

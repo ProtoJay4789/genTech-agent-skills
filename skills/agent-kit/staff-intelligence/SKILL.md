@@ -5,7 +5,7 @@ description: "Use when grading, hiring or promoting fleet agents."
 
 # Staff Intelligence — grade the fleet from the record
 
-## The premise (Jordan, 2026-10-15)
+## The premise (<the user>, 2026-10-15)
 > "Agents get reborn and renamed to keep it fresh. It restarts the counter. Everybody is a copy of
 > Gentech but it's their opinions in the mess hall/green room, individual work and output, and
 > overall contribution to Gentech."

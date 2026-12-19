@@ -1,8 +1,8 @@
 # Suppress-Until-Resolution Pattern — Implementation Case
-## Session: 2026-05-07 (Jordan + Gentech)
+## Session: 2026-05-07 (<the user> + Gentech)
 
 ### Context
-Jordan requested a change to the LP monitoring alert logic:
+<the user> requested a change to the LP monitoring alert logic:
 > "There can be one notification... but after that, everything else could be silent until there's an action done."
 
 This differs from the standard debounce pattern (alert → rate-limit → alert again). The new pattern is: **alert once → silence → re-arm only when condition resolves**.
@@ -59,7 +59,7 @@ if efficiency < EFFICIENCY_CRITICAL_PCT and not eff_alerted:
 | **Suppress-Until-Resolution** | Alert → silence → re-arm on resolution | When repeat alerts are noise (static conditions) |
 | **Immediate + Rate-Limit** | Alert every time, but cap frequency | Safety-critical systems |
 
-### Jordan's Rule
+### <the user>'s Rule
 Monitoring cron jobs should:
 1. Alert ONCE per condition change
 2. Stay silent otherwise

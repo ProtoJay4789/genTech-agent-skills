@@ -28,7 +28,7 @@ Keeps an agent's skills and integrations current. Scans for updates, applies the
 6. **UPSTREAM REPOS WE FORKED FROM** — see below. This is the layer `hermes skills check`
    cannot see, and it is the one that silently freezes.
 
-## The Forked-Skill Blind Spot (Jordan, 2026-09-30)
+## The Forked-Skill Blind Spot (<the user>, 2026-09-30)
 
 > *"A lot of our skills came from forking or copying another GitHub. When I say we should check
 > for skill updates, we should also include the original repos that are getting updated, so our
@@ -160,7 +160,7 @@ Skills from GitHub and registries update frequently. Agents that don't check bac
 
 **Always check back.** A weekly Sunday check keeps everything current without being noisy.
 
-**Agent Kit integration (Jordan's directive, Jun 2026):** This skill should be included in the Agent Kit distribution so new installs automatically get weekly skill maintenance. Add to `cron/defaults.json` in the distribution as a starter job.
+**Agent Kit integration (<the user>'s directive, Jun 2026):** This skill should be included in the Agent Kit distribution so new installs automatically get weekly skill maintenance. Add to `cron/defaults.json` in the distribution as a starter job.
 
 ## Pitfalls
 

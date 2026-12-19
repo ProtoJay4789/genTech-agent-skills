@@ -10,7 +10,7 @@ loses the agent's context window. This is how to join them without creating a th
 
 | # | list | path | what it is |
 |---|---|---|---|
-| 1 | Jordan's queue | `HQ/jordan-queue.md` | only a human can act; one section per lead |
+| 1 | <the user>'s queue | `HQ/<the user>-queue.md` | only a human can act; one section per lead |
 | 2 | build queue | `00-HQ/build-queue/build_queue.json` | the canonical record we can act on |
 | 2b | `queue.md` | `00-HQ/build-queue/queue.md` | a **render** of the JSON — not a second list |
 | 3 | pending | `00-HQ/pending-list.md` | **includes blocked**; every row names its gate + release condition |

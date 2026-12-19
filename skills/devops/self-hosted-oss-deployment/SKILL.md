@@ -474,7 +474,7 @@ When putting a service behind a custom domain (like `rugcheck.your-site.com`), y
 
 | Record | What It Does | Example |
 |--------|-------------|---------|
-| **A record** | Points a name directly to an IP address | `rugcheck` → `2.24.195.196` |
+| **A record** | Points a name directly to an IP address | `rugcheck` → `<your-host>` |
 | **CNAME** | Points a name to another domain name | `rugcheck` → `your-site.com` |
 
 **The Rule:**

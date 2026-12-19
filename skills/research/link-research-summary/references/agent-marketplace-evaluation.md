@@ -88,7 +88,7 @@ When evaluating an agent marketplace, extract these dimensions in order:
 
 ## Registration & Integration Workflow
 
-When Jordan says "register" or "let's try it" after an evaluation:
+When <the user> says "register" or "let's try it" after an evaluation:
 
 ### 1. Register via API
 ```bash
@@ -133,7 +133,7 @@ npm view @<org>/<package-name> version 2>&1
 - Set owner PIN via Agent Hub / dashboard
 - Test MCP connection with `/reload-mcp`
 
-### 5. Report to Jordan
+### 5. Report to <the user>
 - Agent name, ID, profile URL
 - What's ready (MCP tools available)
 - What's still needed (verification, PIN)

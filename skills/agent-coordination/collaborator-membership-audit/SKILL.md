@@ -14,7 +14,7 @@ metadata:
 
 # Collaborator Membership Audit — is everyone here, and is everyone allowed?
 
-**Jordan's standing instruction (2026-10-18), verbatim:**
+**<the user>'s standing instruction (2026-10-18), verbatim:**
 
 > *"This might be something that every group needs to audit — to make sure they have the right
 > collaborators in the group and that they're on the allowed list… each agent should be an admin who
@@ -39,7 +39,7 @@ metadata:
    getChatMember(chat_id=<group>, user_id=<id>)
    ```
    **Verify by ID, never by username.** Usernames are optional, mutable, and go stale —
-   *observed: Dadrian's `@Daydream` is stale and the Bot API now reports `username: None`
+   *observed: <collaborator>'s `@Daydream` is stale and the Bot API now reports `username: None`
    while `status: member`. The **ID** `6842745592` is the durable handle; the username is not.*
 
    **⚠️ Compare ID *lengths* between the two stores before believing a person is missing.** *Observed:
@@ -58,7 +58,7 @@ metadata:
    the registry alone**, and worked only because a separate guard resolved the ID at runtime.
    **An allowlist that cannot name its members' platform identity cannot audit its own membership.**
 
-4. **Report gaps — do not fix them silently.** Jordan: *"shoot me a message in the group and let me
+4. **Report gaps — do not fix them silently.** <the user>: *"shoot me a message in the group and let me
    know."* **A gap reported is a decision he can make; a gap fixed silently is a change nobody reviewed.**
 
 ---
@@ -107,7 +107,7 @@ id in this chat."** A deleted account and a perfectly valid account that never j
 **indistinguishable** through this API.
 
 **Rule: before you write "the ID is invalid" into a finding, run a control** — query the *same* chat for an
-id you already know is real (someone recorded as a member elsewhere, e.g. Dadrian `6842745592`). If the
+id you already know is real (someone recorded as a member elsewhere, e.g. <collaborator> `6842745592`). If the
 known-real id returns the **byte-identical** error, the error carries no information about validity. Report
 **UNVERIFIED, not disproven**, and name what would actually settle it: the person messages the bot, or the
 owner confirms the number. **Never "fix" a registry id off an indistinguishable error** — you will replace a

@@ -34,5 +34,5 @@ auxiliary:
 ```
 
 ## Gentech default
-Per Jordan (Jul 30, 2026): "Use nous research portal for auxiliary."
+Per <the user> (Jul 30, 2026): "Use nous research portal for auxiliary."
 `auxiliary.vision.provider: nous` with `model: google/gemini-3.6-flash` is the official default.

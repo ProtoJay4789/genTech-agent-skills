@@ -11,7 +11,7 @@
 | Voice ID | Name | Reason for Archive | Replaced By |
 |----------|------|-------------------|-------------|
 | `aWJOnPY23xAoAyL1eQwL` | Jocelyn-Original | Noisy source, mixed English/Bisaya | `dwPf6y3q42Kdh7xBSGKx` |
-| `xQbwtCgzouB5QdCSd0Z7` | Optimus Prime | **DELETED 2026-08-27** — Peter Cullen passed away; removed his voice clone out of respect (Jordan's request). | — |
+| `xQbwtCgzouB5QdCSd0Z7` | Optimus Prime | **DELETED 2026-08-27** — Peter Cullen passed away; removed his voice clone out of respect (<the user>'s request). | — |
 
 ## Pending
 

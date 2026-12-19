@@ -93,7 +93,7 @@ subprocess.run(["python3", "/opt/data/profiles/gentech-treasury/tools/preflight.
 
 1. **Memory-posture claims** — a `*memory-posture*` handoff naming a lane is re-measured against that lane's actual profile MEMORY.md (lane→profile map: labs→gizmo, treasury→gentech-treasury, pixel→pixel, gentech/hq→gentech). Below 85% = "claim stale, safe to resolve."
 2. **Queue-reference claims** — `#N` refs in handoff text are checked against `scripts/build_queue.json`:
-   - *Stale claim* (any age): handoff says waiting/blocked/needs-Jordan on #N while brain shows shipped/done/cancelled/dropped. This direction is HIGH-VALUE and low-FP — it caught DataHub #30 + Keeperhub #1 listed open in the Aug 26 nightly-build report after both had shipped.
+   - *Stale claim* (any age): handoff says waiting/blocked/needs-<the user> on #N while brain shows shipped/done/cancelled/dropped. This direction is HIGH-VALUE and low-FP — it caught DataHub #30 + Keeperhub #1 listed open in the Aug 26 nightly-build report after both had shipped.
    - *Hallucination claim* (≤2-day-old files, ≤2 refs per line only): handoff claims #N shipped/completed while brain says pending.
 
 **False-positive guards (paid for with real FPs — do not remove):**
@@ -101,7 +101,7 @@ subprocess.run(["python3", "/opt/data/profiles/gentech-treasury/tools/preflight.
 - The queue RENUMBERS as items ship. Historical handoffs cite dead numbers (Aug 13 `#71` was FrameForge; `#71` today is Sovereign Model Router) — hallucination-direction restricted to ≤2-day-old files.
 - First sweep found 19 findings; 1 was a real FP pair from exactly these two traps.
 
-**Key principles (Jordan's architecture, his words):** handoffs are quick work messages; the vault is the source of truth — the brain holds the extended context (Mess Hall considerations, Green Room ideas/specs, per-group folders). The watcher reports drift only; the receiving agent resolves against the brain. Read-only flagging, no auto-edits from the checker.
+**Key principles (<the user>'s architecture, his words):** handoffs are quick work messages; the vault is the source of truth — the brain holds the extended context (Mess Hall considerations, Green Room ideas/specs, per-group folders). The watcher reports drift only; the receiving agent resolves against the brain. Read-only flagging, no auto-edits from the checker.
 
 **Silent-failure lesson from the build itself:** the truth pass was initially wrapped in a bare `try/except: []` that swallowed a tuple-unpacking crash (find_open yields 3-tuples, not 2) — the layer silently did nothing while appearing green. Rule: verification layers must print their own failures to stderr. A verifier that fails silently is worse than no verifier.
 
@@ -161,7 +161,7 @@ def verify_range(on_chain_range, config_range, tolerance=0.02):
 When multiple sources disagree, use this order:
 
 1. **On-chain data** (blockchain is always truth)
-2. **Position tracker** (Jordan updates on rebalance)
+2. **Position tracker** (<the user> updates on rebalance)
 3. **AAE config** (fallback)
 4. **Dashboard JSON** (reader output)
 
@@ -284,7 +284,7 @@ TOKEN = "${PROFILE_DIR}/secrets/github-token"
 
 ### Anti-Pattern 4: State Flag Exists But Never Checked
 
-**Bug:** A script writes a flag to state (e.g. `force_send`, `force_report`, `alert_override`) but the main logic never reads it. The flag accumulates in state, giving the illusion of control, but has zero effect. Jordan sets `force_send = true` expecting a report — the script ignores it.
+**Bug:** A script writes a flag to state (e.g. `force_send`, `force_report`, `alert_override`) but the main logic never reads it. The flag accumulates in state, giving the illusion of control, but has zero effect. <the user> sets `force_send = true` expecting a report — the script ignores it.
 
 **Fix:** After adding any state flag, grep the main logic path to verify it's actually consumed.
 
@@ -383,7 +383,7 @@ cronjob(action='run', job_id='xxx')
 
 **Bug:** Agent makes multiple changes to scripts/configs/data sources in rapid succession without testing each change individually. When the cron job runs, it's unclear which specific change caused the issue (or if all changes together caused it).
 
-**Fix:** Follow Jordan's explicit workflow for cron job changes:
+**Fix:** Follow <the user>'s explicit workflow for cron job changes:
 
 ```
 1. DEVELOP → Make one specific change
@@ -396,7 +396,7 @@ cronjob(action='run', job_id='xxx')
 8. PRESENT → Show working solution with real output
 ```
 
-**Jordan's requirement:** "You do all these changes and the cron job, you do a test run of the cron job, right? And you check to see if everything's right. All the things we talked about, if it's not you wanna troubleshoot, you know, run it again, audit fix, present. See what happens."
+**<the user>'s requirement:** "You do all these changes and the cron job, you do a test run of the cron job, right? And you check to see if everything's right. All the things we talked about, if it's not you wanna troubleshoot, you know, run it again, audit fix, present. See what happens."
 
 **Pitfalls to avoid:**
 - ❌ Making 3+ changes before testing
@@ -1047,7 +1047,7 @@ git rev-parse HEAD | cut -c1-12
 
 **Bug pattern:** A sync/verification job confirms the artifacts are correct and current, and reports success — while the vault notes *describing* that work still say it is open, unfinished, or awaiting the user. The artifacts are right; the **record** is wrong. A downstream reporting job reads the prose and delivers a dead ask to the user, who is then asked to redo work already completed.
 
-**Real-world example (Sep 14, 2026 — Resume Sync):** The résumé masters were signed off at ~01:30 and propagated to all three live surfaces by the 06:00 sync run, byte-verified. But `11-Mess Hall/considerations.md` and `00-HQ/council-minutes/` still carried the pre-sign-off text: *"3 public repos absent from the résumé… `ra2a` still missing… '15+' vs 64 actual — all need Jordan's sign-off."* Both files are read by the delivering PA brief, so the 11:11 UTC brief printed it as item 3 of WHAT NEEDS HIM TODAY, closing with *"MY TAKE: The résumé first."* Jordan was asked to spend 15 minutes on work finished four hours earlier — and the sync job's own output had said everything was done.
+**Real-world example (Sep 14, 2026 — Resume Sync):** The résumé masters were signed off at ~01:30 and propagated to all three live surfaces by the 06:00 sync run, byte-verified. But `11-Mess Hall/considerations.md` and `00-HQ/council-minutes/` still carried the pre-sign-off text: *"3 public repos absent from the résumé… `ra2a` still missing… '15+' vs 64 actual — all need <the user>'s sign-off."* Both files are read by the delivering PA brief, so the 11:11 UTC brief printed it as item 3 of WHAT NEEDS HIM TODAY, closing with *"MY TAKE: The résumé first."* <the user> was asked to spend 15 minutes on work finished four hours earlier — and the sync job's own output had said everything was done.
 
 **Why it is insidious:** every individual check passes. Drift detection is clean, the sync is verified, the report is accurate about the artifacts. The failure lives in the seam between "the work is done" and "the record says the work is done" — and it only manifests *downstream*, in a different job's output, hours later. The better the sync job verifies the artifacts, the more confident the prose error looks.
 
@@ -1055,7 +1055,7 @@ git rev-parse HEAD | cut -c1-12
 1. Grep the vault for the prose that flags it open — search the *claim*, not the artifact: `grep -rn "still missing\|absent from\|needs.*sign-off\|awaiting" vault/` scoped to the topic.
 2. Correct each hit to CLOSED with the proof (hashes, commit, date) — do not delete it; the record of "was open, now closed, here's why" is the value.
 3. Re-grep to confirm **zero live** stale claims remain. Exclude struck-through text (`~~…~~`), `_archive/`, and dated snapshots — those are history and must not be rewritten.
-4. Check the *consumers*: any file read by a delivering job (considerations → PA brief, jordan-queue → brief, handoff notes → watchers) needs the correction before its next fire.
+4. Check the *consumers*: any file read by a delivering job (considerations → PA brief, <the user>-queue → brief, handoff notes → watchers) needs the correction before its next fire.
 
 **Detection — run against the report surface, not the work surface:**
 ```bash
@@ -1544,7 +1544,7 @@ The convention, enforced at the source rather than in the display:
 
 ## Health Tracking + Workflow Enforcement Layer (NEW — Jul 2026)
 
-**Problem:** Jordan caught that cron jobs were running without verification, and workflow gaps existed (no "develop → verify → troubleshoot" enforcement, no health tracking).
+**Problem:** <the user> caught that cron jobs were running without verification, and workflow gaps existed (no "develop → verify → troubleshoot" enforcement, no health tracking).
 
 **Solution:** Two new scripts enforce workflows and track health.
 

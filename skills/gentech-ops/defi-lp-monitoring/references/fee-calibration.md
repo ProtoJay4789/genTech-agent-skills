@@ -40,7 +40,7 @@ shapeMultiplier = { curve: 1.0, 'bid-ask': 2.3, spot: 1.5 }  // Calibrated Jul 3
 ```
 
 **Calibration math:**
-- Jordan reported $0.24/day from LFJ UI
+- <the user> reported $0.24/day from LFJ UI
 - Base formula (no multiplier): `volume * feeTier * (lpValue / poolTvl)` = $0.1035/day
 - Correct multiplier: `0.24 / 0.1035 = 2.32x`
 - Updated from 3.2x → 2.3x
@@ -71,7 +71,7 @@ The cron now writes its calculated fee back to defi-data.json on every tick. Thi
 ## Fee Pipeline Architecture (Revised Jul 3, 2026)
 
 ```
-Jordan reads $0.24/day on LFJ UI
+<the user> reads $0.24/day on LFJ UI
     ↓
 lp-monitor-v2.py                          ← calculates: position_value × 0.00515
     ↓  writes

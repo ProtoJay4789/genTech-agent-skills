@@ -44,7 +44,7 @@ the user has been handed a command to paste.
 
 ## Standing Model Rules (Aug 2026)
 - **Images:** GPT Image 2 ONLY via ClawRouter or BlockRun MCP. ~$0.06-0.13.
-- **Video:** Seedance 2.0 ONLY. Never switch unless Vanito says so.
+- **Video:** Seedance 2.0 ONLY. Never switch unless <family-member> says so.
 
 ## Seedance 2.5 vs 2.0 (Aug 2026 — 2.0 remains default for KAGE)
 2.5 is live (Aug 7, 2026) but NOT a drop-in upgrade for character combat. 2.5 gains: up to 30s single-pass (2.0 caps at 15s), larger reference budget (30 img / 10 vid / 10 audio vs 2.0's 9/3/3), timestamp-level editing + green-screen/R2V control.

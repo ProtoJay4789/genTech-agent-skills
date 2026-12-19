@@ -51,7 +51,7 @@ Example (GOATNetwork/agentkit, verified Jul 28 2026):
 https://github.com/GOATNetwork/agentkit/compare/main...GentechLabs:agentkit:main
 ```
 
-Send this link to the user (Jordan). They open it in browser, click "Create Pull Request," and paste the description.
+Send this link to the user (<the user>). They open it in browser, click "Create Pull Request," and paste the description.
 
 ### Step 5: Split long PR descriptions into parts
 

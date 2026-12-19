@@ -1,13 +1,13 @@
-# Hub Song Addition Pattern (Vanito's Hub)
+# Hub Song Addition Pattern (<family-member>'s Hub)
 
-When adding a new song to Vanito's hub (hub-vanito.html), use this pattern.
+When adding a new song to <family-member>'s hub (hub-<family-member>.html), use this pattern.
 
 ## File Structure
 
-All files go under `music/vanito/` on the gentechlabs.github.io repo:
+All files go under `music/<family-member>/` on the gentechlabs.github.io repo:
 
 ```
-music/vanito/
+music/<family-member>/
   shadow-and-light.mp3          # The audio file
   kimi-ga-hirotta-cover.jpg     # Album art
   kimi-scream-animated.gif      # Animated GIF (from Seedance)
@@ -16,7 +16,7 @@ music/vanito/
 
 ## Two Places to Update
 
-### 1. Data JSON (`hub-vanito-data.json`)
+### 1. Data JSON (`hub-<family-member>-data.json`)
 
 Add a new song object to the `music.songs` array. This feeds the dynamic music tab:
 
@@ -30,7 +30,7 @@ Add a new song object to the `music.songs` array. This feeds the dynamic music t
 
 Update `lastUpdated` to the current date.
 
-### 2. HTML Card (`hub-vanito.html`)
+### 2. HTML Card (`hub-<family-member>.html`)
 
 Add a featured release card with album art, GIF, audio player, and links. Place this after the discography/duets section:
 
@@ -47,17 +47,17 @@ Add a featured release card with album art, GIF, audio player, and links. Place 
         <span style="color:#cc4444;">Genre tags · Style tags</span>
       </div>
       <audio id="kimi-player" controls preload="none" style="width:100%; height:36px; border-radius:4px;">
-        <source src="music/vanito/shadow-and-light.mp3" type="audio/mpeg">
+        <source src="music/<family-member>/shadow-and-light.mp3" type="audio/mpeg">
       </audio>
       <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
-        <a href="music/vanito/kimi-ga-hirotta.txt" target="_blank" style="font-size:0.75rem; color:#cc4444; text-decoration:none; padding:4px 10px; background:rgba(200,50,50,0.1); border-radius:4px;">📝 Lyrics</a>
-        <a href="music/vanito/kimi-ga-hirotta-cover.jpg" target="_blank" style="font-size:0.75rem; color:#cc4444; text-decoration:none; padding:4px 10px; background:rgba(200,50,50,0.1); border-radius:4px;">🖼️ Artwork</a>
+        <a href="music/<family-member>/kimi-ga-hirotta.txt" target="_blank" style="font-size:0.75rem; color:#cc4444; text-decoration:none; padding:4px 10px; background:rgba(200,50,50,0.1); border-radius:4px;">📝 Lyrics</a>
+        <a href="music/<family-member>/kimi-ga-hirotta-cover.jpg" target="_blank" style="font-size:0.75rem; color:#cc4444; text-decoration:none; padding:4px 10px; background:rgba(200,50,50,0.1); border-radius:4px;">🖼️ Artwork</a>
       </div>
     </div>
     <div style="flex:0 0 auto; width:220px; max-width:100%;">
-      <img src="music/vanito/kimi-ga-hirotta-cover.jpg" style="width:100%; border-radius:8px; border:2px solid #cc2222; box-shadow: 0 0 20px rgba(200,30,30,0.2);">
+      <img src="music/<family-member>/kimi-ga-hirotta-cover.jpg" style="width:100%; border-radius:8px; border:2px solid #cc2222; box-shadow: 0 0 20px rgba(200,30,30,0.2);">
       <div style="margin-top:8px;">
-        <img src="music/vanito/kimi-scream-animated.gif" style="width:100%; border-radius:8px; border:1px solid #3d1a1a;">
+        <img src="music/<family-member>/kimi-scream-animated.gif" style="width:100%; border-radius:8px; border:1px solid #3d1a1a;">
       </div>
     </div>
   </div>

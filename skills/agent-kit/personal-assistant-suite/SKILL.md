@@ -152,7 +152,7 @@ Derive the mode from the current UTC hour at run time; never use the wrong mode'
    would do first and why. If the desk is clean, say that in one line and stop.
 2. **CHECK-IN** — recurring daytime slots; the exceptions-only pass. **If nothing clears the bar, output
    NOTHING AT ALL — zero bytes, exit 0.** Not a one-line reassurance, not `Quiet — nothing needs you.`
-   Jordan named this explicitly: *"if there's nothing to report, it probably shouldn't run. It should be
+   <the user> named this explicitly: *"if there's nothing to report, it probably shouldn't run. It should be
    silent, right? So that way, every two hours, I'm not just getting blasted."* **An always-present line
    is what makes the report unreadable**, because the reader has no baseline of quiet to contrast with —
    and a job that always speaks cannot report an anomaly. No verdict line on a quiet report; there is
@@ -187,7 +187,7 @@ nobody acts on, which then gets reported as pending for days.
 
 ### Cadence is about NOT MISSING THINGS; placement is about them being ACTIONABLE
 
-Jordan asked for a multi-hourly report for one reason: *"so that it's less likely for me to miss something
+<the user> asked for a multi-hourly report for one reason: *"so that it's less likely for me to miss something
 that we were just talking about."* That is a **memory** requirement, and it is satisfied by density. It is
 **not** satisfied by density alone — five of six runs landing inside his shift produced five reports he
 could not act on.

@@ -2,7 +2,7 @@
 
 ## Context
 
-On May 5, 2026, Jordan reported mass cron job failures across the Gentech fleet. Investigation revealed:
+On May 5, 2026, <the user> reported mass cron job failures across the Gentech fleet. Investigation revealed:
 
 - **Root cause:** Gateway provider chain was broken during a window of restarts/config changes. The `nous` OAuth provider returned `401: Refresh session has been revoked`, and the fallback chain (`openrouter`) had no valid API key. Jobs with `model: null` inherited this broken chain.
 - **Scope:** 17 out of 30 cron jobs showed `last_status: error`. Jobs that ran before (~00:00–03:00 UTC) or after (~13:50+ UTC) the broken window succeeded. Jobs that ran during the window (06:00–12:15 UTC) all failed.
@@ -11,7 +11,7 @@ On May 5, 2026, Jordan reported mass cron job failures across the Gentech fleet.
 
 ## Additional Issue Found
 
-`hackathon-bounty-monitor` (job `ef324b70c014`) has a delivery error: `Telegram send failed: Chat not found` for chat ID `<telegram-group-id>`. This is likely a truncated/wrong chat ID — should be `<telegram-group-id>` (HQ). Not fixed in this session (flagged to Jordan).
+`hackathon-bounty-monitor` (job `ef324b70c014`) has a delivery error: `Telegram send failed: Chat not found` for chat ID `<telegram-group-id>`. This is likely a truncated/wrong chat ID — should be `<telegram-group-id>` (HQ). Not fixed in this session (flagged to <the user>).
 
 ## Provider Error Window Timeline (May 5, 2026)
 

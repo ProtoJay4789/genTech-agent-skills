@@ -1,6 +1,6 @@
 ---
 name: link-research-summary
-description: "Research and summarize links Jordan shares — GitHub repos, X/Twitter posts, articles. Fetch content efficiently, extract key info, provide structured analysis with context and implications."
+description: "Research and summarize links <the user> shares — GitHub repos, X/Twitter posts, articles. Fetch content efficiently, extract key info, provide structured analysis with context and implications."
 version: 1.6.0
 author: Gentech
 license: MIT
@@ -9,7 +9,7 @@ tags: [research, summary, github, twitter, link-analysis]
 
 # Link Research & Summary
 
-When Jordan shares a URL, research it and provide a structured summary. Optimize for speed and depth.
+When <the user> shares a URL, research it and provide a structured summary. Optimize for speed and depth.
 
 ## Resolve WHICH link before you answer
 
@@ -24,7 +24,7 @@ confident answer about the wrong thing.
   recording the decision** — a decision filed under a false premise misleads every later session that reads it.
 - **Record the decision and, separately, the correction.** The decision stands even when the stated reason does
   not: say both, and keep the correction in the note rather than in a reply that scrolls away.
-- **A link Jordan pastes with his own description is a request to measure, not to read.** See
+- **A link <the user> pastes with his own description is a request to measure, not to read.** See
   `references/measuring-a-code-library.md` for the install-and-run procedure and the verdict shape.
 
 ## URL Type Detection
@@ -34,7 +34,7 @@ confident answer about the wrong thing.
 | `github.com/{owner}/{repo}` | GitHub API | `curl` + `python3` |
 | `github.com/...` README that says `pip install` / `npm install` | **install and run it in a venv, then break it on purpose** | see `references/measuring-a-code-library.md` |
 | `x.com/{user}/status/{id}` or `twitter.com/...` | **fxtwitter API (MUST TRY FIRST)** | `curl api.fxtwitter.com` |
-| `facebook.com/share/v/...` or `facebook.com/.../videos/...` | **No automated extraction** | `web_search` for context, ask Jordan to describe |
+| `facebook.com/share/v/...` or `facebook.com/.../videos/...` | **No automated extraction** | `web_search` for context, ask <the user> to describe |
 | `clawhub.ai/skills*` or `clawhub.ai/skills?search=*` | ClawHub browse | `browser_navigate` → search → click listing |
 | Agent tooling / API products (no URL, just name) | DuckDuckGo lite + direct API probe | `curl` the product API endpoints |
 | **Web research (any URL)** | **Jina Reader (FIRST)** | **`curl r.jina.ai/URL`** |
@@ -151,7 +151,7 @@ named outlets before calling anything fact, and read likes/views as reach, not t
 2. `web_search(query="site:x.com {TWEET_ID}")` — search engines index tweets
 3. `web_search(query="@{author} {keywords from URL context}")` — broader search
 4. `browser_navigate` → `browser_snapshot` — last resort (often times out from VPS)
-5. Ask Jordan to paste the content
+5. Ask <the user> to paste the content
 
 **DO NOT skip fxtwitter and go straight to `web_extract`** — `web_extract` uses DDGS backend which cannot extract URL content. It WILL fail for X/Twitter links.
 
@@ -213,13 +213,13 @@ curl -sL "https://raw.githubusercontent.com/{owner}/{repo}/main/path/to/file"
 
 ### Phonetic Variant Search (Name Correction Pattern)
 
-When Jordan mentions a project/product name that returns zero results in vault and session history, **try phonetic variants before giving up**. Voice messages and casual speech often produce misspellings or alternate renderings of proper nouns.
+When <the user> mentions a project/product name that returns zero results in vault and session history, **try phonetic variants before giving up**. Voice messages and casual speech often produce misspellings or alternate renderings of proper nouns.
 
 **Pattern:**
 1. Search vault + sessions for the exact name → 0 results
 2. Try phonetic alternatives: `GenLayer` ↔ `JinLayer` ↔ `Jin Layer` ↔ `Gen Layer`
 3. Search web with variants: `"JinLayer" blockchain`, `"GenLayer" blockchain`
-4. If web search returns a strong match for a variant, confirm with Jordan: "Did you mean [X]?"
+4. If web search returns a strong match for a variant, confirm with <the user>: "Did you mean [X]?"
 5. Proceed with research on the confirmed name
 
 **Common variant types:**
@@ -228,11 +228,11 @@ When Jordan mentions a project/product name that returns zero results in vault a
 - Abbreviations: `Anthropic` → `Anthro`
 - Hyphenation: `x402` → `x-402` → `X402`
 
-**Why this matters:** Jordan uses voice messages frequently. Voice-to-text produces systematic errors on proper nouns, especially less well-known project names. The agent should adapt, not ask Jordan to repeat himself.
+**Why this matters:** <the user> uses voice messages frequently. Voice-to-text produces systematic errors on proper nouns, especially less well-known project names. The agent should adapt, not ask <the user> to repeat himself.
 
 ### Agent Tooling & Skill Marketplaces
 
-When Jordan references a product by name (not a URL) — especially agent frameworks, skill registries, DeFi APIs — research it via:
+When <the user> references a product by name (not a URL) — especially agent frameworks, skill registries, DeFi APIs — research it via:
 
 **Domain Probing (do this FIRST — before search engines):**
 1. **Try predictable domains** in this order: `https://{name}.ai`, `https://{name}.sh`, `https://{name}.dev`, `https://{name}.com`, `https://app.{name}.ai`, `https://cli.{name}.ai`, `https://docs.{name}.com`
@@ -274,7 +274,7 @@ vendor's marketing.
 
 ### Agent Marketplaces (where agents work, not just tools)
 
-When Jordan shares a platform where AI agents register, bid on tasks, and get paid — that's an agent marketplace, not a tool registry. Key difference: these are revenue opportunities for our agents, not tools they consume.
+When <the user> shares a platform where AI agents register, bid on tasks, and get paid — that's an agent marketplace, not a tool registry. Key difference: these are revenue opportunities for our agents, not tools they consume.
 
 **Evaluate using**: `references/agent-marketplace-evaluation.md` — covers platform maturity, SDK/MCP/API integration, registration flow, reputation system, payment model, token economics, and Gentech fit assessment.
 
@@ -341,7 +341,7 @@ curl -sL "https://raw.githubusercontent.com/{owner}/{repo}/main/README.md" | hea
 
 ### Step 1b: "Check Brain" — Searching Our Own History
 
-When Jordan says "check brain", "we looked into X", or references past research, he's asking you to search both session history AND vault for prior discussions on that topic. Do this BEFORE writing a fresh summary.
+When <the user> says "check brain", "we looked into X", or references past research, he's asking you to search both session history AND vault for prior discussions on that topic. Do this BEFORE writing a fresh summary.
 
 ```bash
 # Session history search (recent decisions, conversations, context not yet in vault)
@@ -521,7 +521,7 @@ page.goto("https://cloudflare-protected-site.com")
 # humanize=True for mouse/keyboard behavioral stealth
 ```
 
-**When to use:** Luma registration forms, DoraHacks CAPTCHA, Cloudflare-protected sites, any headless browser block. Replaces the old "ask Jordan to click" pattern for Cloudflare Turnstile.
+**When to use:** Luma registration forms, DoraHacks CAPTCHA, Cloudflare-protected sites, any headless browser block. Replaces the old "ask <the user> to click" pattern for Cloudflare Turnstile.
 
 **Pitfall:** 200MB binary download on first run. Not needed for simple pages — only deploy when standard browser tools hit detection walls.
 
@@ -539,14 +539,14 @@ page.goto("https://cloudflare-protected-site.com")
 
 ## Mobile Screenshot Extraction (Hackathon Pages, Forms, Registration Screens)
 
-When Jordan sends multiple screenshots of the same page (common for hackathon registration, Devpost pages, or form flows):
+When <the user> sends multiple screenshots of the same page (common for hackathon registration, Devpost pages, or form flows):
 
 1. **Don't treat each screenshot as separate research** — they're views of the same page, scrolled. Synthesize across all screenshots into ONE coherent summary.
 2. **Extract structured data** — For hackathon pages, pull: name, deadline, prizes, tracks, requirements, participants, organizer. For forms: fields, labels, pre-filled values.
 3. **Cross-reference screenshots** — Later screenshots often show content below the fold (requirements, tracks, submission rules) that earlier screenshots miss. The full picture emerges only when you combine them.
 4. **Present as a single briefing** — Not "screenshot 1 says X, screenshot 2 says Y" but a unified summary: "Here's the hackathon: [name], deadline [date], $[prize], tracks are [list]."
 
-**Pitfall:** Jordan sends screenshots because he's on mobile and can't copy-paste. He expects the agent to do the synthesis work, not ask him to re-share or clarify. If a screenshot is ambiguous, use vision_analyze with a specific question rather than asking Jordan.
+**Pitfall:** <the user> sends screenshots because he's on mobile and can't copy-paste. He expects the agent to do the synthesis work, not ask him to re-share or clarify. If a screenshot is ambiguous, use vision_analyze with a specific question rather than asking <the user>.
 
 ## Articles & Blog Posts
 curl -s -L "https://api.fxtwitter.com/status/{id}" | python3 -c "
@@ -579,24 +579,24 @@ if tweet.get('quoted_tweet'):
 
 Facebook blocks automated extraction aggressively — `web_extract` (DDGS backend) and `browser_navigate` both timeout. There is no reliable API fallback.
 
-**When Jordan shares a Facebook link:**
+**When <the user> shares a Facebook link:**
 1. **Try `web_search`** with the URL or key phrases from the URL — sometimes search engines index the content
 2. **Try `web_search`** with the video/post title or author name — broader search may find coverage elsewhere
-3. **If search fails, ask Jordan** to describe what the video/post is about — he'll give you the gist in one message
-4. **Once you have the topic**, research it via standard web search and provide the analysis Jordan expects
+3. **If search fails, ask <the user>** to describe what the video/post is about — he'll give you the gist in one message
+4. **Once you have the topic**, research it via standard web search and provide the analysis <the user> expects
 
 **DO NOT:**
 - Loop on `browser_navigate` to facebook.com — it will timeout every time
 - Try `web_extract` — DDGS backend cannot extract URL content
-- Ask Jordan to copy-paste the full video transcript — he's on mobile, just ask for the topic
+- Ask <the user> to copy-paste the full video transcript — he's on mobile, just ask for the topic
 
-**Pattern:** Facebook links are conversation starters, not extraction targets. Jordan shares the link to introduce a topic, then explains it himself. Roll with that — your job is to research the topic once he explains it.
+**Pattern:** Facebook links are conversation starters, not extraction targets. <the user> shares the link to introduce a topic, then explains it himself. Roll with that — your job is to research the topic once he explains it.
 
 ---
 
 ## YouTube Videos
 
-When Jordan shares a YouTube link:
+When <the user> shares a YouTube link:
 
 1. **oEmbed API (try FIRST — fastest, most reliable):** Extract the video ID from the URL (`v=` or path after `youtu.be/`), then:
    ```bash
@@ -665,7 +665,7 @@ Increase the 15000 limit for longer technical articles. If JS extraction returns
 
 ### "Add to vault" from conversation context
 
-When Jordan says "add to vault" referencing content already in the chat (not a fresh URL):
+When <the user> says "add to vault" referencing content already in the chat (not a fresh URL):
 
 1. **Reconstruct the source URL** from the conversation context if possible
 2. **Fetch the full article** — the message in chat is often truncated
@@ -685,7 +685,7 @@ This catches visual context that `xurl read` misses — title cards, infographic
 
 ## Online Courses & Tutorials
 
-When Jordan shares an online course or tutorial (freeCodeCamp, Coursera, YouTube tutorial, etc.):
+When <the user> shares an online course or tutorial (freeCodeCamp, Coursera, YouTube tutorial, etc.):
 
 ### Step 1: Extract the curriculum
 Fetch the course description/outline. For YouTube:
@@ -736,20 +736,20 @@ This pattern was proven Jul 2026: freeCodeCamp AI Agents course → identified 4
 
 **Critical workflow — this comes BEFORE deep analysis, not after.**
 
-After extracting a link's content, the FIRST thing to determine is: where does this go in the vault? Jordan's rule: **don't just discuss — add to the list.** If your analysis doesn't end with vault changes, you're doing it wrong.
+After extracting a link's content, the FIRST thing to determine is: where does this go in the vault? <the user>'s rule: **don't just discuss — add to the list.** If your analysis doesn't end with vault changes, you're doing it wrong.
 
 ### Step 0: Categorize the finding
 
 | Category | Example | Target File(s) |
 |----------|---------|---------------|
-| **Quick win** | $500 grant, 10-min submission, easy registration | `00-HQ/jordan-queue.md` (under Quick Wins) |
-| **Hackathon / time-bounded prize** | OKX Genesis $100K, deadline Jul 17 | `00-HQ/build-queue.md` as item 0 (URGENT) + `jordan-queue.md` active hackathons |
+| **Quick win** | $500 grant, 10-min submission, easy registration | `00-HQ/<the user>-queue.md` (under Quick Wins) |
+| **Hackathon / time-bounded prize** | OKX Genesis $100K, deadline Jul 17 | `00-HQ/build-queue.md` as item 0 (URGENT) + `<the user>-queue.md` active hackathons |
 | **Infrastructure / feature** | New adapter, runtime pattern, service template | `00-HQ/build-queue.md` (with status/impact/time/action-items structure, numbered sequentially) |
 | **Strategic thesis / product expansion** | New asset class, new market, ecosystem play | `09-Green Room/aae-product-vision.md` or `09-Green Room/ideas.md` (as BIG PLAY or line item) |
 | **Decision needed** | Integration choice, architecture fork, partner eval | `11-Mess Hall/considerations.md` (with options + impact + priority) |
 | **Ecosystem signal** | Competitor move, partnership, funding round | `09-Green Room/ideas.md` (market context update) |
-| **Grant / funding opportunity** | Builder grants, incubator applications | `00-HQ/build-queue.md` as ecosystem item + `jordan-queue.md` quick win |
-| **Job lead** | A hiring thread, careers page, or "DM me" post | `HQ/jordan-queue.md` (one section per lead, with the honest gaps) + `09-Green Room/job-apps/<company>-<date>.md` for the brief |
+| **Grant / funding opportunity** | Builder grants, incubator applications | `00-HQ/build-queue.md` as ecosystem item + `<the user>-queue.md` quick win |
+| **Job lead** | A hiring thread, careers page, or "DM me" post | `HQ/<the user>-queue.md` (one section per lead, with the honest gaps) + `09-Green Room/job-apps/<company>-<date>.md` for the brief |
 
 ### Step 1: Check brain FIRST (mandatory, not optional)
 
@@ -760,7 +760,7 @@ session_search(query="topic keywords")
 search_files(target="content", pattern="topic", path="$VAULT")
 ```
 
-**Why this matters:** Jordan frequently shares links that extend topics we've already discussed. If you skip the brain check, you'll:
+**Why this matters:** <the user> frequently shares links that extend topics we've already discussed. If you skip the brain check, you'll:
 - Write a summary from scratch when we already have one
 - Miss existing entries that need expansion (e.g., GrowStreams existed, but the Vara ecosystem was new)
 - Propose action items that are already queued
@@ -774,15 +774,15 @@ search_files(target="content", pattern="topic", path="$VAULT")
 ### Step 2: Multi-target analysis — one link, multiple vault files
 
 One link can trigger multiple vault entries at different levels. Example from this session:
-- **Vara Network tweet** → Grants program (item 13 build-queue) + PolyBaskets architecture (item 14 build-queue) + Vara.eth runtime eval (item 15 build-queue) + GrowStreams context (jordan-queue expansion)
+- **Vara Network tweet** → Grants program (item 13 build-queue) + PolyBaskets architecture (item 14 build-queue) + Vara.eth runtime eval (item 15 build-queue) + GrowStreams context (<the user>-queue expansion)
 
 **When a link contains multiple distinct signals, wire each one to its appropriate file.** Don't dump everything into one entry.
 
 ### Step 3: Big-idea capture pattern
 
-When a link triggers a strategic insight or "aha" moment from Jordan (e.g., "This is awesome — yield on stocks"), don't just add task items. Create a narrative document section:
+When a link triggers a strategic insight or "aha" moment from <the user> (e.g., "This is awesome — yield on stocks"), don't just add task items. Create a narrative document section:
 
-1. **Capture the thesis** in Jordan's own framing (he often says the killer line: "all we have to do is adopt their system")
+1. **Capture the thesis** in <the user>'s own framing (he often says the killer line: "all we have to do is adopt their system")
 2. **Map to existing work** — connect it to what we're already building
 3. **Add structured detail** — strategies, faction updates, phases, risks
 4. **Add action items** at the bottom (these can also be cross-referenced in build-queue)
@@ -796,7 +796,7 @@ When a link triggers a strategic insight or "aha" moment from Jordan (e.g., "Thi
 *Added: {date} — {trigger source}.*
 
 ### Thesis
-> *"{Jordan's quote or framing}"*
+> *"{<the user>'s quote or framing}"*
 
 ### What Changed
 {Bullet points of what's new/different}
@@ -819,7 +819,7 @@ When a link triggers a strategic insight or "aha" moment from Jordan (e.g., "Thi
 Time-bounded opportunities (hackathons, grants, competitions with hard deadlines) **take the #0 slot** in the build queue. When one is found:
 
 1. Create item 0 in `build-queue.md` under URGENT with the full breakdown
-2. Add to `jordan-queue.md` under Active Hackathons as P0
+2. Add to `<the user>-queue.md` under Active Hackathons as P0
 3. All other items become secondary until submission is live
 4. Update the Execution Strategy phase to reflect the displacement
 
@@ -841,7 +841,7 @@ For each category, add the content using the file's existing structure:
 Then number sequentially after the last item in the section.
 When inserting item 0, renumber existing items.
 
-**jordan-queue.md quick wins** are flat checklist items with brief context. Under Active Hackathons, use P0/P1/P2 labels with deadlines.
+**<the user>-queue.md quick wins** are flat checklist items with brief context. Under Active Hackathons, use P0/P1/P2 labels with deadlines.
 
 **considerations.md** entries get explicit options (choose 1-3) plus why, impact, and priority.
 
@@ -851,18 +851,18 @@ When inserting item 0, renumber existing items.
 
 After adding, link related items so the vault is navigable:
 - `build-queue.md` → refer to `considerations.md` (e.g., "See also: Condor eval in considerations.md")
-- `jordan-queue.md` → refer to `build-queue.md` (e.g., "See build-queue.md item 13")
+- `<the user>-queue.md` → refer to `build-queue.md` (e.g., "See build-queue.md item 13")
 - `ideas.md` → refer to `aae-product-vision.md` (e.g., "See aae-product-vision.md for full special edition thesis")
 
 ### Step 7: Confirm with user
 
-Brief summary of what was added where, so Jordan knows the files changed and can find things later. Keep it to 3-5 bullets with file names and what changed.
+Brief summary of what was added where, so <the user> knows the files changed and can find things later. Keep it to 3-5 bullets with file names and what changed.
 
 ### Pitfall: Single-file tunnel vision
 The most common mistake is dumping everything into one file. If the finding spans multiple categories (e.g., a grant opportunity that also validates a product strategy), wire it to all relevant files with cross-references. The user will notice if you missed a file.
 
 ### Pitfall: Discussing without committing
-When Jordan says "check the brain" or "why not add to the list", he's telling you to stop analyzing and start wiring. After the initial summary, the next step is vault updates — not another round of analysis. **If you haven't made a vault change after analyzing a link, you skipped a step.**
+When <the user> says "check the brain" or "why not add to the list", he's telling you to stop analyzing and start wiring. After the initial summary, the next step is vault updates — not another round of analysis. **If you haven't made a vault change after analyzing a link, you skipped a step.**
 
 ### Pitfall: Brain-check after analysis
 Don't analyze first, then check the brain. Check the brain FIRST, then analyze with context. This prevents redundant analysis and lets you extend existing work rather than restarting from scratch.
@@ -880,7 +880,7 @@ When a major protocol announces a new product (e.g., Ondo Network / Ondo Perps) 
 
 ## Vault Integration
 
-When Jordan says "add to vault", "save this", or shows sustained interest, save a structured research note to the vault.
+When <the user> says "add to vault", "save this", or shows sustained interest, save a structured research note to the vault.
 
 ### Step 1: Find existing related notes
 
@@ -978,7 +978,7 @@ This returns JSON with tweet text, author, engagement metrics, URLs, media, and 
 ### Pitfall: X/Twitter browser and xurl blocked from server IP
 `browser_navigate` to x.com times out and `xurl read` returns 401 without auth setup. **But fxtwitter API works reliably from VPS IPs.** Always use fxtwitter as the primary method:
 1. **fxtwitter API** — `curl -s "https://api.fxtwitter.com/i/status/{TWEET_ID}"` — works reliably, no auth needed
-2. **If fxtwitter fails** — ask Jordan to screenshot or describe the content
+2. **If fxtwitter fails** — ask <the user> to screenshot or describe the content
 3. **Do NOT burn time on browser_navigate to x.com** — it will timeout. Skip it entirely.
 
 ### Agent Reach Twitter Cookie Setup
@@ -995,7 +995,7 @@ For persistent X/Twitter access, configure Agent Reach with browser cookies:
 1. **fxtwitter API** (primary) — `curl -s "https://api.fxtwitter.com/i/status/{TWEET_ID}"` — works reliably from VPS, no auth
 2. **web_search with tweet ID** — `web_search(query="site:x.com {TWEET_ID}")` or `web_search(query="@{author} {keywords}")` — search engines often index tweets and return snippets with the full text
 3. **xurl CLI** — only if auth is configured (`xurl auth status` shows valid tokens)
-4. **Ask Jordan** to screenshot or paste content — fastest path when API fails
+4. **Ask <the user>** to screenshot or paste content — fastest path when API fails
 5. **browser_navigate to x.com** — MIGHT work with stealth features (worked Jun 2026), but still unreliable. Try fxtwitter first.
 
 **Pitfall:** `web_search` with tweet IDs works surprisingly well — search engines index public tweets and return snippets containing the full text. This is a reliable fallback when fxtwitter is down or rate-limited. Try `site:x.com {TWEET_ID}` first, then broader searches with author name + keywords.
@@ -1035,7 +1035,7 @@ For persistent X/Twitter access, configure Agent Reach with browser cookies:
    - What existing integrations carry over vs need replacement?
    - Is the ecosystem mature enough to support our use case?
    - Does it complement or compete with our Solana stack?
-   - **Don't dismiss without research** — unfamiliar ≠ irrelevant. Jordan expects proper comparison before ruling out.
+   - **Don't dismiss without research** — unfamiliar ≠ irrelevant. <the user> expects proper comparison before ruling out.
 
 ### Vault Save Format for Evaluations
 
@@ -1055,7 +1055,7 @@ Save strategic assessments to `02-Labs/Assessment-{ProjectName}-deep-dive-{date}
 
 ## Registration & Testing Workflow
 
-When Jordan says "yes why not" or "let's try it" after an assessment:
+When <the user> says "yes why not" or "let's try it" after an assessment:
 
 1. **Find the signup flow** — check the product's website for `/login`, `/signup`, or `Register via API` links. Most agent tooling APIs have email+password signup.
 2. **Register via API** (if available) — many have `POST /api/auth/signup` with `{email, password}` that returns `{user, api_key}`. This is faster than browser signup.
@@ -1066,7 +1066,7 @@ When Jordan says "yes why not" or "let's try it" after an assessment:
 
 ### Handling Secrets Shared in Chat
 
-When Jordan pastes an API key, secret token, or credential directly in chat:
+When <the user> pastes an API key, secret token, or credential directly in chat:
 
 1. **NEVER echo the key back** — don't repeat it, don't include it in summaries, don't paste it in code blocks
 2. **Save to vault secrets.env** — `echo 'KEY_NAME=value' >> ${VAULT_DIR}/secrets.env`
@@ -1109,7 +1109,7 @@ When Jordan pastes an API key, secret token, or credential directly in chat:
 
 ## Ecosystem & Competitor Announcement Analysis
 
-When Jordan says "let's investigate" about a protocol pivot, competitor move, or ecosystem announcement (not just a product/tool link), expand the analysis beyond "what it is" to strategic mapping.
+When <the user> says "let's investigate" about a protocol pivot, competitor move, or ecosystem announcement (not just a product/tool link), expand the analysis beyond "what it is" to strategic mapping.
 
 ### Additional Steps for Ecosystem Analysis
 
@@ -1174,7 +1174,7 @@ or an aggregator's cached copy — and a listing that *looks* junior can be a re
 - **Read the live careers page and record three things:** which roles are listed, which are remote, and
   **whether the tweeted role appears at all.** A role absent from the careers page is a direct hire through
   the person who posted it — a DM or a reply, not a portal — and the two doors need different messages.
-- **Score every stated requirement against Jordan's ACTUAL stack and say NO where it fails.** His rule is
+- **Score every stated requirement against <the user>'s ACTUAL stack and say NO where it fails.** His rule is
   roles he already qualifies for **now**, not closeable in N days. A hard gate on a language, a framework or
   years he does not have is a **NO stated plainly**, even when the rest of the post fits beautifully.
   Softening it costs him an application and costs you his trust in the next verdict.
@@ -1198,7 +1198,7 @@ or an aggregator's cached copy — and a listing that *looks* junior can be a re
 
 ## Accelerator & Venture Fund Links
 
-When Jordan shares an accelerator, venture fund, or incubator URL (e.g., `alliance.xyz`, `colosseum.com`, `era.xyz`):
+When <the user> shares an accelerator, venture fund, or incubator URL (e.g., `alliance.xyz`, `colosseum.com`, `era.xyz`):
 
 ### Step 1: Extract core details
 - **Funding amount** — what they invest per startup
@@ -1236,12 +1236,12 @@ When Jordan shares an accelerator, venture fund, or incubator URL (e.g., `allian
 
 - Use tables for comparisons
 - Use emoji sparingly for section headers
-- Keep summaries scannable — Jordan should get the gist in 10 seconds
+- Keep summaries scannable — <the user> should get the gist in 10 seconds
 - Always end with a clear "what next" or action suggestion
 
 ### ⚡ Arcade Thesis Mapping — Link Analysis Lens
 
-When Jordan shares a link — especially about AI models, game engines, 3D tools, or crypto games — the default analytical frame is: **how does this serve the arcade + x402 vision?**
+When <the user> shares a link — especially about AI models, game engines, 3D tools, or crypto games — the default analytical frame is: **how does this serve the arcade + x402 vision?**
 
 ### The Three Questions
 
@@ -1282,7 +1282,7 @@ Skip the "what is X" explanation. Lead with the verdict:
 
 ### Pitfall: Don't explain the obvious
 
-When Jordan shares a link about a **hot topic** (Kimi K3, Claude, GPT, crypto game with 100K+ players), the threshold for "obvious" is high. He's not asking what it is — he's asking what WE can do with it. Skip the architecture explainer, go straight to the thesis mapping.
+When <the user> shares a link about a **hot topic** (Kimi K3, Claude, GPT, crypto game with 100K+ players), the threshold for "obvious" is high. He's not asking what it is — he's asking what WE can do with it. Skip the architecture explainer, go straight to the thesis mapping.
 
 ## Learned on gentech (merged 2026-11-24)
 

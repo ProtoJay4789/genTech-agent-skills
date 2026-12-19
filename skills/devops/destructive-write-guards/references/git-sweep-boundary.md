@@ -62,7 +62,7 @@ OWNED_GLOBS = (
     "01-HANDOFFS/**/_archive/**",
     "*/_archive/**",
     "nightly-report-*.md",
-    "HQ/jordan-queue.md",
+    "HQ/<the user>-queue.md",
     "11-Mess Hall/privacy-sweeps/**",
     "scripts/build_queue.json",
 )

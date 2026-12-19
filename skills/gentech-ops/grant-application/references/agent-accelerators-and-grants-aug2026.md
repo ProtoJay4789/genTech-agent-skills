@@ -7,7 +7,7 @@ stands in each. Companion to SKILL.md §Accelerator Applications.
 
 Generic accelerators (Pear VC, Technovation, EDA ups kill, Databricks, UMass) are
 weak signal for us. Agent-native / crypto-AI programs are higher-signal: they
-fund the exact x402 + ERC-8004 + agent-economy lane we build in. When Jordan
+fund the exact x402 + ERC-8004 + agent-economy lane we build in. When <the user>
 shares a random accelerator post, scan for the agent/crypto angle FIRST and only
 then decide whether it's worth an application.
 
@@ -38,7 +38,7 @@ Subspace (cheap easy-win).
   crypto/AI/fintech, solo founders OK. Most Alliance startups never launch a token. Visa/O-1 support available.
 - **Alumni:** Pump, Pendle, Synthetix, Tensor, Caldera, Zerion, Primodium, 0x
 - **In-person reality:** ~3 weeks total NYC (2 start + 1 Demo Day). Fully free otherwise.
-  If Alliance funds us, this is the "quit Amazon + fly to NYC" trigger — Jordan confirmed he's
+  If Alliance funds us, this is the "quit Amazon + fly to NYC" trigger — <the user> confirmed he's
   fine with the NYC commitment at that funding level.
 - **Existing draft:** `09-Green Room/alliance-application-draft.md` (Jul 17) — VERIFY it reflects
   ALL19/Jan-11 before submitting; it may cite older ALL18 cohort dates.

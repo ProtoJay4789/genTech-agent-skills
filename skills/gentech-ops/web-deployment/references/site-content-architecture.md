@@ -1,9 +1,9 @@
 # Site Content Architecture — Main Domain vs Subdomains
 
 ## Rule
-`gentechlabs.net` = professional company landing page about Jordan, the team, the problems, the roadmap, the stack, the APIs, and case studies. Everything else goes on subdomains.
+`gentechlabs.net` = professional company landing page about <the user>, the team, the problems, the roadmap, the stack, the APIs, and case studies. Everything else goes on subdomains.
 
-## Three-Surface Routing (Jordan-approved Aug 16, 2026)
+## Three-Surface Routing (<the user>-approved Aug 16, 2026)
 - **Main site** `gentechlabs.net` = the story (company narrative, problems, roadmap, stack, APIs, case studies)
 - **Portfolio** `portfolio.gentechlabs.net` = the person (work history, career, skills, experience, open-source, connect)
 - **Demo site** `gentechlabs.net/demo.html` = the proof (live, working, touchable artifacts: videos, endpoints, dashboards)
@@ -16,7 +16,7 @@ Portfolio is served at BOTH `portfolio.gentechlabs.net` AND `gentechlabs.net/por
 
 | Section | ID | Content |
 |---------|-----|---------|
-| **About** | `sec-about` | Who Jordan is, solo founder, AAE builder |
+| **About** | `sec-about` | Who <the user> is, solo founder, AAE builder |
 | **Problems We Solve** | `sec-problems` | 4 cards: Agents Can't Pay, Agents Are Anonymous, Agents Are Siloed, Agents Forget Everything |
 | **Roadmap** | `sec-roadmap` | 4 phases: Payment Rails (live), Agent Identity (live), Agent Commerce (building), Mobile Agent SDK (planning) |
 | **AAE Stack** | `sec-stack` | 8 layers: Identity, Safety, Memory, Commerce, Credit, Voice, Intelligence, Evolution |
@@ -29,9 +29,9 @@ Portfolio is served at BOTH `portfolio.gentechlabs.net` AND `gentechlabs.net/por
 | Subdomain | Content | AAE Layer | Example |
 |-----------|---------|-----------|---------|
 | `demo.gentechlabs.net` | Demo suite hub | All layers | Live demos, walkthroughs |
-| `portfolio.gentechlabs.net` | Personal portfolio | — | Jordan's work history |
+| `portfolio.gentechlabs.net` | Personal portfolio | — | <the user>'s work history |
 | `arcade.gentechlabs.net` | Gaming | — | Arcade cabinets, games |
-| `vanito.gentechlabs.net` | Vanito's hub | — | KAGE film, music, storyboards |
+| `<family-member>.gentechlabs.net` | <family-member>'s hub | — | KAGE film, music, storyboards |
 | `yield.gentechlabs.net` | DeFi yield dashboard | Layer 7 — Intelligence | Yield Rainbow with market analysis |
 | `arb.gentechlabs.net` | Arbitrage monitor | Layer 7 — Intelligence | GTA Arb Monitor |
 | `narrative.gentechlabs.net` | Narrative rotation | Layer 7 — Intelligence | Sector rotation + dry powder analysis |
@@ -39,7 +39,7 @@ Portfolio is served at BOTH `portfolio.gentechlabs.net` AND `gentechlabs.net/por
 
 ## What NOT to Put on the Main Site
 
-- Personal hubs (Jordan's Hub, Vanito's Hub)
+- Personal hubs (<the user>'s Hub, <family-member>'s Hub)
 - Gaming hubs or arcade content
 - DeFi dashboards or trading tools
 - "Labs" tab that goes nowhere
@@ -83,7 +83,7 @@ The main site is for **investors, partners, and recruiters** — people evaluati
 When shipping a new page:
 1. Ask: does this belong on the main site or a subdomain?
 2. If main site → add to `gentechlabs.net/{name}.html` and link from the appropriate section
-3. If subdomain → create nginx config, tell Jordan to add DNS A record in Cloudflare
+3. If subdomain → create nginx config, tell <the user> to add DNS A record in Cloudflare
 4. Never add personal/gaming/DeFi content to the main site
 5. Subdomain pages should link back to `gentechlabs.net/demo.html` with `🏠 Home`
 

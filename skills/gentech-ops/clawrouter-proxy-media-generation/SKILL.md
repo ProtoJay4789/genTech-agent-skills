@@ -17,7 +17,7 @@ Detail: `gentech-wallet-management` → WALLET STATUS.
 
 ## Model Lock (Standing Rules Aug 2026)
 
-- **Images:** GPT Image 2 ONLY (`openai/gpt-image-2`). Never switch unless Vanito says.
+- **Images:** GPT Image 2 ONLY (`openai/gpt-image-2`). Never switch unless <family-member> says.
 - **Video:** Seedance 2.0 ONLY (`bytedance/seedance-2.0`). Never switch to FLUX 3, xAI Grok, or anything else.
 
 ## Proxy Endpoints

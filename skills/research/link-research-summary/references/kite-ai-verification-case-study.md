@@ -2,7 +2,7 @@
 
 ## What Happened
 - Jul 25: Forge flagged Kite AI (#78) as disputed — "no source URL, no prize, $0K"
-- Jul 27: Jordan shared a real Kite AI tweet + GitHub repo proved it's authentic
+- Jul 27: <the user> shared a real Kite AI tweet + GitHub repo proved it's authentic
 - Kite AI passport-skills repo: 14 MIT-licensed x402 skills, 0 stars at the time, but actively maintained
 
 ## Lesson: "Disputed" ≠ "Fake"

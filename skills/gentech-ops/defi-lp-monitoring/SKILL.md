@@ -37,13 +37,13 @@ Every rebalance records entry/exit dates for macro pattern analysis (e.g., "Bitc
 - `daysInPosition` = time since current entry date
 - Rebalance history kept at last 20 entries
 
-**Macro use:** Track position duration vs macro events. Jordan references Oct 5th cycle bottom theory — lifecycle data makes it queryable.
+**Macro use:** Track position duration vs macro events. <the user> references Oct 5th cycle bottom theory — lifecycle data makes it queryable.
 
 ## Fee Calibration — Keeping Estimates Honest
 
 The reader's fee estimate (`fees.dailyFees` in defi-data.json) uses a calibrated volume-based formula. **How to calibrate:**
 
-1. Jordan reads actual daily fee from LFJ UI (e.g. "$0.24/day")
+1. <the user> reads actual daily fee from LFJ UI (e.g. "$0.24/day")
 2. Run base formula manually: `volume_24h * (feeBps/10000) * (lp_value / pool_tvl)`
 3. Calculate: `correct_multiplier = actual_fees / base_formula_result`
 4. Update `shapeMultiplier` in `reader.mjs` lines 222-233
@@ -79,7 +79,7 @@ Failing to update the global path = cron reports stale data indefinitely.
 
 ```
 reader.mjs (--shape) → defi-data.json (primary fee source)
-    ↕ calibrated via Jordan's LFJ UI reports
+    ↕ calibrated via <the user>'s LFJ UI reports
 lp-monitor-v2.py → reads from defi-data.json (dashboard)
 fee-tracker.py → DEPRECATED for live reads, kept for projections
 ```
@@ -90,10 +90,10 @@ fee-tracker.py → DEPRECATED for live reads, kept for projections
 
 Includes position lifecycle tracking and calibrated fee estimates. See `references/fee-calibration.md` for the full pipeline diagram.
 
-When Jordan rebalances, the change must propagate through this chain:
+When <the user> rebalances, the change must propagate through this chain:
 
 ```
-Jordan rebalances on LFJ UI
+<the user> rebalances on LFJ UI
     ↓
 1. .lfj-position-tracker.json  ← SOURCE OF TRUTH for shape, range, amounts
     ↓
@@ -142,14 +142,14 @@ Where:
 
 ### The Pitfall: Bid-Ask "Between Edges" = 0% Efficiency
 
-**Jordan's correction (Jul 19, 2026):** The bin-weighted formula is correct when price is AT an edge. But with bid-ask on LFJ V2.2, ALL liquidity sits at the two edge bins. If price lands BETWEEN the bid and ask edges, **no bins are being crossed** → 0% fee efficiency regardless of what the position-based formula says.
+**<the user>'s correction (Jul 19, 2026):** The bin-weighted formula is correct when price is AT an edge. But with bid-ask on LFJ V2.2, ALL liquidity sits at the two edge bins. If price lands BETWEEN the bid and ask edges, **no bins are being crossed** → 0% fee efficiency regardless of what the position-based formula says.
 
-Example from Jul 19: Range $6.3656–$6.5856, price $6.57, bid-ask shape. Position formula computed 93% efficiency (near high edge). But Jordan said 0% — because the capital was deployed at the two extreme edges ($6.3656 and $6.5856), and $6.57 sat between them with no bin cross.
+Example from Jul 19: Range $6.3656–$6.5856, price $6.57, bid-ask shape. Position formula computed 93% efficiency (near high edge). But <the user> said 0% — because the capital was deployed at the two extreme edges ($6.3656 and $6.5856), and $6.57 sat between them with no bin cross.
 
-**When to trust the formula vs Jordan's signal:**
+**When to trust the formula vs <the user>'s signal:**
 - If reader reports "In Range" AND active bins > 0 AND the reader's efficiency is non-zero → trust bin-weighted formula
-- If reader reports "In Range" but Jordan says 0% efficiency → trust Jordan. The formula overestimates when price is between the concentrated edge bins
-- **Fix:** When Jordan corrects efficiency to 0%, update the dashboard AND acknowledge the reader's estimate is wrong for the current price position
+- If reader reports "In Range" but <the user> says 0% efficiency → trust <the user>. The formula overestimates when price is between the concentrated edge bins
+- **Fix:** When <the user> corrects efficiency to 0%, update the dashboard AND acknowledge the reader's estimate is wrong for the current price position
 
 **This is a reader limitation:** The reader calculates efficiency based on overall range position, not on whether price is actively crossing the specific edge bins where liquidity sits. A future improvement would be to read per-bin liquidity and determine which bins are actually being crossed.
 
@@ -167,7 +167,7 @@ dist_from_center = abs(pos - 0.5) * 100
 efficiency = 50 + dist_from_center  # Max 100%
 ```
 
-**Why it matters:** When price is at $7.0066 and range top is $7.0067, you're literally on the edge. Old model said 75%, new model correctly says 100%. Jordan caught this: "The only thing I would say is the efficiency should be much, much higher than 75%."
+**Why it matters:** When price is at $7.0066 and range top is $7.0067, you're literally on the edge. Old model said 75%, new model correctly says 100%. <the user> caught this: "The only thing I would say is the efficiency should be much, much higher than 75%."
 
 ### Implementation
 
@@ -207,7 +207,7 @@ def calc_efficiency(price, range_low, range_high, shape):
 - `/opt/data/.obsidian-vault/Treasury/scripts/lp-position-reader.py` — bin-weighted calculation
 - `${PROFILE_DIR}/scripts/lp-monitor-v2.py` — bin-weighted calculation
 
-## Data Source Priority (Jordan's Rule, Jun 24, 2026)
+## Data Source Priority (<the user>'s Rule, Jun 24, 2026)
 
 **On-chain reader is PRIMARY. Screenshots are FALLBACK.**
 
@@ -215,7 +215,7 @@ def calc_efficiency(price, range_low, range_high, shape):
 |----------|--------|-------------|
 | 1 | On-chain reader (run-reader.sh) | Always — auto-corrects config drift |
 | 2 | DexScreener overlay | Live price + pool stats |
-| 3 | Screenshot (LFJ UI) | Only if reader fails or Jordan sends one |
+| 3 | Screenshot (LFJ UI) | Only if reader fails or <the user> sends one |
 
 **The reader auto-corrects:**
 - Range (detects drift between config and on-chain)
@@ -223,14 +223,14 @@ def calc_efficiency(price, range_low, range_high, shape):
 - Shape (from bin distribution)
 - Entry price (from transaction history in defi-data.json)
 
-**When Jordan sends a screenshot:**
+**When <the user> sends a screenshot:**
 - Use it to VERIFY on-chain data, not as primary input
 - If reader and screenshot disagree, trust the reader
 - Only manually update if reader is broken
 
 ## Rebalance Sync Protocol
 
-When Jordan rebalances (detected by on-chain reader or screenshot):
+When <the user> rebalances (detected by on-chain reader or screenshot):
 
 1. **On-chain reader detects change** → writes fresh `defi-data.json` (auto-commits + pushes to GitHub)
    ⚠️ Reader does NOT update the position tracker or AAE config. These must be synced manually (step 3).
@@ -248,7 +248,7 @@ When Jordan rebalances (detected by on-chain reader or screenshot):
 
 ## Dual-Path Sync (Profile vs Global)
 
-**Pitfall:** Hermes runs from `${PROFILE_DIR}/` but the position tracker also exists at `/opt/data/profiles/gentech/scripts/`. Jordan's manual rebalances update the GLOBAL path, but cron scripts read from the PROFILE path. If they drift, the monitor reports stale ranges and false "OUT OF RANGE" alerts.
+**Pitfall:** Hermes runs from `${PROFILE_DIR}/` but the position tracker also exists at `/opt/data/profiles/gentech/scripts/`. <the user>'s manual rebalances update the GLOBAL path, but cron scripts read from the PROFILE path. If they drift, the monitor reports stale ranges and false "OUT OF RANGE" alerts.
 
 **Fix:** The `sync_tracker()` and `sync_config()` helper functions in `defi-lp-consolidated.py` write to BOTH paths simultaneously:
 ```python
@@ -266,7 +266,7 @@ def sync_tracker(data: dict):
 
 **Implementation:** See [references/dual-path-sync-implementation.md](references/dual-path-sync-implementation.md) for the `sync_tracker()` and `sync_config()` function bodies and where to wire them in.
 
-## Shape Decision Framework — Jordan's Rule (Jul 22, 2026)
+## Shape Decision Framework — <the user>'s Rule (Jul 22, 2026)
 
 **Curve is the default. Always.** Spot is overrated — people recommend it for bull runs, but bull runs are rare. 90% of the time we're in chop or mild trends, and Curve is simply better for that.
 
@@ -294,7 +294,7 @@ When enough of those line up, flip the switch. Until then, Curve is the right ca
 
 ### On-Chain Reader is Source of Truth for Range (Jul 22, 2026)
 
-**Jordan's explicit rule:** "No wrong range. Check on chain data." The on-chain reader is the authoritative source for range detection. Screenshots are fallback only. When the reader works, trust it over the UI.
+**<the user>'s explicit rule:** "No wrong range. Check on chain data." The on-chain reader is the authoritative source for range detection. Screenshots are fallback only. When the reader works, trust it over the UI.
 
 **Protocol:**
 1. Run on-chain reader → get active bin, bin distribution, reserves
@@ -314,7 +314,7 @@ When enough of those line up, flip the switch. Until then, Curve is the right ca
 - **Shape**: CURVE (wide distribution across range)
 - **Behavior**: Set and forget. All bins earn as price oscillates within range.
 - **Why**: No clear directional bias. Bid-ask would sit in the dead zone between edges and earn 0%.
-- **Jordan's call**: "Markets are not dropping dropping fast right now, just chop. Cooling from the recent pump."
+- **<the user>'s call**: "Markets are not dropping dropping fast right now, just chop. Cooling from the recent pump."
 
 ### Regime 2: Macro Event (Fed / CPI / NFP → Bid-Ask)
 
@@ -322,7 +322,7 @@ When enough of those line up, flip the switch. Until then, Curve is the right ca
 - **Shape**: Bid-Ask (concentrated at two edges)
 - **Behavior**: Price moves hard one direction → one edge catches it → peak efficiency
 - **Why**: You know the direction of risk (usually risk-off for macro surprises). No point spreading liquidity across a range when 90% of the action is at one edge.
-- **Jordan's call**: "Bid ask is perfect for fed meetings and macro data coming out"
+- **<the user>'s call**: "Bid ask is perfect for fed meetings and macro data coming out"
 - **Next event**: FOMC Jul 29-30 — switch to bid-ask by Jul 28 EOD
 
 ### Execution Plan
@@ -330,7 +330,7 @@ When enough of those line up, flip the switch. Until then, Curve is the right ca
 1. Fed event tracker cron checks macro calendar daily (already exists as `fed-event-tracker.py`)
 2. 24h before FOMC/CPI/NFP → auto-switch config to bid-ask at current macro-relevant range
 3. 24h after event settles → auto-switch back to CURVE
-4. Manual override always available (Jordan sets shape directly on LFJ)
+4. Manual override always available (<the user> sets shape directly on LFJ)
 
 ### Strategy Document
 
@@ -347,7 +347,7 @@ The on-chain reader (`run-reader.sh`) has a hardcoded shape default:
 SHAPE="${SHAPE:-bid-ask}"
 ```
 
-This used to default to `curve` — if it's still showing "Curve" in reader output after Jordan switched to bid-ask, update this env default in the shell script. Fixed Jul 19, 2026.
+This used to default to `curve` — if it's still showing "Curve" in reader output after <the user> switched to bid-ask, update this env default in the shell script. Fixed Jul 19, 2026.
 
 ## Macro Event Integration
 
@@ -403,7 +403,7 @@ Price near an edge for 5 minutes ≠ price near an edge for 2 hours. The script 
 
 ## Fee Velocity vs Static Efficiency (Jun 25, 2026)
 
-**Key insight from live trading:** "Efficiency is a snapshot. Fees are a function of movement." — Jordan
+**Key insight from live trading:** "Efficiency is a snapshot. Fees are a function of movement." — <the user>
 
 The efficiency metric measures WHERE price sits in the range. But fee income is driven by HOW MUCH price moves through the bins. A position at 29% efficiency with high volatility can earn 7× more than a position at 88% efficiency with no movement.
 
@@ -414,12 +414,12 @@ The efficiency metric measures WHERE price sits in the range. But fee income is 
 
 **Why this matters:** The rainbow zone shows efficiency bands, but LP farmers should also consider volatility when picking ranges. A "Bleeding Edge" zone with high volatility can out-earn a "Harvest Mode" zone that's flat.
 
-**Jordan's thesis:** "They're head hunting longs/shorts with these moves, but we're farming the chaos they create."
+**<the user>'s thesis:** "They're head hunting longs/shorts with these moves, but we're farming the chaos they create."
 
 ## Fee Estimation Strategy — Live Yield Rate + Calibrated Volume
 
 **Priority chain (revised Jul 22, 2026):**
-1. **LFJ UI ground truth** — used to calibrate yield rate (Jordan reads actual, we derive the rate)
+1. **LFJ UI ground truth** — used to calibrate yield rate (<the user> reads actual, we derive the rate)
 2. **Live yield-rate calculation** → `lp-monitor-v2.py` calculates daily rate from position value
 3. **Fee History Tracker** → `.lfj-fee-history.json` stores daily snapshots for accurate week/month/year totals
 4. **Dashboard cache** → `defi-data.json.fees.dailyFees` — updated every cron tick by lp-monitor-v2.py
@@ -427,7 +427,7 @@ The efficiency metric measures WHERE price sits in the range. But fee income is 
 
 ### Fee History Tracker (Jul 22, 2026)
 
-**Jordan's request:** Replace projection-based fee trajectory ("$0.11/day rate → $3.42/month projected") with actual accumulated data from on-chain or Trader Joe. Replace ATH with rank.
+**<the user>'s request:** Replace projection-based fee trajectory ("$0.11/day rate → $3.42/month projected") with actual accumulated data from on-chain or Trader Joe. Replace ATH with rank.
 
 **Implementation in `lp-monitor-v2.py`:**
 
@@ -504,7 +504,7 @@ Re-calibrate when fee tier changes, pool TVL shifts >20%, or position value chan
 
 **Calibration method** (legacy — for the volume-based estimator in reader.mjs):
 - reader.mjs uses `volume_24h * feeBps * (lpValue/poolTVL) * shapeMultiplier`
-- shapeMultiplier for bid-ask was calibrated from 3.2x → **2.3x** based on Jordan's $0.24/day LFJ UI report
+- shapeMultiplier for bid-ask was calibrated from 3.2x → **2.3x** based on <the user>'s $0.24/day LFJ UI report
 - Re-calibrate when fee tier, pool TVL, or position value changes significantly (>20%)
 
 ## Milestone/Tier Structure (Jul 3, 2026)
@@ -540,7 +540,7 @@ When fee numbers are wrong and the cause isn't obvious, use this structured audi
 
 **2. Run the cron manually** — Execute the script directly, check its output. If it reads from a static cache (defi-data.json fees field), verify THAT file's content.
 
-**3. Audit with a strong reasoning model** — Jordan specifies GLM 5.2 (zai/glm-5 via BlockRun) for pipeline audits. Feed the full script + data file contents into the model and ask it to trace the calculation chain. The model spots stale-input problems that look like logic bugs.
+**3. Audit with a strong reasoning model** — <the user> specifies GLM 5.2 (zai/glm-5 via BlockRun) for pipeline audits. Feed the full script + data file contents into the model and ask it to trace the calculation chain. The model spots stale-input problems that look like logic bugs.
 
 **4. Fix the root, not the symptom** — The cron output was wrong, but the cron was correct. The input file (defi-data.json) had stale data. Fixing the cron would miss the real problem.
 
@@ -552,7 +552,7 @@ See `references/pipeline-audit-methodology.md` for a worked example using the Ju
 
 See `references/fee-calibration.md` for the full pipeline diagram and calibration math.
 
-**Key insight from live trading:** "Efficiency is a snapshot. Fees are a function of movement." — Jordan
+**Key insight from live trading:** "Efficiency is a snapshot. Fees are a function of movement." — <the user>
 
 The efficiency metric measures WHERE price sits in the range. But fee income is driven by HOW MUCH price moves through the bins. A position at 29% efficiency with high volatility can earn 7× more than a position at 88% efficiency with no movement.
 
@@ -563,10 +563,10 @@ The efficiency metric measures WHERE price sits in the range. But fee income is 
 
 **Why this matters:** The rainbow zone shows efficiency bands, but LP farmers should also consider volatility when picking ranges. A "Bleeding Edge" zone with high volatility can out-earn a "Harvest Mode" zone that's flat.
 
-**Jordan's thesis:** "They're head hunting longs/shorts with these moves, but we're farming the chaos they create."
+**<the user>'s thesis:** "They're head hunting longs/shorts with these moves, but we're farming the chaos they create."
 The cron report must always label the source. See `references/live-fee-estimation.md` for why the deprecated Heroku `joe-api-v2` endpoint is dead, how the DexScreener proxy is computed, and why the tracker hardcoded `$0.201` caused the July 2026 mismatch against Trader Joe's `$0.35` UI value. *(reference not shipped with this release — the body was consolidated and the file was not carried across; treat the guidance above as complete)*
 
-**Key insight from live trading:** "Efficiency is a snapshot. Fees are a function of movement." — Jordan
+**Key insight from live trading:** "Efficiency is a snapshot. Fees are a function of movement." — <the user>
 
 The efficiency metric measures WHERE price sits in the range. But fee income is driven by HOW MUCH price moves through the bins. A position at 29% efficiency with high volatility can earn 7× more than a position at 88% efficiency with no movement.
 
@@ -579,7 +579,7 @@ The efficiency metric measures WHERE price sits in the range. But fee income is 
 
 **Future product direction:** Volatility-mapped rainbow zone — overlay ATR/std dev on the efficiency chart. Shows which price zones have the most movement. Users pick ranges where volatility is highest, not just where efficiency looks good.
 
-**Jordan's thesis:** "They're head hunting longs/shorts with these moves, but we're farming the chaos they create."
+**<the user>'s thesis:** "They're head hunting longs/shorts with these moves, but we're farming the chaos they create."
 
 ## LFJ Platform Constraint
 
@@ -607,7 +607,7 @@ At small position sizes, you can't be both tall AND wide. Pick narrow bid-ask fo
 
 ## Silencing Threshold
 
-The monitor silences reports when fee efficiency is ≥70% and position is in range. Jordan's rationale: at 70%+ efficiency, the bid-ask is doing its job, no need for noise.
+The monitor silences reports when fee efficiency is ≥70% and position is in range. <the user>'s rationale: at 70%+ efficiency, the bid-ask is doing its job, no need for noise.
 
 **Behavior:**
 - Efficiency ≥70% + in range + no alerts → silent (no report sent)
@@ -680,13 +680,13 @@ The Yield Rainbow uses efficiency to classify the farming zone:
 
 ## Clean Cron Output
 
-Jordan does NOT want pre-flight checks, vault sync messages, or auto-correction noise in the LP monitor Telegram output. Only the report itself should appear.
+<the user> does NOT want pre-flight checks, vault sync messages, or auto-correction noise in the LP monitor Telegram output. Only the report itself should appear.
 
 **How it works:** The `defi-lp-consolidated.py` script now redirects preflight output and verification warnings to stderr. Only the formatted report goes to stdout (which is what the `no_agent` cron job delivers to Telegram).
 
 If you're modifying the script and need to add diagnostic output, use `print(msg, file=sys.stderr)` — never bare `print()` for diagnostics.
 
-**Low-efficiency spam fix (Jun 25):** Debug prints like `LOW_EFFICIENCY:DETECTED` and `OUT_OF_RANGE:DETECTED` were going to stdout, causing repeated Telegram spam. Now redirected to stderr. Jordan: "I appreciate the alert, but you don't have to keep alerting me if the efficiency is low." The "alert once per condition" logic in `check_alerts()` handles dedup — one alert when condition starts, silence until it resolves.
+**Low-efficiency spam fix (Jun 25):** Debug prints like `LOW_EFFICIENCY:DETECTED` and `OUT_OF_RANGE:DETECTED` were going to stdout, causing repeated Telegram spam. Now redirected to stderr. <the user>: "I appreciate the alert, but you don't have to keep alerting me if the efficiency is low." The "alert once per condition" logic in `check_alerts()` handles dedup — one alert when condition starts, silence until it resolves.
 
 **Behavior:**
 - Efficiency drops below 30% → one Telegram alert, then silent
@@ -750,24 +750,24 @@ This means the monitor always reads the reader's latest output and re-embeds reg
 
 ## Config-First UX — Never Guess Shape/Range/Entry (Jul 19, 2026)
 
-**The single biggest correction from Jul 19:** The AI cannot reliably infer shape, entry price, or intent from on-chain data. Multiple cycles of "Jordan sets shape → AI misreads it → Jordan corrects → AI fixes" proved this is a structural failure, not a one-off bug.
+**The single biggest correction from Jul 19:** The AI cannot reliably infer shape, entry price, or intent from on-chain data. Multiple cycles of "<the user> sets shape → AI misreads it → <the user> corrects → AI fixes" proved this is a structural failure, not a one-off bug.
 
 **The fix:** Config-First architecture.
 
 ### The Cycle That Broke
 
 ```
-Jordan sets CURVE on LFJ
+<the user> sets CURVE on LFJ
     ↓
 Reader passes "--shape bid-ask" (wrong default)
     ↓
 AI reports "Bid-Ask 93% efficiency"
     ↓
-Jordan: "I'm doing CURVE"
+<the user>: "I'm doing CURVE"
     ↓
 AI fixes config, reader still wrong
     ↓
-Jordan rebalances → loop repeats
+<the user> rebalances → loop repeats
 ```
 
 ### The Correct Flow
@@ -796,28 +796,28 @@ User intent → Config form → Preview card → Deploy on LFJ → Verify on-cha
 
 ### Pitfall: Reader Hardcodes Shape Default
 
-The on-chain reader (run-reader.sh line 7) has SHAPE env default. This means every reader run echoes "Curve" UNLESS the SHAPE env var is explicitly set. If Jordan switched to bid-ask but no one updated this default, every reader run shows the wrong shape on the dashboard. **The reader's shape output is not reliable for monitoring — it's a label the agent passes, not a detection result.**
+The on-chain reader (run-reader.sh line 7) has SHAPE env default. This means every reader run echoes "Curve" UNLESS the SHAPE env var is explicitly set. If <the user> switched to bid-ask but no one updated this default, every reader run shows the wrong shape on the dashboard. **The reader's shape output is not reliable for monitoring — it's a label the agent passes, not a detection result.**
 
 Fix: The reader should read shape from the AAE config file, not an env default. Or better: Config-First approach — user declares shape, reader just uses it.
 
 ## Fee Calibration — Jul 19 Live Check
 
-On Jul 19, Jordan's LFJ UI showed actual 24h fees of **$0.14** on a **$24.42** position (CURVE shape). The dashboard was projecting **$0.074/day** — nearly 2x under-estimate.
+On Jul 19, <the user>'s LFJ UI showed actual 24h fees of **$0.14** on a **$24.42** position (CURVE shape). The dashboard was projecting **$0.074/day** — nearly 2x under-estimate.
 
 Recalibration: actual_rate = $0.14 / $24.42 = 0.573% per day (was 0.515% for bid-ask on $46.59 position). CURVE in chop earns higher than bid-ask model projected. Re-calibrate per shape; re-check when pool TVL changes >20%, position value >50%, or shape changes.
 
 ## Entry Price Verification — IL IS CRITICAL
 
-**Jordan's emphasis (Jul 19, 2026):** "Calculating Impermanent loss is critical."
+**<the user>'s emphasis (Jul 19, 2026):** "Calculating Impermanent loss is critical."
 
-IL is not a secondary metric — it determines whether the LP strategy is actually outperforming a simple hold. Every rebalance must verify entry price against Jordan's stated entry before closing the loop.
+IL is not a secondary metric — it determines whether the LP strategy is actually outperforming a simple hold. Every rebalance must verify entry price against <the user>'s stated entry before closing the loop.
 
 The on-chain reader may not always report the correct entry price. After a rebalance:
-1. Check the position tracker entry price matches what Jordan says
-2. If Jordan corrects the entry (e.g., "entry should be $6.13"), update BOTH the tracker AND the AAE config
+1. Check the position tracker entry price matches what <the user> says
+2. If <the user> corrects the entry (e.g., "entry should be $6.13"), update BOTH the tracker AND the AAE config
 3. IL is calculated as `((current_price - entry_price) / entry_price) * 100` — wrong entry = wrong IL
 
-**Jun 25 incident:** Reader showed entry at $6.055, Jordan corrected to $6.13. The $0.075 difference flipped IL from +0.91% to -0.33%. Always verify entry price against Jordan's stated entry after rebalance.
+**Jun 25 incident:** Reader showed entry at $6.055, <the user> corrected to $6.13. The $0.075 difference flipped IL from +0.91% to -0.33%. Always verify entry price against <the user>'s stated entry after rebalance.
 
 ## Efficiency Calculation — Use Dashboard Value
 
@@ -838,13 +838,13 @@ if efficiency is None:
     efficiency = calc_fee_efficiency(price, range_low, range_high, shape, bins)
 ```
 
-**Jun 27 incident:** Monitor reported 3.2% efficiency using position formula, but dashboard showed 69% (correct bin-weighted). Jordan caught this: "fee efficiency should be way higher because we're getting very close to our last bin."
+**Jun 27 incident:** Monitor reported 3.2% efficiency using position formula, but dashboard showed 69% (correct bin-weighted). <the user> caught this: "fee efficiency should be way higher because we're getting very close to our last bin."
 
 **Pitfall:** Do not recalculate efficiency when dashboard has it. The reader writes the correct value to `defi-data.json`. Read it, don't recompute.
 
 ## Silencing Logic — Movement Resets Quiet Mode
 
-**Jordan's rule:** "Only quiet if it's literally not moving too much... if it's almost stagnant. When moves are being made, I want to see the cron job."
+**<the user>'s rule:** "Only quiet if it's literally not moving too much... if it's almost stagnant. When moves are being made, I want to see the cron job."
 
 **Silence clearing on movement:**
 - Price moves >1% **OR** >$0.20 → `consecutive_quiet_runs` resets to 0
@@ -883,7 +883,7 @@ if price_change_pct >= 1.0 or price_change_abs >= 0.20:
 
 ### Silence Rules
 
-**Why silence matters:** Jordan's rule — "If the cron job says, hey, your fee efficiency is low more than once within maybe like 20 minutes, we make the cron job silent because I already know I need to rebalance, but it doesn't have to run every 10 minutes if we're not moving that much."
+**Why silence matters:** <the user>'s rule — "If the cron job says, hey, your fee efficiency is low more than once within maybe like 20 minutes, we make the cron job silent because I already know I need to rebalance, but it doesn't have to run every 10 minutes if we're not moving that much."
 
 **Implementation:**
 ```python
@@ -940,15 +940,15 @@ SILENCE_DURATION_MINUTES = 60   # stay silent for 1 hour after
 
 ### API Service Roadmap
 
-**Jordan's ask:** "If this could be an API service, let's look into that as well."
+**<the user>'s ask:** "If this could be an API service, let's look into that as well."
 
 **Current state (signal layer):**
-- Cron detects condition → emits suggestion → Jordan approves manually on LFJ
+- Cron detects condition → emits suggestion → <the user> approves manually on LFJ
 - This is the AAE DeFi milestone "intelligent alerts layer"
 
 **Future state (execution layer):**
 1. **Flask API** — expose `suggest_new_range()` as HTTP endpoint
-2. **Approval callback** — agent sends prompt → Jordan clicks "yes"
+2. **Approval callback** — agent sends prompt → <the user> clicks "yes"
 3. **Auto-execution** — agent runs `lfj position migrate` CLI
 4. **Gas auto-payment** — built-in x402 integration for transaction costs
 
@@ -1031,7 +1031,7 @@ See [scripts/test-entry-price-fix.py](scripts/test-entry-price-fix.py) for autom
 
 ### The Verify Everything Protocol
 
-When Jordan rebalances or a fix is applied, the sequence must be:
+When <the user> rebalances or a fix is applied, the sequence must be:
 
 1. **APPLY FIX** → Update position tracker + config + scripts
 2. **VERIFY WORKS** → Run verification script to confirm data consistency
@@ -1064,7 +1064,7 @@ python3 ${PROFILE_DIR}/scripts/gentech-verify.py github-page \
 
 ### Verification Pattern
 
-**When Jordan says "I just rebalanced":**
+**When <the user> says "I just rebalanced":**
 
 1. **Detect Change** → Run the on-chain reader (`run-reader.py`). It auto-detects the new on-chain position and writes fresh `defi-data.json`. Note: the reader does NOT auto-update the position tracker or AAE config — those must be synced explicitly.
 2. **Update Source of Truth** → Position tracker + AAE config (BOTH profile and global paths). Even if the reader caught the rebalance, the tracker files are stale until manually updated.
@@ -1127,7 +1127,7 @@ def fix_and_verify_entry_price(range_low, range_high):
 - Prevent: Run on-chain reader before monitor scripts
 
 **Scenario 3: Shape Mismatch**
-- Problem: Position tracker says "curve", Jordan moved to "bid-ask"
+- Problem: Position tracker says "curve", <the user> moved to "bid-ask"
 - Fix: Update tracker with correct shape, update AAE config
 - Verify: Check efficiency calculation uses correct formula
 - Prevent: Always verify shape after manual rebalance
@@ -1331,12 +1331,12 @@ reading sits. A pivot is the prime directive ACTING (change the shape), not a re
 ## Pitfalls
 **Pitfalls:**
 - **Git divergence after reader push** — The on-chain reader commits and pushes `defi-data.json` every 10 min. If other processes (gaming hub sync, POE2 sync, nightly hub sync) pushed between reader cycles, the reader's push is rejected as non-fast-forward. The reader's `pull --rebase` can then create merge conflict artifacts (`<<<<<<< Updated upstream`) in the remote file, corrupting the dashboard data. **A second form of corruption:** a `git merge` (not rebase) can commit unresolved conflict markers into the file, with the same result. Fix (rebase scenario): `git fetch origin && git reset --hard origin/main && re-run reader`. Fix (merge-commit scenario — corruption already on origin): `git show <pre-merge-commit>:path > path` then commit+push the clean version. See `references/git-divergence-resolution.md` for both scenarios.
-- **Position tracker not updated on rebalance** — Root cause of shape/entry/IL drift. The position tracker (`/.lfj-position-tracker.json`) is the SOURCE OF TRUTH for shape, entry price, and range. When Jordan rebalances manually on LFJ, the tracker MUST be updated immediately. If it says "curve" but Jordan moved to "bid-ask", every downstream component (monitor, dashboard, rainbow zone) gets wrong data. Cron jobs read from tracker, not just on-chain reader. See `references/position-tracker-drift-incident.md` for the Jun 28 incident where stale tracker caused wrong shape, entry price ($6.13 vs actual $6.23), and IL reporting (+2.71% vs +1.06% actual).
-- **Rainbow data dual-path write** — The dashboard HTML reads from `ProtoJay4789.github.io/DeFi/rainbow/yield-rainbow-data.json` (relative path in the HTML). If the consolidated monitor only writes to the scripts directory, the dashboard shows stale data. Always write to BOTH `RAINBOW_OUTPUT_PATH` (scripts) and `RAINBOW_DASHBOARD_PATH` (GitHub Pages). This caused "nothing has changed" feedback from Jordan on Jun 25.
+- **Position tracker not updated on rebalance** — Root cause of shape/entry/IL drift. The position tracker (`/.lfj-position-tracker.json`) is the SOURCE OF TRUTH for shape, entry price, and range. When <the user> rebalances manually on LFJ, the tracker MUST be updated immediately. If it says "curve" but <the user> moved to "bid-ask", every downstream component (monitor, dashboard, rainbow zone) gets wrong data. Cron jobs read from tracker, not just on-chain reader. See `references/position-tracker-drift-incident.md` for the Jun 28 incident where stale tracker caused wrong shape, entry price ($6.13 vs actual $6.23), and IL reporting (+2.71% vs +1.06% actual).
+- **Rainbow data dual-path write** — The dashboard HTML reads from `ProtoJay4789.github.io/DeFi/rainbow/yield-rainbow-data.json` (relative path in the HTML). If the consolidated monitor only writes to the scripts directory, the dashboard shows stale data. Always write to BOTH `RAINBOW_OUTPUT_PATH` (scripts) and `RAINBOW_DASHBOARD_PATH` (GitHub Pages). This caused "nothing has changed" feedback from <the user> on Jun 25.
 - **Hub sync must include rainbow data** — The nightly hub sync (`hub-sync-nightly.py`) does `git add DeFi/defi-data.json`. If it doesn't also add `DeFi/rainbow/yield-rainbow-data.json`, the rainbow data is written locally but never pushed to GitHub Pages. The `git add` command must include both files.
 - **Quiet hours must not kill dashboard sync** — The old `defi-lp-consolidated.py` did `sys.exit(0)` during quiet hours (23:00–06:00 ET), which killed the entire script including any dashboard data writes. The fix: set `quiet_mode = True` instead, suppress only the Telegram report, but still run the rainbow data write. Dashboard must stay fresh 24/7 regardless of quiet hours.
 - **Bid-ask imbalance false positive** — The monitor flags "96% USDC = IMBALANCED" but for bid-ask shapes, heavy USDC at the upper range is CORRECT (you've been selling rips). The monitor now reads shape from AAE config and suppresses the alert for bid-ask/spot. If someone re-enables the old check, bid-ask will false-alarm again.
-- **Jordan expects screenshots to match reports** — When Jordan sends LFJ screenshots, the pipeline data MUST match. If the monitor says $0.42/day but LFJ shows $0.84/day, that's a sync gap. Always cross-check against LFJ data before reporting.
+- **<the user> expects screenshots to match reports** — When <the user> sends LFJ screenshots, the pipeline data MUST match. If the monitor says $0.42/day but LFJ shows $0.84/day, that's a sync gap. Always cross-check against LFJ data before reporting.
 - **Automated shape detector overwrites manual fixes** — The `lp-shape-detector.py` script analyzes on-chain bin distribution and classifies shape, then writes to `defi-data.json`. This can overwrite manual config updates if it detects the wrong shape. If you manually fix the dashboard shape to "bid-ask" but the detector classifies it as "curve" (incorrectly), it will revert your changes on next run. **Fix: Implement config-first architecture — auto-detection only if config says "unknown" or "curve".** See `references/config-first-architecture-pattern.md` for the implementation pattern and `references/automated-script-overwrite-incident.md` for the Jun 30, 2026 incident where 18 dashboard-writing scripts caused data reversion.
 - **Cron script location mismatch** — There are TWO versions of the monitor script: `${VAULT_DIR}/Strategies/scripts/defi-lp-consolidated.py` (vault) and `${PROFILE_DIR}/scripts/defi-lp-consolidated.py` (profile). The cron job runs from the **profile path**. If you fix the vault version but not the profile version, the cron still uses the broken code. **Always edit both files or the fix won't take effect.**
 - **Multi-copy defi-data.json sync** — There are 9 copies of `defi-data.json` across repos, vault, and portfolio directories. When fixing fee data or milestones, grep for all copies: `grep -r 'dailyFees' /root/*/DeFi/defi-data.json ${VAULT_DIR}/DeFi/defi-data.json` then `cp` from the canonical copy (the GitHub Pages repo) to all others. The repos copy at `/root/repos/ProtoJay4789.github.io/DeFi/defi-data.json` is the most commonly stale one because it's a mirror not synced by normal workflows.

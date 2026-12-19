@@ -42,7 +42,7 @@ Detail: `gentech-wallet-management` → WALLET STATUS.
 - ❌ **catbox.moe uploads** → `file_download_error` even though the URL returns 200 locally. FAL cannot reach that host.
 - ❌ **tmpfiles.org direct URLs** → `image_load_error`. The direct URL serves an HTML viewer page (200 text/html), not raw bytes; the `/dl/` variant 302s back to the same HTML. FAL downloaded HTML and couldn't decode it.
 - ✅ **VPS public nginx root** → `https://demo.gentechlabs.net/refs/<file>.jpg` (root `/var/www/gentechlabs`, site `demo.gentechlabs.net`). Verified working.
-- ✅ **VPS nginx root under `vanito.gentechlabs.net/characters/`** → `https://vanito.gentechlabs.net/characters/<file>.png` (same `/var/www/gentechlabs/characters/` web root). Also verified working for both `image_url` edits and `reference_image_urls` (Aug 4, 2026). Any path under the `/var/www/gentechlabs` nginx root that returns `image/png` / `image/jpeg` content type works — the specific subdomain/hostname is not restrictive.
+- ✅ **VPS nginx root under `<family-member>.gentechlabs.net/characters/`** → `https://<family-member>.gentechlabs.net/characters/<file>.png` (same `/var/www/gentechlabs/characters/` web root). Also verified working for both `image_url` edits and `reference_image_urls` (Aug 4, 2026). Any path under the `/var/www/gentechlabs` nginx root that returns `image/png` / `image/jpeg` content type works — the specific subdomain/hostname is not restrictive.
 - ✅ **VPS python http.server fallback** → `http://<vps-public-ip>:<fresh-high-port>/<file>.jpg` served from `image_cache/`. Verified working 2026-08-02 when the nginx root wasn't used. Raw bytes with correct `image/jpeg` content type — FAL accepts it.
 - ⚠️ **0x0.st** → uploads were disabled as of 2026-08-02 ("AI botnet spam" notice). Don't plan on it.
 
@@ -94,16 +94,16 @@ When the user sends a real photo and wants a multi-view character sheet from it 
 3. **Build a multi-view sheet prompt** — three orthographic views (front / profile / back) side by side + a weapon/prop detail inset. Repeat the exact features from step 1 in the prompt.
 4. **vision_verify BEFORE showing** — compare the generated face against the source photo specifically for the drift below. Iterate silently until it matches.
 
-## Established Characters (HIKARI / KAGE / Vanito cast) — use the character sheet FIRST
+## Established Characters (HIKARI / KAGE / <family-member> cast) — use the character sheet FIRST
 
-When the user asks to edit art to feature an established character (HIKARI, KAGE, Muffin, etc.), do NOT describe the character from memory — pull the canonical reference first. Vanito corrected this (Aug 6 2026): "Make sure to use our character sheet we have Hikari." The first pass came out as a generic rocker because I described her from memory instead of the sheet.
+When the user asks to edit art to feature an established character (HIKARI, KAGE, Muffin, etc.), do NOT describe the character from memory — pull the canonical reference first. <family-member> corrected this (Aug 6 2026): "Make sure to use our character sheet we have Hikari." The first pass came out as a generic rocker because I described her from memory instead of the sheet.
 
 **Proven workflow:**
 1. **Read the character sheet + visual bible** in the repo:
    - `(GitHub repo, not on this host: gentechlabs.github.io/)09-Green Room/HIKARI Character Sheet.md`
    - `(GitHub repo, not on this host: gentechlabs.github.io/)09-Green Room/HIKARI Complete Visual Bible.md`
-   - (KAGE: `${VAULT_DIR}/music/vanito/kage-character-sheet.png`)
-   The visual bible lists LOCKED reference image URLs hosted at `https://vanito.gentechlabs.net/characters/<file>.png` (e.g. `hikari-sakura-outfit-sheet.png`, `hikari-hairstyle-reference.png`).
+   - (KAGE: `${VAULT_DIR}/music/<family-member>/kage-character-sheet.png`)
+   The visual bible lists LOCKED reference image URLs hosted at `https://<family-member>.gentechlabs.net/characters/<file>.png` (e.g. `hikari-sakura-outfit-sheet.png`, `hikari-hairstyle-reference.png`).
 2. **Pass the locked reference URLs as `reference_image_urls`** AND restate the exact canonical appearance in the prompt text (hair length/color/tips, bangs, outfit, accessories). The model reinterprets references — it does not copy them, so the prompt must carry the full detail.
 3. **Confirm the outfit variant** — HIKARI has TWO canonical looks:
    - **Casual:** black cotton tee with white 桜 kanji, rolled sleeves, dark blue ripped skinny jeans, barefoot/sneakers.
@@ -115,7 +115,7 @@ When the user asks to edit art to feature an established character (HIKARI, KAGE
 
 ## BlockRun is the DEFAULT media lane (standing rule) — image AND video
 
-**Jordan, standing: "BlockRun is our default for media generation."** Reach for it first, not as a
+**<the user>, standing: "BlockRun is our default for media generation."** Reach for it first, not as a
 fallback after FAL/Nous fails. The old framing here — *"preferred when the Nous gateway doesn't proxy
 it"* — is superseded: it made the default conditional on another lane's failure.
 
@@ -157,7 +157,7 @@ session toolset: It provides GPT Image 2 (and other models) paid via USDC on Bas
 1. **Standalone `.mjs` script — PREFERRED (verified working Aug 7 2026).** Import `ImageClient, getOrCreateWallet` from `/opt/data/tools/blockrun/node_modules/@blockrun/llm/dist/index.js`, then `client.edit(prompt, sheetUri, { model:'openai/gpt-image-2', size:'1024x1024' })`. No MCP handshake, no toolset dependency — just `cd /opt/data/tools/blockrun && node job.mjs`. Copy the ready-to-edit template from `templates/blockrun-gpt-image2-edit.mjs`.
 2. Via the MCP protocol with a node spawn + JSON-RPC (see `references/blockrun-image-mcp.md`).
 
-**User preference (Aug 7 2026): GPT Image 2 > FAL/FLUX Klein 9B for CHARACTER-CONSISTENT art.** When the user asks for character art (KAGE/HIKARI/Vanito cast) and wants GPT Image 2 quality, use the BlockRun path proactively — don't burn FAL generations on character work. GPT Image 2 edits the character sheet into the scene so hair/face/accessories stay locked, and it reliably honors **Dutch angle** and **low camera** phrasing that the FAL/FLUX Klein 9B backend misses (it defaults to straight-on).
+**User preference (Aug 7 2026): GPT Image 2 > FAL/FLUX Klein 9B for CHARACTER-CONSISTENT art.** When the user asks for character art (KAGE/HIKARI/<family-member> cast) and wants GPT Image 2 quality, use the BlockRun path proactively — don't burn FAL generations on character work. GPT Image 2 edits the character sheet into the scene so hair/face/accessories stay locked, and it reliably honors **Dutch angle** and **low camera** phrasing that the FAL/FLUX Klein 9B backend misses (it defaults to straight-on).
 
 **BlockRun quirks (Aug 7 2026):**
 - `client.getBalance()` is broken (`not a function`) in the installed build. Read the on-chain USDC balance directly instead — see `scripts/blockrun-balance.mjs`.
@@ -290,7 +290,7 @@ Note: `hermes config set` warns "'image_gen.model' is not a recognized config ke
 **Set expectations honestly:** if the active model is Klein 9B, tell the user up front that the scene WILL shift on every pass and a pixel-identical result is not achievable with that model — then offer gpt-image-2 (via FAL key) or Forge compositing as the path that actually delivers "keep the original, swap the subject."
 
 ## Pitfall: AI sharpens faces into "Hollywood" (user-corrected Aug 4 2026)
-Reference-based generation defaults to a **chiseled, angular jaw** even when the subject has a soft, round, full-cheeked face. Vanito corrected this on Lightning: "make sure the face looks the same" — the first sheet came out too sharp-jawed. Fix by doing BOTH:
+Reference-based generation defaults to a **chiseled, angular jaw** even when the subject has a soft, round, full-cheeked face. <family-member> corrected this on Lightning: "make sure the face looks the same" — the first sheet came out too sharp-jawed. Fix by doing BOTH:
 - In the prompt, state the structure to MATCH: "ROUND, FULL-CHEEKED, soft jawline blending into a thick neck. DO NOT make him chiseled, angular, or sharp-jawed." Name the build (burly/heavy-set).
 - Always run a vision pass comparing the sheet's face to the source photo and regenerate if the jaw got sharpened.
 

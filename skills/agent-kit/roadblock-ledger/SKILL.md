@@ -14,7 +14,7 @@ metadata:
 
 # Roadblock ledger — gaps that compound instead of evaporating
 
-**Jordan's frame, and it governs the tone of every entry: *"I don't look at this as a time to beat ourselves
+**<the user>'s frame, and it governs the tone of every entry: *"I don't look at this as a time to beat ourselves
 up. I look at this as always as a time to learn"* — and *"we also should be writing down the roadblocks that
 we run into so that we could add them to the list of things we've run into."***
 

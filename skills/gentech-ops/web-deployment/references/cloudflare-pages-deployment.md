@@ -121,7 +121,7 @@ the apex landing page had **no source on disk** — one stale deployment was the
 Attaching the custom domain and deploying successfully does **not** mean the name reaches Pages. **If the
 name already holds an `A` record pointing at the VPS origin, that record keeps answering** — the hostname
 resolves, looks configured, and serves the *origin's* 404 while the Pages project behind it is perfectly
-healthy. Measured: `hub.gentechlabs.net` held `A → 2.24.195.196` (proxied) and served the same byte-identical
+healthy. Measured: `hub.gentechlabs.net` held `A → <your-host>` (proxied) and served the same byte-identical
 404 as the rest of the hollow-hostname set, while a freshly-deployed `gentech-hub.pages.dev` was serving the
 real hub the whole time.
 

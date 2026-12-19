@@ -474,7 +474,7 @@ the metered fallback on one model, and `18×` to the metered fallback on a diffe
 models, three bills.** Symptoms: inconsistent auxiliary output quality, and a fallback rail draining with
 nothing visibly scheduled against it. **Pin all nine; never rely on auto-detect being stable.**
 
-**🚨 CRITICAL: `auto` can silently drain Nous Portal subscription credits.** When `auxiliary.*.provider: auto` is set and a Nous Portal OAuth provider is configured, auxiliary services route through Nous for every call — consuming subscription credits without any visible indicator. This was the root cause of Jordan's Nous subscription slowly draining: 9 auxiliary services (vision, web_extract, compression, skills_hub, approval, mcp, triage_specifier, curator, session_search) were all on `auto`, silently routing every auxiliary operation through Nous.
+**🚨 CRITICAL: `auto` can silently drain Nous Portal subscription credits.** When `auxiliary.*.provider: auto` is set and a Nous Portal OAuth provider is configured, auxiliary services route through Nous for every call — consuming subscription credits without any visible indicator. This was the root cause of <the user>'s Nous subscription slowly draining: 9 auxiliary services (vision, web_extract, compression, skills_hub, approval, mcp, triage_specifier, curator, session_search) were all on `auto`, silently routing every auxiliary operation through Nous.
 
 **Fix:** Pin every auxiliary service explicitly (batch command — verified Jul 15, 2026):
 ```bash
@@ -711,7 +711,7 @@ print(data["choices"][0]["message"]["content"])
 **Fix**: Switch providers. Do NOT waste time re-extracting frames or retrying with different image paths — the 404 is provider-side.
 **Working vision providers (verified GenTech)**:
 
-- `nous` + `google/gemini-3.6-flash` — **GENTECH DEFAULT (per Jordan).** Use Nous Portal for ALL auxiliary operations. The Hermes vision tool routes through Nous Portal's internal proxy. Do NOT switch away from Nous unless the user explicitly asks. Models that work on Nous Portal for vision: `google/gemini-3.6-flash` (best), `google/gemini-3.5-flash`, `google/gemini-3-pro-image`, `moonshotai/kimi-k3`, `qwen/qwen3.7-plus`, `qwen/qwen3.7-max`, `anthropic/claude-sonnet-4-20250514` (proven Aug 2026).
+- `nous` + `google/gemini-3.6-flash` — **GENTECH DEFAULT (per <the user>).** Use Nous Portal for ALL auxiliary operations. The Hermes vision tool routes through Nous Portal's internal proxy. Do NOT switch away from Nous unless the user explicitly asks. Models that work on Nous Portal for vision: `google/gemini-3.6-flash` (best), `google/gemini-3.5-flash`, `google/gemini-3-pro-image`, `moonshotai/kimi-k3`, `qwen/qwen3.7-plus`, `qwen/qwen3.7-max`, `anthropic/claude-sonnet-4-20250514` (proven Aug 2026).
 - `opencode-go` + `kimi-k3` — Kimi K3 has native vision, 1M context, strong reasoning. Fallback if Nous Portal has issues.
 - `gemini` + `gemini-2.5-flash` — Direct Google Gemini API. Needs `GOOGLE_API_KEY` in `.env`. Set `auxiliary.vision.base_url: https://generativelanguage.googleapis.com/v1beta/models`. Model `gemini-2.0-flash` is NOT supported — use `gemini-2.5-flash`.
 - `opencode-go` + `gpt-4o` — if available on that provider.

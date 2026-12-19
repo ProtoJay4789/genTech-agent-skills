@@ -23,7 +23,7 @@ The Digital Asset Market Clarity Act (CLARITY Act) ends the SEC vs CFTC turf war
 
 If the US stalls, capital flows to Tokyo, London, Dubai. Institutions are already plugged in — they just need compliance sign-off.
 
-## Jordan's Thesis
+## <the user>'s Thesis
 
 > "I truly think that even if we don't pass our Clarity Act, the bottom is between 58 to 60K right now, unless something else brings us entirely down."
 

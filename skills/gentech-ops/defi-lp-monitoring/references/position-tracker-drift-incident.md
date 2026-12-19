@@ -10,7 +10,7 @@ User noticed: "Wrong liquidity shape, entry price, and Impermanent loss. Are you
 
 ## Root Cause
 
-Position tracker (`.lfj-position-tracker.json`) was never updated after Jordan's rebalance to curve. The cron job reads from tracker FIRST before falling back to on-chain data, so it used stale values.
+Position tracker (`.lfj-position-tracker.json`) was never updated after <the user>'s rebalance to curve. The cron job reads from tracker FIRST before falling back to on-chain data, so it used stale values.
 
 ## Reproduction Recipe
 
@@ -66,7 +66,7 @@ ${PROFILE_DIR}/scripts/.lfj-position-tracker.json
 
 ## Prevention
 
-**After ANY Jordan rebalance:**
+**After ANY <the user> rebalance:**
 
 1. **Detect rebalance** — Watch for user saying "I rebalanced to X" or similar
 2. **Run on-chain reader** with appropriate shape flag:
@@ -80,7 +80,7 @@ node reader.mjs --wallet <address> --shape <curve|bid-ask|spot>
 ## Cron Job Data Flow
 
 ```
-Jordan rebalances on LFJ UI
+<the user> rebalances on LFJ UI
     ↓
 1. .lfj-position-tracker.json  ← SOURCE OF TRUTH (MUST UPDATE)
     ↓

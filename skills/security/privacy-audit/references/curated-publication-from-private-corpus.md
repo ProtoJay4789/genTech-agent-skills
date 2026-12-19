@@ -100,7 +100,7 @@ A second script scans the *built output* for things a pattern cannot settle, and
 
 ```python
 NEEDS_A_PERSON = [
-    r'\b(myia|dadrian|vanito|venito|wife|husband|son|daughter|mom|dad)\b',
+    r'\b(myia|<collaborator>|<family-member>|venito|wife|husband|son|daughter|mom|dad)\b',
     r'\b(birthday|anniversary|home address|cincinnati|ohio)\b',
     r'\b(employer|recruiter|severance|offer letter)\b',
     r'(NEVER|never) (call|fund|send|publish)',   # standing rules written ABOUT a person

@@ -79,13 +79,13 @@ When encountering bot detection challenges:
 ### 7. Information Synthesis
 Combine information from multiple sources to build a comprehensive picture.
 
-### 8. Authenticated / agent-gated pages — remote CDP attach to Jordan's browser
-When a page needs Jordan's LOGIN (not just a fetch): attach Gentech's browser stack to a Brave instance on his PC (`gentechhq`, tailnet <mesh-ip>) over Chrome DevTools Protocol, and drive it with his sessions.
+### 8. Authenticated / agent-gated pages — remote CDP attach to <the user>'s browser
+When a page needs <the user>'s LOGIN (not just a fetch): attach Gentech's browser stack to a Brave instance on his PC (`gentechhq`, tailnet <mesh-ip>) over Chrome DevTools Protocol, and drive it with his sessions.
 
 - **One-time on his PC:** dedicated-profile Brave `--remote-debugging-port=9222 --user-data-dir="C:\gentech-brave-profile" --no-first-run` + `tailscale serve --bg --tcp=9222 tcp://127.0.0.1:9222` (tailnet-only; default-profile CDP is blocked since Chromium M136).
 - **Gentech attach:** `BU_CDP_URL=http://<mesh-ip>:9222` env into `ensure_daemon()` — harness-native, verified in `browser_harness/daemon.py`. Pre-flight: `curl http://<mesh-ip>:9222/json/version`.
-- **Full procedure + fallbacks + security rules:** vault `00-HQ/brave-cdp-bridge-setup.md`. Status Sep 3 2026: path verified, end-to-end attach not yet live-tested (Jordan hasn't run his side).
-- **Use for:** DoraHacks forms, Discord faucets, AKINDO access forms — anything Jordan currently does the 2-minute human step for. Automation profile = build tasks only, never banking/personal email.
+- **Full procedure + fallbacks + security rules:** vault `00-HQ/brave-cdp-bridge-setup.md`. Status Sep 3 2026: path verified, end-to-end attach not yet live-tested (<the user> hasn't run his side).
+- **Use for:** DoraHacks forms, Discord faucets, AKINDO access forms — anything <the user> currently does the 2-minute human step for. Automation profile = build tasks only, never banking/personal email.
 
 **Technique**:
 - Cross-reference information from official blogs, documentation, and third-party sources
@@ -97,7 +97,7 @@ When a page needs Jordan's LOGIN (not just a fetch): attach Gentech's browser st
 - **Don't give up** when encountering access restrictions - try alternative approaches
 - **Do verify information** from multiple sources when possible
 - **Do document your methodology** so it can be replicated in future sessions
-- **Search engines may universally block from server IPs** — Google, Bing, and DuckDuckGo all serve CAPTCHAs from certain server IPs (confirmed May 2026). If all three block, stop retrying and fall back to: (1) vault-tracked URLs, (2) direct URL guessing from known patterns, (3) `curl -sL` for status codes and raw HTML, (4) ask Jordan to search manually.
+- **Search engines may universally block from server IPs** — Google, Bing, and DuckDuckGo all serve CAPTCHAs from certain server IPs (confirmed May 2026). If all three block, stop retrying and fall back to: (1) vault-tracked URLs, (2) direct URL guessing from known patterns, (3) `curl -sL` for status codes and raw HTML, (4) ask <the user> to search manually.
 - **Low-res screenshot? Don't ask for a re-screenshot — recover the live page.** vision_analyze on compressed Telegram screenshots often can't read fine print (table cells, dates, criteria weights, prize splits). Instead: extract the exact hero title from what IS legible → `web_search` that exact title → `web_extract` the live page. Platform pages (AKINDO, Devpost, Luma) extract fine — only DoraHacks blocks. Proven Sep 3 2026: recovered every illegible detail of the SoSoValue×AKINDO buildathon (timeline, judging criteria, submission counts, prize network) with zero asks. Re-screenshot request = last resort.
 
 ## Tools Used

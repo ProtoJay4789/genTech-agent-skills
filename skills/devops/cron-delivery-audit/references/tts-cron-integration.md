@@ -24,13 +24,13 @@ Writing about voice in the prompt is NOT enough — the agent must have an expli
 IMPORTANT: You MUST use the text_to_speech() tool to generate voice audio.
 
 Voice script:
-"Jordan, your game intelligence report is ready. [Summary]..."
+"<the user>, your game intelligence report is ready. [Summary]..."
 
 Call text_to_speech() like this:
 ```
 text_to_speech(
-  text="Jordan, your game intelligence report is ready...",
-  output_path="${PROFILE_DIR}/audio_cache/jordan-game-intel.mp3"
+  text="<the user>, your game intelligence report is ready...",
+  output_path="${PROFILE_DIR}/audio_cache/<the user>-game-intel.mp3"
 )
 ```
 ```
@@ -38,7 +38,7 @@ text_to_speech(
 ### Incorrect Example (fails silently):
 
 ```markdown
-Voice script: "Jordan, your game intelligence report is ready. [Summary]..."
+Voice script: "<the user>, your game intelligence report is ready. [Summary]..."
 
 The voice will be delivered as audio.
 ```
@@ -50,7 +50,7 @@ This fails because the agent is never told to CALL the tool.
 When `text_to_speech()` is called successfully, the agent's final response will include:
 
 ```
-MEDIA:${PROFILE_DIR}/audio_cache/jordan-game-intel.mp3
+MEDIA:${PROFILE_DIR}/audio_cache/<the user>-game-intel.mp3
 ```
 
 Hermes automatically converts this to a native voice bubble in Telegram.
@@ -60,7 +60,7 @@ Hermes automatically converts this to a native voice bubble in Telegram.
 **System-level TTS config:**
 ```bash
 hermes config set tts_provider elevenlabs
-hermes config set tts_voice Vanito
+hermes config set tts_voice <family-member>
 ```
 
 **Profile-specific .env:**
@@ -101,8 +101,8 @@ IMPORTANT: You MUST use the text_to_speech() tool to generate voice audio.
 Call text_to_speech() like this:
 ```
 text_to_speech(
-  text="Jordan, your game intelligence report is ready...",
-  output_path="${PROFILE_DIR}/audio_cache/jordan-game-intel.mp3"
+  text="<the user>, your game intelligence report is ready...",
+  output_path="${PROFILE_DIR}/audio_cache/<the user>-game-intel.mp3"
 )
 ```
 

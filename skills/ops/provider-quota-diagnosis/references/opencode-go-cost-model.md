@@ -40,7 +40,7 @@ be queued into off-peak windows.
 - Free models remain usable after the Go limit (doesn't hard-block).
 - Optionally enable **"Use balance"** in the console → falls back to Zen credits after
   the Go limit instead of blocking.
-- Tracking: https://opencode.ai/auth (Jordan's console).
+- Tracking: https://opencode.ai/auth (<the user>'s console).
 
 ## Value vs alternatives (the pivot that made this worth it)
 - $10/mo OpenCode Go = ~$60 usable output (6×), includes **our exact stack**:

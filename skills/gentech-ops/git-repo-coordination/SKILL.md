@@ -101,7 +101,7 @@ git log --oneline --since="2 weeks ago" | head -20
 **Conflict signatures:**
 ```
 2026-07-05 15:24:35 - Sync POE2 builds (9 files)
-2026-07-05 15:24:27 - feat: update Jordan's Monk character
+2026-07-05 15:24:27 - feat: update <the user>'s Monk character
           ↑ TWO COMMITS WITHIN 8 SECONDS → RACE CONDITION
 ```
 
@@ -122,7 +122,7 @@ cronjob action=update job_id=ce23c5df747b schedule="15 12 * * *"
 # Example: POE2 Build Health was colliding at 09:00
 cronjob action=update job_id=02461aa0a77b schedule="15 9 * * *"
 
-# Example: Vanito Music Sync needed 15-min offset
+# Example: <family-member> Music Sync needed 15-min offset
 cronjob action=update job_id=f3e90d867b9c schedule="15 */6 * * *"
 ```
 
@@ -425,7 +425,7 @@ This stashes, rebases, and reapplies automatically — no manual stash/pop, no "
 
 **Cause:** The change-detection hash function uses raw input field values which may be empty/missing, while the write/normalization step fills in defaults for those same fields. Every run compares raw (no defaults) vs normalized (with defaults) — they always differ.
 
-**Example from vanito-music-sync.py (Jul 8, 2026):**
+**Example from <family-member>-music-sync.py (Jul 8, 2026):**
 
 Hub data songs had `{title, style, added}` — no `duration` or `genre` fields. The hash computed:
 ```python
@@ -1226,9 +1226,9 @@ python3 ${PROFILE_DIR}/scripts/gaming-hub-sync.py
 # Test hub nightly sync
 python3 ${PROFILE_DIR}/scripts/hub-sync-nightly.py
 
-# Test vanito music sync
+# Test <family-member> music sync
 cd /root/my-music
-python3 vanito-music-sync.py
+python3 <family-member>-music-sync.py
 ```
 
 **Expected output:** Success messages, no hangs, lock file cleaned up.
@@ -1283,12 +1283,12 @@ git log --oneline --since="1 week ago" --format="%H %ad %s" --date=iso | grep -E
 - Found 5 cron jobs writing concurrently
 - 12:00 UTC collision zone (Portfolio Health + Gaming Hub Sync)
 - Implemented file locking, schedule offsets, retry logic
-- Testing: gaming-hub-sync.py ✅, hub-sync-nightly.py ✅, vanito-music-sync.py ⚠️ (hangs)
+- Testing: gaming-hub-sync.py ✅, hub-sync-nightly.py ✅, <family-member>-music-sync.py ⚠️ (hangs)
 
 **Key learning:** 15-minute schedule offsets + atomic file locking = 70% conflict reduction.
 
 **July 8, 2026 — Cron job (second session):**
-- Vanito music sync (vanito-music-sync.py) produced ZERO output and timed out twice
+- <family-member> music sync (<family-member>-music-sync.py) produced ZERO output and timed out twice
 - Root cause (part 1): Python stdout buffering hid where the script hung — `print()` output was block-buffered and lost on timeout. Even though the script printed progress, nothing appeared in the terminal output because no flush happened before the timeout killed the process.
 - Root cause (part 2): Hash-based change detection false positives — the hash used `song.get('duration', '')` and `song.get('genre', '')` (empty defaults for missing fields) while the normalization step wrote `'0:00'` and `'Unknown'`. Every run detected 2 "changes" even though output was identical. Fix: align hash defaults with normalization defaults.
 - **Outcome:** Pitfall 5 expanded with buffering guidance. Pitfall 7 added for hash mismatch pattern.

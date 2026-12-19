@@ -4,7 +4,7 @@
 - **33 clips**, 2:49 runtime, 960×960, 24fps
 - **Total cost**: ~$45 (keyframes + Seedance 2.0 animations)
 - **Wallet start**: $55.68 → **end**: $7.46
-- **Final film**: https://vanito.gentechlabs.net/videos/sakura-final-v2.mp4
+- **Final film**: https://<family-member>.gentechlabs.net/videos/sakura-final-v2.mp4
 
 ## What Changed from Previous Version
 - **Bangs-over-eye method** replaced scenery blend and Virtual Portrait
@@ -20,13 +20,13 @@
 | Bangs-over-eye (face visible) | 3 | ✅ 100% |
 | Behind-angle (no face) | 10+ | ✅ 100% |
 | Scenery blend 50% | 2 | ❌ ~80% |
-| Virtual Portrait | 1 | ❌ Vanito rejected |
+| Virtual Portrait | 1 | ❌ <family-member> rejected |
 
 ## Key Lessons
 1. **Bangs-over-eye is the only method needed** — 100% pass rate, no artifacts, no face shift
 2. **Muffin's description must be copy-pasted verbatim** into every prompt to prevent drift
 3. **Behind-angle shots** are the safest for establishing scenes
-4. **Scenery blend** is unreliable — don't use unless Vanito asks
+4. **Scenery blend** is unreliable — don't use unless <family-member> asks
 5. **Virtual Portrait** changes character appearance — don't suggest
 6. **Wallet management**: ~$1.60 per 5s clip, ~$2.55 per 8s clip, ~$4.46 per 14s clip
 7. **SCP download issue**: BlockRun URLs timeout on batch curl with `&` in URL. Download one at a time with `--connect-timeout 30 --max-time 180` for large files

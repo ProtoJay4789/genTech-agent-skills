@@ -1,6 +1,6 @@
 ---
 name: borrow-the-mechanism
-description: Jordan's preferred analytical frame for evaluating reference repos/links he shares — extract the mechanism, map against our stack, verify it runs, and reject the tool while adopting the idea. "Eat the meat, spit out the bones."
+description: <the user>'s preferred analytical frame for evaluating reference repos/links he shares — extract the mechanism, map against our stack, verify it runs, and reject the tool while adopting the idea. "Eat the meat, spit out the bones."
 version: 1.0.0
 author: Gentech
 license: MIT
@@ -9,7 +9,7 @@ tags: [research, evaluation, github, reference-repo, mechanism-analysis, a2a]
 
 # Borrow-the-Mechanism Analysis
 
-Jordan's preferred frame for any reference repo/link he shares: **do NOT adopt the tool wholesale — extract the mechanism(s) that benefit us, wire them into our own stack, and reject the rest.** He stated it plainly (Aug 3, 2026) and it recurred across three links the same session (LoopX, awesome-llm-apps, kroger-mcp). He endorsed it explicitly: *"we can take different philosophies that benefit us and add them to the stack even if small."*
+<the user>'s preferred frame for any reference repo/link he shares: **do NOT adopt the tool wholesale — extract the mechanism(s) that benefit us, wire them into our own stack, and reject the rest.** He stated it plainly (Aug 3, 2026) and it recurred across three links the same session (LoopX, awesome-llm-apps, kroger-mcp). He endorsed it explicitly: *"we can take different philosophies that benefit us and add them to the stack even if small."*
 
 End every evaluation with a clear "borrow vs spit out" verdict — not a generic thumbs-up/down.
 
@@ -162,10 +162,10 @@ reader). An un-triaged absence list becomes permanent guilt.
 - **Empty allow-list must mean DENY, never ALLOW.** Caught a real security bug in awesome-llm-apps' trust layer: an empty `allowed_actions` set originally read as "all allowed" (least-privilege hole). In ANY delegation/permission logic we build, an empty allow-list must deny.
 - **Borrowing a mechanism ≠ adopting the dependency.** Often the right move is porting a ~200-line core into our own design (LoopX state kernel, trust-layer core), not installing their tool. Keeps us independent and avoids building around corporate-owned or churn-heavy projects.
 - **Verify the tool actually solves the problem before recommending a key/cost.** e.g. kroger-mcp still needed a Kroger API key — it wrapped the blocker, didn't remove it. Don't oversell a repo with an external credential gate the user can't pass.
-- **Re-anchor on the real problem.** When Jordan clarifies the true goal (e.g. "the Cookbook is about substitutions, not grocery prices"), re-evaluate against the real problem, not the initial framing.
+- **Re-anchor on the real problem.** When <the user> clarifies the true goal (e.g. "the Cookbook is about substitutions, not grocery prices"), re-evaluate against the real problem, not the initial framing.
 - **When you correct your own finding, say so in the report — and update the skill, not just the log.** A wrong suspicion (e.g. "their CI is red") that you later disprove should be **withdrawn publicly** and the corrected conclusion stated. Do not leave the wrong claim in the transcript for the next agent to read as fact.
 
-## Output shape Jordan expects
+## Output shape <the user> expects
 Lead with the verdict, not the architecture explainer:
 ```
 **{Project}** — {stars/license/stack}

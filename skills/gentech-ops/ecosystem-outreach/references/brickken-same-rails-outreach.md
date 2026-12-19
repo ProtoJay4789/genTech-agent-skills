@@ -1,7 +1,7 @@
 # Infra-to-Infra Partnership: "Same Rails, Different Layer" (Brickken, Aug 4 2026)
 
 ## Context
-Jordan shared an RWA market recap post that named Brickken (tokenization infrastructure).
+<the user> shared an RWA market recap post that named Brickken (tokenization infrastructure).
 Past research (June 9) had already established Brickken is NOT a competitor — they issue/
 tokenize assets; Gentech moves the money (x402 rail + ERC-8004 identity). Same primitives,
 different layer.
@@ -37,21 +37,21 @@ This is the strongest infra-to-infra framing — not "we're complementary in the
 **One-line pitch:** "Brickken tokenizes the asset. Gentech moves the money on it — we're
 already on the same identity + payment rails."
 
-## Three-in-one outreach strategy (Jordan's directive)
+## Three-in-one outreach strategy (<the user>'s directive)
 Run three angles CONCURRENTLY, each de-risking the others. This is better than a single
 channel because it covers decision-makers at every level of the org:
 
 1. **X DM** (@Brickken) — short, direct, points to live stack + shared rails. Sent by
-   Jordan from his own handle.
+   <the user> from his own handle.
 2. **Partner application** — Certified Partner Program
    (landing.brickken.com/webinar-brickken-certified-partner-program) — the formal door:
-   badge, warm intros, dedicated account manager. Driven by Jordan.
+   badge, warm intros, dedicated account manager. Driven by <the user>.
 3. **Cold email** — full pitch to `sales@brickken.com` (primary) cc `tech@brickken.com`
    (integration/tech angle). Covers reference deployment + payment-gateway integration +
    standards handshake.
 
 **Why DM goes through the human:** xurl OAuth is not authenticated on the VPS and must
-never be set up with secrets in an agent session. The DM is Jordan's channel; the agent
+never be set up with secrets in an agent session. The DM is <the user>'s channel; the agent
 preps the email + prospect file.
 
 ## Contact map (Brickken-specific)
@@ -71,7 +71,7 @@ Full prospect (status, drafts, open actions) saved at
 - [ ] Name the layer separation explicitly: "you do X, we do Y, same rails"
 - [ ] Offer a concrete first integration (reference deployment / POC), not vague synergy
 - [ ] Find the standards overlap (their standard ↔ ours) as the technical anchor
-- [ ] Run 3 channels concurrently: DM (human) + formal partner app (Jordan) + email (agent)
+- [ ] Run 3 channels concurrently: DM (human) + formal partner app (<the user>) + email (agent)
 - [ ] Log in vault partnerships/ folder; add to marketplace-listings-registry.md once an
       integration or listing lands
 - [ ] Keep identity consistent (same agent name/handle/chain) across all 3 channels so

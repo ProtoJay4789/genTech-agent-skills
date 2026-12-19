@@ -12,14 +12,14 @@ hermes:
 # Fleet Consult — the fleet-wide discussion layer
 
 ## What this is (scope — do not overreach)
-This is **the modern form of the old "get everyone together in the Mess Hall" discussion** (Jordan, Sep 11 2026): *"now what I'm saying is we can have a fleet-wide discussion when we talk about entering a hackathon, or when we talk about making big decisions."*
+This is **the modern form of the old "get everyone together in the Mess Hall" discussion** (<the user>, Sep 11 2026): *"now what I'm saying is we can have a fleet-wide discussion when we talk about entering a hackathon, or when we talk about making big decisions."*
 
 **Nothing else changes.** Normal operation, the delegation layer (HQ routes specialist work via handoff mesh), the PA Suite's decision-support role, all crons, all lanes — all function exactly as they do today. This skill adds a *discussion format* for a specific class of moment. It is **not** a new operating model, not a replacement for HQ routing, and not a standing always-on loop.
 
-**The PA owns routine decision support** (are we too late, should we move on, deadline verdicts). This skill is for the moment **before** that — when Jordan asks for a deep dive, or a big decision is coming, and the answer genuinely benefits from every seat.
+**The PA owns routine decision support** (are we too late, should we move on, deadline verdicts). This skill is for the moment **before** that — when <the user> asks for a deep dive, or a big decision is coming, and the answer genuinely benefits from every seat.
 
 ## When to Use
-- Jordan asks for a **deep dive / deep discussion** on something.
+- <the user> asks for a **deep dive / deep discussion** on something.
 - A **big or hard-to-reverse** decision: entering a hackathon, a product/pricing call, an architecture choice, adopting/retiring a tool, a spend or capital decision.
 - A question where **disagreement is valuable** — where you'd rather learn you're wrong before acting.
 

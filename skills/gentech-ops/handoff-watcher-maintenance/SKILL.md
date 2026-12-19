@@ -7,7 +7,7 @@ version: "1.0.0"
 > # ⛔ RETIRED 2026-09-30 — DO NOT RE-CREATE
 >
 > All four Handoff Watcher jobs are **disabled** (gentech `058ecaad8ca3`, gentech-treasury
-> `066eb8c8024`, gizmo `577dce1eecdb`, pixel `dad3fbe6663a`). Jordan: *"yes good idea. it's in
+> `066eb8c8024`, gizmo `577dce1eecdb`, pixel `dad3fbe6663a`). <the user>: *"yes good idea. it's in
 > every group."* Full reasoning: `00-HQ/RETIRED-handoff-watcher-2026-09-30.md`.
 >
 > **Three structural defects, none fixable by tuning:**

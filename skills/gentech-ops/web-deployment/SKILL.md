@@ -13,7 +13,7 @@ trigger: "When shipping a new dashboard, demo page, or product hub that needs to
 ## Purpose
 Deploy new HTML pages, dashboards, and demo suites to the VPS, set up subdomains, and link everything from the portfolio site. One workflow for getting products live.
 
-## Site Routing Rule (Jordan-approved Aug 16, 2026) — THE canonical routing decision
+## Site Routing Rule (<the user>-approved Aug 16, 2026) — THE canonical routing decision
 
 There are THREE public surfaces. Route every piece of content to exactly ONE of them, like the other routing layers (model routing, etc.). Never let them drift into overlap.
 
@@ -121,12 +121,12 @@ curl -s -H "Authorization: Bearer $token" \
   actually being served; the DNS record alone does not.
 
 ### Step 1: Build the HTML Page — IN THE REPO, not the webroot
-Build in the canonical repo (`/root/repos/gentechlabs.github.io/{path}`), commit + push, then `cp` to `/var/www/gentechlabs/` and `chown www-data:www-data`. **Never create pages only in the webroot** — webroot-only pages are orphans: invisible to git, lost on VPS rebuild, and one careless `cp` from being clobbered. Proven failure Sep 4, 2026: vanito.html's 87KB dashboard was overwritten from a wrong-source file that shared the name, and the original was unrecoverable; the sweep then found 11 more orphan pages (demo, portfolio, jordan, concept*, hub-backup, hub-launcher). Legacy orphans being fixed in place must be codified into the repo in the same pass. Use the dark theme (bg: #0a0e17, text: #e2e8f0, accent: #60a5fa) to match the existing suite.
+Build in the canonical repo (`/root/repos/gentechlabs.github.io/{path}`), commit + push, then `cp` to `/var/www/gentechlabs/` and `chown www-data:www-data`. **Never create pages only in the webroot** — webroot-only pages are orphans: invisible to git, lost on VPS rebuild, and one careless `cp` from being clobbered. Proven failure Sep 4, 2026: <family-member>.html's 87KB dashboard was overwritten from a wrong-source file that shared the name, and the original was unrecoverable; the sweep then found 11 more orphan pages (demo, portfolio, <the user>, concept*, hub-backup, hub-launcher). Legacy orphans being fixed in place must be codified into the repo in the same pass. Use the dark theme (bg: #0a0e17, text: #e2e8f0, accent: #60a5fa) to match the existing suite.
 
 ### Step 2: Deploy to VPS
 ```bash
-scp /var/www/gentechlabs/{name}.html root@2.24.195.196:/var/www/gentechlabs/
-ssh root@2.24.195.196 "chown www-data:www-data /var/www/gentechlabs/{name}.html && chmod 644 /var/www/gentechlabs/{name}.html"
+scp /var/www/gentechlabs/{name}.html root@<your-host>:/var/www/gentechlabs/
+ssh root@<your-host> "chown www-data:www-data /var/www/gentechlabs/{name}.html && chmod 644 /var/www/gentechlabs/{name}.html"
 ```
 
 ### Step 3: Verify by CONTENT — a status code proves nothing on this domain
@@ -395,7 +395,7 @@ If the page deserves its own subdomain (e.g., `yield.gentechlabs.net`, `arb.gent
 
 Create nginx config on VPS:
 ```bash
-ssh root@2.24.195.196 "cat > /etc/nginx/sites-enabled/{subdomain} << 'EOF'
+ssh root@<your-host> "cat > /etc/nginx/sites-enabled/{subdomain} << 'EOF'
 server {
     listen 80;
     server_name {subdomain}.gentechlabs.net;
@@ -414,7 +414,7 @@ log in to cloudflare.com for this; do it and verify it:
 ```bash
 curl -s -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   "https://api.cloudflare.com/client/v4/zones/$ZONE/dns_records" \
-  --data '{"type":"A","name":"<sub>","content":"2.24.195.196","proxied":true,"ttl":1}'
+  --data '{"type":"A","name":"<sub>","content":"<your-host>","proxied":true,"ttl":1}'
 ```
 **Proxied (orange) vs DNS-only (grey) is not a preference — it depends on what answers.** A record for a
 **Cloudflare Pages** project **must be proxied** (Cloudflare has to terminate and route it). An A record to
@@ -465,7 +465,7 @@ work yourself rather than telling the user to log in.** *Reading succeeding says
 
 | Subdomain | Type | Value | Proxy Status |
 |-----------|------|-------|-------------|
-| `{subdomain}` *(nginx origin)* | A | `2.24.195.196` | either — grey for a demo page, orange for CF TLS/cache |
+| `{subdomain}` *(nginx origin)* | A | `<your-host>` | either — grey for a demo page, orange for CF TLS/cache |
 | `{subdomain}` *(**Pages** origin)* | **CNAME** | **`{project}.pages.dev`** | **orange (proxied) — mandatory** |
 
 **Pick the row that matches the ORIGIN you verified, not the one that looks simpler.** An A record to the VPS
@@ -501,13 +501,13 @@ before that status settles, so verify by content hash rather than waiting on it.
 ### Step 5: Link from Portfolio
 Add a nav link to the portfolio site:
 ```bash
-ssh root@2.24.195.196 "sed -i 's|<li><a href=\"#experience\">exp</a></li>|<li><a href=\"#experience\">exp</a></li>\n        <li><a href=\"https://{subdomain}.gentechlabs.net\">{label}</a></li>|' /var/www/portfolio/index.html"
+ssh root@<your-host> "sed -i 's|<li><a href=\"#experience\">exp</a></li>|<li><a href=\"#experience\">exp</a></li>\n        <li><a href=\"https://{subdomain}.gentechlabs.net\">{label}</a></li>|' /var/www/portfolio/index.html"
 ```
 
 Also add a project card in the `#projects` section with description, tech tags, and link. Use `sed` to insert directly after the `<div class="projects-grid">` opening tag, matching the existing card format:
 
 ```bash
-ssh root@2.24.195.196 "sed -i '/<div class=\"projects-grid\">/a\\
+ssh root@<your-host> "sed -i '/<div class=\"projects-grid\">/a\\
       <div class=\"project-card\">\
         <span class=\"project-icon\">🌈</span>\
         <h3>Dashboard Name</h3>\
@@ -551,7 +551,7 @@ Connect MetaMask, sign, done.
 
 ## Professional Dashboard Preview Pattern
 
-When Jordan says "make the front end look professional" (e.g., DeFi treasury hub), the goal
+When <the user> says "make the front end look professional" (e.g., DeFi treasury hub), the goal
 is a *product* interface, not a read-only data dashboard. Build the preview as if a real
 user will manage money through it. See `references/professional-dashboard-preview-pattern.md`
 for the full recipe, cost model, and surface-distinction rule.
@@ -780,7 +780,7 @@ placeholders that read like values.
 - **Subdomains as AAE layer showcases** — each subdomain can represent a different AAE layer. Pattern: yield.gentechlabs.net = Layer 7 (Intelligence), narrative.gentechlabs.net = Layer 7 (Intelligence). The page header should include a badge row showing the layer number, status, and tech tags. Include a "Layer Context" card at the top explaining how this dashboard fits into the AAE stack.
 - **Dashboard pages need market analysis sections** — when building a data dashboard, include a dynamic analysis section that interprets the current data for the user. Pattern: renderMarketAnalysis() function that reads the current data state and produces oversold/neutral/overbought analysis with recovery signals and user advice. The analysis should answer "when could the bear end?" and "how do I use this for my portfolio?"
 - **Back-link on subdomain pages must go to the demo suite** — subdomain pages (yield, narrative, arb) should link back to `gentechlabs.net/demo.html` (not `gentechlabs.net` or an old hub page). Use `🏠 Home` as the link text, not `🏠 Hub` or `🏠 GenTech`.
-- **Site content audit pattern** — when Jordan asks to audit the main site, the checklist is: remove personal hubs, gaming hubs, DeFi dashboards, Labs dead tabs, Mess Hall, Hackathon Track, Support/Token sections. Add: Problems We Solve, Roadmap, Case Studies. Update layer counts. Fix container width for desktop. Update bottom nav and settings modal to match new sections.
+- **Site content audit pattern** — when <the user> asks to audit the main site, the checklist is: remove personal hubs, gaming hubs, DeFi dashboards, Labs dead tabs, Mess Hall, Hackathon Track, Support/Token sections. Add: Problems We Solve, Roadmap, Case Studies. Update layer counts. Fix container width for desktop. Update bottom nav and settings modal to match new sections.
 - **Subdomain as AAE layer showcase** — each subdomain can represent a different AAE layer. Pattern: yield.gentechlabs.net = Layer 7 (Intelligence), narrative.gentechlabs.net = Layer 7 (Intelligence). The page header should include a badge row showing the layer number, status, and tech tags. Include a "Layer Context" card at the top explaining how this dashboard fits into the AAE stack. Include a "Treasury Integration" card showing how the Agentic Treasury uses this data. The back-link should go to the demo suite, not the main site.
 
 ## VPS Maintenance — Disk Space Recovery
@@ -789,7 +789,7 @@ placeholders that read like values.
 
 ### Step 1: Diagnose
 ```bash
-ssh root@2.24.195.196 "df -h / && echo '---' && du -sh /var/log/* /var/cache/* /root/.npm /root/.cache /var/lib/docker /tmp/* 2>/dev/null | sort -rh | head -15"
+ssh root@<your-host> "df -h / && echo '---' && du -sh /var/log/* /var/cache/* /root/.npm /root/.cache /var/lib/docker /tmp/* 2>/dev/null | sort -rh | head -15"
 ```
 
 ### Step 2: Clean Logs

@@ -1,6 +1,6 @@
 ---
 name: build-queue
-description: "V4 autonomous build queue — agent works Easy→Hard, saves brain notes at stopping points, auto-switches tasks. Gentech 24/7 VPS, Forge desktop/GPU, Jordan decisions."
+description: "V4 autonomous build queue — agent works Easy→Hard, saves brain notes at stopping points, auto-switches tasks. Gentech 24/7 VPS, Forge desktop/GPU, <the user> decisions."
 tags: [build, automation, pipeline, queue, agent-kit, autonomous, v4]
 trigger: "When the user says 'start build list', 'run the queue', 'build queue', wants autonomous task processing, or the V4 Build Queue Tick cron fires (every 30m)."
 version: 4.0.0
@@ -13,23 +13,23 @@ Turn any task list into an autonomous build pipeline. The agent reads a JSON que
 
 ## V4 Autonomous Workflow (Jul 2026)
 
-The build queue runs autonomously. **Gentech 24/7 on VPS. Forge desktop heavy lifting. Jordan decisions.**
+The build queue runs autonomously. **Gentech 24/7 on VPS. Forge desktop heavy lifting. <the user> decisions.**
 
 ### Silent Overnight Mode
-At midnight ET, the **Nightly Build Session** takes over — develops, tests, verifies, and ships queue items **silently** with no notifications to Jordan. All output is logged to `11-Mess Hall/nightly-build-log.md`. The **Morning Digest** (8 AM ET) delivers the overnight report to Telegram HQ.
+At midnight ET, the **Nightly Build Session** takes over — develops, tests, verifies, and ships queue items **silently** with no notifications to <the user>. All output is logged to `11-Mess Hall/nightly-build-log.md`. The **Morning Digest** (8 AM ET) delivers the overnight report to Telegram HQ.
 
-**Quiet hours philosophy:** Quiet hours blocks NOTIFICATIONS to Jordan (market alerts, social posts), not build work. The build pipeline runs through quiet hours.
+**Quiet hours philosophy:** Quiet hours blocks NOTIFICATIONS to <the user> (market alerts, social posts), not build work. The build pipeline runs through quiet hours.
 
 ### The Core Loop
 ```
 Gentech picks next task (Easy→Hard) → **RE-MEASURES the row before touching it** →
   works until stopping point → saves brain note (11-Mess Hall/agent-brain/) →
-  marks task status → moves to next task → ...until queue empty → wake-up Jordan with summary
+  marks task status → moves to next task → ...until queue empty → wake-up <the user> with summary
 ```
 
-### ⚠️ `develop-and-verify` IS THE DEFAULT FOR EVERY ROW — not an escalation (Jordan, 2026-11-17)
+### ⚠️ `develop-and-verify` IS THE DEFAULT FOR EVERY ROW — not an escalation (<the user>, 2026-11-17)
 
-**Load `develop-and-verify` at the START of every queue row. Do not wait to get stuck.** Jordan:
+**Load `develop-and-verify` at the START of every queue row. Do not wait to get stuck.** <the user>:
 *"do you think we should have develop and verify run by default, especially when running the build list?
 I think so. That might give us a better chance of getting things done in one fell swoop."*
 
@@ -63,13 +63,13 @@ tonight that were never the defect.
 |-------|----------|-------|---------|
 | **Gentech** | cloud | VPS (24/7) | MCP tools, API calls, research, drafting, cron jobs, cloud deployments |
 | **Forge** | desktop | Desktop/Cloud | GPU compute, local builds, UI testing, game builds, heavy compilation |
-| **Jordan** | any | Anywhere | Decisions, auth, signups, submissions, wallet actions |
+| **<the user>** | any | Anywhere | Decisions, auth, signups, submissions, wallet actions |
 
 Each queue item carries a `platform` tag that determines which agent works it:
-- **cloud** → Gentech (VPS, always-on, no Jordan needed)
+- **cloud** → Gentech (VPS, always-on, no <the user> needed)
 - **desktop** → Forge (needs GPU or local build environment)
 - **either** → first available agent
-- **any** → Jordan action (needs human input)
+- **any** → <the user> action (needs human input)
 
 ### Platform Tagging
 Every queue item has a `platform` field so the tick script auto-routes to the right agent.
@@ -77,12 +77,12 @@ Every queue item has a `platform` field so the tick script auto-routes to the ri
 | Platform | Agent | Can work independently? | Examples |
 |----------|-------|------------------------|----------|
 | cloud | Gentech | ✅ Fully autonomous | API deploys, contract deployment, content, research |
-| desktop | Forge | ✅ No Jordan needed | GPU pipelines, local dev, game builds |
+| desktop | Forge | ✅ No <the user> needed | GPU pipelines, local dev, game builds |
 | either | First available | ✅ Autonomous | Coding tasks, documentation, integrations |
-| any | Jordan | ❌ Needs Jordan | Signups, auth, wallet actions, submissions |
+| any | <the user> | ❌ Needs <the user> | Signups, auth, wallet actions, submissions |
 
 ### Queue Sorting (Revenue First, then Easy→Hard)
-**Revenue/income items always come first.** Subscription hubs, paid APIs, grant applications, and any item that generates or enables direct revenue takes priority over all difficulty tiers. Jordan (Jul 2026): "Income or revenue items come first."
+**Revenue/income items always come first.** Subscription hubs, paid APIs, grant applications, and any item that generates or enables direct revenue takes priority over all difficulty tiers. <the user> (Jul 2026): "Income or revenue items come first."
 
 Then within non-revenue or same-revenue-tier items, sort by difficulty:
 - `difficulty: easy` — forms, signups, submissions (do first after revenue)
@@ -93,7 +93,7 @@ Rule: Revenue items first, regardless of difficulty. Then complete 1 easy before
 
 ### Stopping Points
 Work until one of these triggers:
-- **Blocked** — Needs Jordan (auth, decision, wallet, submission)
+- **Blocked** — Needs <the user> (auth, decision, wallet, submission)
 - **Needs Forge** — Desktop-only work (GPU, local game build)
 - **Needs Resource** — Missing API key, tool, credit
 - **Complete** — Done, mark as shipped
@@ -106,17 +106,17 @@ When every Gentech-assigned item has `needs_jordan: true` or is otherwise blocke
 
 1. **Run a full queue scan** — Read every item's status, `assigned_to`, `needs_jordan`, and `gate_type`. Confirm no actionable items were missed or misclassified.
 
-2. **Identify the highest-leverage item** — Items with `gate_type: "decision"` (Jordan can answer from his phone) and a near `deadline` are top targets. Decision-gated items are faster to unblock than human-gated ones and have the tightest time windows.
+2. **Identify the highest-leverage item** — Items with `gate_type: "decision"` (<the user> can answer from his phone) and a near `deadline` are top targets. Decision-gated items are faster to unblock than human-gated ones and have the tightest time windows.
 
 3. **Research to remove information barriers** — For the target item, investigate: what infrastructure already exists? What would deployment require? Are there third-party docs, examples, or registration flows? The goal is to produce concrete answers that transform the decision from "what should we do?" to "yes or no with clear tradeoffs."
 
-4. **Update the queue item** — Enrich `detail` and `note` fields with research findings so Jordan can read the updated item and make a fully-informed decision without follow-up questions.
+4. **Update the queue item** — Enrich `detail` and `note` fields with research findings so <the user> can read the updated item and make a fully-informed decision without follow-up questions.
 
-5. **Save a build log** — Even when nothing ships, log what was researched, findings, and what Jordan still needs to decide. Include queue status at the top for next-session context.
+5. **Save a build log** — Even when nothing ships, log what was researched, findings, and what <the user> still needs to decide. Include queue status at the top for next-session context.
 
-6. **Deliver the status report** — Emphasize: (a) which items are closest to unblocked, (b) what decisions Jordan needs to make, (c) time-sensitive deadlines.
+6. **Deliver the status report** — Emphasize: (a) which items are closest to unblocked, (b) what decisions <the user> needs to make, (c) time-sensitive deadlines.
 
-**Rationale:** This turns idle wait time into preparation time. When Jordan returns, decision surfaces are pre-shrunk — infrastructure is pre-researched, tradeoffs are documented, and he can batch-approve with one read-through.
+**Rationale:** This turns idle wait time into preparation time. When <the user> returns, decision surfaces are pre-shrunk — infrastructure is pre-researched, tradeoffs are documented, and he can batch-approve with one read-through.
 
 ### Brain Note Format
 ```markdown
@@ -128,7 +128,7 @@ When every Gentech-assigned item has `needs_jordan: true` or is otherwise blocke
 - Built Pika plugin for Agent Kit
 
 ## Stopping point
-Jordan Needed → Sign up at pika.art/pricing
+<the user> Needed → Sign up at pika.art/pricing
 
 ## Next steps when resumed
 1. Run Build-a-Brand with GenTech product brief
@@ -145,7 +145,7 @@ Runs every 30 min via `build_queue_tick.py` (no_agent, local delivery). This is 
 1. Loads `build_queue.json` from canonical path
 2. Summarizes queue: total items, by agent, by platform, urgent deadlines
 3. Finds next tasks for each agent (Forge next, Gentech next)
-4. **Generates Forge task handoff** → `01-HANDOFFS/<date>-forge-tasks.md`\n5. **Generates Jordan action items** → `01-HANDOFFS/<date>-jordan-items.md`
+4. **Generates Forge task handoff** → `01-HANDOFFS/<date>-forge-tasks.md`\n5. **Generates <the user> action items** → `01-HANDOFFS/<date>-<the user>-items.md`
 6. Prints full summary to stdout (captured by cron, fed to Nightly Build Session via `context_from`)
 
 **Error handling:** If `build_queue.json` doesn't exist or is corrupt, the script exits with a clear error message telling Gentech to rebuild the queue (rather than crashing silently).
@@ -157,7 +157,7 @@ Tick (stdout) → context_from → Nightly Build Session (stdout) → context_fr
 
 ### Queue Cleanliness Rules (Jul 2026)
 
-**Only builds belong in the queue.** Non-build items (signups, subscriptions, applications, submissions, account setups) must not be added to `build_queue.json`. These belong in a separate Jordan action-items list or a project-specific checklist.
+**Only builds belong in the queue.** Non-build items (signups, subscriptions, applications, submissions, account setups) must not be added to `build_queue.json`. These belong in a separate <the user> action-items list or a project-specific checklist.
 
 ### Overnight Maintenance Cron (Jul 2026)
 A cron at **06:00 UTC** (`Build Queue — Overnight Maintenance`) auto-maintains the queue:
@@ -170,7 +170,7 @@ A cron at **06:00 UTC** (`Build Queue — Overnight Maintenance`) auto-maintains
 **Delivery is `local`** (silent — no Telegram notification). It's maintenance, not a report.
 The Morning Digest (8 AM ET) picks up any queue changes in its overnight report.
 
-**Only builds belong in the queue.** Non-build items (signups, subscriptions, applications, submissions, account setups) must not be added to `build_queue.json`. These belong in a separate Jordan action-items list or a project-specific checklist.
+**Only builds belong in the queue.** Non-build items (signups, subscriptions, applications, submissions, account setups) must not be added to `build_queue.json`. These belong in a separate <the user> action-items list or a project-specific checklist.
 
 - **Build** = code to write, infrastructure to deploy, API to ship, pipeline to run
 - **Not a build** = filling a form, signing up for a service, submitting an application, buying a subscription, setting up a phone number, authenticating with a platform
@@ -179,14 +179,14 @@ PR tracking is also **not** a build queue concern. Maintain a separate PR portfo
 
 **Completed items are removed, not kept.** When an item ships, remove it from `items[]` in `build_queue.json`. Do not leave completed items with `status: "completed"` — the queue should show only active builds. This keeps the queue short, scannable, and honest.
 
-**Violation pattern to avoid:** "The build list should only be things that need to be built" — Jordan's exact words after finding signups, subscription forms, and application submissions mixed into the queue. If you catch yourself adding a non-build item, stop and ask where it really belongs.
+**Violation pattern to avoid:** "The build list should only be things that need to be built" — <the user>'s exact words after finding signups, subscription forms, and application submissions mixed into the queue. If you catch yourself adding a non-build item, stop and ask where it really belongs.
 
-### Wake-Up Protocol for Jordan
-When Jordan reconnects, Gentech auto-delivers:
+### Wake-Up Protocol for <the user>
+When <the user> reconnects, Gentech auto-delivers:
 ```
 📋 Build Queue Update
   ✅ Completed since last: 3
-  👑 Awaiting Jordan: 4 (Pika signup, Circle app, GoPlausible, Sourcegraph submit)
+  👑 Awaiting <the user>: 4 (Pika signup, Circle app, GoPlausible, Sourcegraph submit)
 
 🎯 Recommended Order (Easy→Hard):
   1. Pika signup (2 min)
@@ -228,7 +228,7 @@ When Jordan reconnects, Gentech auto-delivers:
       "difficulty": "easy",
       "priority": "medium",
       "status": "pending",
-      "assigned_to": "jordan",
+      "assigned_to": "<the user>",
       "platform": "any",
       "needs_jordan": true,
       "detail": "Sign up at vast.ai. Email + $5 deposit."
@@ -237,7 +237,7 @@ When Jordan reconnects, Gentech auto-delivers:
   "agents": {
     "gentech": { "platform": "cloud", "always_on": true },
     "forge": { "platform": "desktop", "always_on": true },
-    "jordan": { "platform": "any", "decision_maker": true }
+    "<the user>": { "platform": "any", "decision_maker": true }
   }
 }
 ```
@@ -248,12 +248,12 @@ When Jordan reconnects, Gentech auto-delivers:
 - `difficulty` — easy | medium | hard (Easy→Hard sorting)
 - `priority` — urgent | high | medium | low
 - `status` — pending | in_progress | blocked | completed | shipped | cancelled
-- `assigned_to` — gentech | forge | jordan | auto
-- `owner` — gentech | forge | jordan (consolidated ownership field, added Jul 18 2026)
+- `assigned_to` — gentech | forge | <the user> | auto
+- `owner` — gentech | forge | <the user> (consolidated ownership field, added Jul 18 2026)
 - `platform` — cloud | desktop | either | any (routes to the right agent)
-- `needs_jordan` — true if task requires Jordan input
+- `needs_jordan` — true if task requires <the user> input
 - `human_gated` — true | false (added Jul 24 2026). When true, `gate_type` specifies the kind of gate.
-- `gate_type` — "human" | "decision" | omitted (added Jul 24 2026). "human" = needs Jordan in a browser (fork, signup, KYC, web UI submission). "decision" = needs a yes/no or config value from Jordan.
+- `gate_type` — "human" | "decision" | omitted (added Jul 24 2026). "human" = needs <the user> in a browser (fork, signup, KYC, web UI submission). "decision" = needs a yes/no or config value from <the user>.
 - `blocked_on` — Optional item ID this task is blocked by
 - `deadline` — Optional ISO date
 - `repo` — Optional GitHub repo link
@@ -261,14 +261,14 @@ When Jordan reconnects, Gentech auto-delivers:
 
 ### Gate Type Classification (Jul 24 2026)
 
-The `human_gated` + `gate_type` fields help Jordan batch-process items efficiently:
+The `human_gated` + `gate_type` fields help <the user> batch-process items efficiently:
 
-| Gate Type | Meaning | Example Items | Jordan's Action |
+| Gate Type | Meaning | Example Items | <the user>'s Action |
 |-----------|---------|---------------|-----------------|
-| `human` | Needs Jordan physically in a browser | Fork repos, account signups, KYC, web UI PR submissions | Batch these together in one sitting |
-| `decision` | Needs a value or yes/no from Jordan | RECIPIENT_ADDRESS, funded deployer key, go-ahead for new work | Quick answers, can reply from phone |
+| `human` | Needs <the user> physically in a browser | Fork repos, account signups, KYC, web UI PR submissions | Batch these together in one sitting |
+| `decision` | Needs a value or yes/no from <the user> | RECIPIENT_ADDRESS, funded deployer key, go-ahead for new work | Quick answers, can reply from phone |
 
-**Review pattern:** When presenting blocked items to Jordan, group them by gate type — show all human-gated items first (requires his focused time), then decision-gated (quick replies he can do anytime).
+**Review pattern:** When presenting blocked items to <the user>, group them by gate type — show all human-gated items first (requires his focused time), then decision-gated (quick replies he can do anytime).
 
 **Expected distribution:** In a typical queue of 32 items, ~18 are human-gated, ~8 are decision-gated, ~6 are fully autonomous.
 
@@ -299,7 +299,7 @@ The canonical queue lives at `${VAULT_DIR}/00-HQ/build-queue/build_queue.json`.
 See **Queue Format v2** above for the current format and fields.
 
 ### Cost Field
-For internal tools, use `"$0 (uses existing infrastructure)"` or `"Internal — <benefit>"`. For external APIs, list per-call or monthly cost. Jordan's first question is always "how much does this cost?" — the queue should answer that at a glance.
+For internal tools, use `"$0 (uses existing infrastructure)"` or `"Internal — <benefit>"`. For external APIs, list per-call or monthly cost. <the user>'s first question is always "how much does this cost?" — the queue should answer that at a glance.
 ## Handoff Generation
 
 Every 30 minutes, the queue tick generates two auto-updating documents in `01-HANDOFFS/`:
@@ -309,8 +309,8 @@ Every 30 minutes, the queue tick generates two auto-updating documents in `01-HA
 - Includes difficulty, status, and full description
 - Footer shows how Forge should use the list
 
-**`<date>-jordan-items.md`** — Jordan's action items:
-- All items needing Jordan (`assigned_to: jordan` or `needs_jordan: true`)
+**`<date>-<the user>-items.md`** — <the user>'s action items:
+- All items needing <the user> (`assigned_to: <the user>` or `needs_jordan: true`)
 - Clean bullet list with item IDs and descriptions
 
 The Nightly Build Session (midnight ET) receives the tick's stdout via `context_from`, then works cloud items and generates the Morning Digest source.
@@ -372,7 +372,7 @@ Each Hermes group can run its own queue independently:
 - **Strategy** → DeFi/finance (backtests, yield calculations)
 - **Entertainment** → content (TTS, video, social)
 
-Jordan's vision: "No matter what group they're in — coding, social media, whatever — they have an automated way to have their agent work on something." The build queue is the universal autonomous pipeline.
+<the user>'s vision: "No matter what group they're in — coding, social media, whatever — they have an automated way to have their agent work on something." The build queue is the universal autonomous pipeline.
 
 ## Hermes Async Integration
 Leverage Hermes background subagents for parallel builds:
@@ -517,7 +517,7 @@ The tick script auto-classifies items based on name, detail, and difficulty keyw
 
 ## Queue Consolidation & Maintenance
 
-**Jordan's frustrations (July 12, 2026):** Duplicate build queue files across the vault cause confusion. Forge doesn't see everything. Hard to know what's current.
+**<the user>'s frustrations (July 12, 2026):** Duplicate build queue files across the vault cause confusion. Forge doesn't see everything. Hard to know what's current.
 
 ### The Rule
 **One canonical source of truth:** `00-HQ/build-queue/build_queue.json`. All markdown copies are deprecated.
@@ -557,7 +557,7 @@ The JSON queue at `00-HQ/build-queue/build_queue.json` is the ONLY file that sho
 
 ## Pitfalls
 
-- **`build_queue.json` top-level format can be dict OR bare list — the tick reader must handle both** — The queue file has historically been either a dict (`{"version": ..., "items": [...]}`) or a bare list of items. `build_queue_tick.py`'s `load_queue()` indexes `q["items"]`, so a bare-list file crashes every run with `TypeError: list indices must be integers or slices, not str`, silently stalling Forge/Jordan handoff generation. **Fix (shipped evolve-68):** `load_queue()` normalizes — dict returned as-is, bare list wrapped as `{"version": "list", "items": <list>}`. If you ever touch the queue format, keep this normalization. Symptom of a broken tick: stale `01-HANDOFFS/*-forge-tasks.md` / `*-jordan-items.md` (no file for today). Verify with `python3 scripts/build_queue_tick.py` → must print "✅ Queue tick complete." and exit 0.
+- **`build_queue.json` top-level format can be dict OR bare list — the tick reader must handle both** — The queue file has historically been either a dict (`{"version": ..., "items": [...]}`) or a bare list of items. `build_queue_tick.py`'s `load_queue()` indexes `q["items"]`, so a bare-list file crashes every run with `TypeError: list indices must be integers or slices, not str`, silently stalling Forge/<the user> handoff generation. **Fix (shipped evolve-68):** `load_queue()` normalizes — dict returned as-is, bare list wrapped as `{"version": "list", "items": <list>}`. If you ever touch the queue format, keep this normalization. Symptom of a broken tick: stale `01-HANDOFFS/*-forge-tasks.md` / `*-<the user>-items.md` (no file for today). Verify with `python3 scripts/build_queue_tick.py` → must print "✅ Queue tick complete." and exit 0.
 - **Concurrent write protection** — The build queue (`00-HQ/build-queue/build_queue.json`) can be silently overwritten by concurrent cron jobs. This happened Jul 2026: a poker session cron's `execute_code` full-write overwrote the queue, losing 8 newly-added Arc/Bankr items. **Prevention:** (1) The build-queue-tick cron (`no_agent=True`) is READ-ONLY — it never writes the queue. (2) Nightly Build Session uses targeted `patch` on specific item fields, never a full file write. (3) When adding items, append to the array — don't rewrite the whole file. (4) Run `scripts/build_queue_tick.py` (not `execute_code with full write`) for any queue mutation.
 - **Handoffs go to BOTH brains** — `01-HANDOFFS/` files must be pushed to both vault (Obsidian sync via `ob sync`) AND vault's GitHub remote. The vault's `origin` remote is the **portfolio site** — never push handoffs there. Use `git push vault main` (remote named `vault`) to push to `gentech-vault.git`. Verified Jul 14, 2026: `origin` = ProtoJay4789.github.io, `vault` = gentech-vault.git. Check with `git remote -v` before pushing.
 - **"Skip and Focus" — Strategic Cancellation:** Not every opportunity is worth pursuing, even with time remaining. If a project doesn't excite or align with the next 3 moves, cancel it and redirect energy — don't let sunk cost (deadlines passed, effort already spent) keep it in the queue. Cancelled items must have `status: "cancelled"` and a clear `detail` or `notes` field documenting why, so they never re-appear in "pending" counts. Real example (Jul 2026): cancelled #0 OKX AI Genesis Hackathon ($100K prize, deadline 2 days away) and #40 Sui Overflow 2026 to focus entirely on Algorand x402 challenge.
@@ -574,7 +574,7 @@ The JSON queue at `00-HQ/build-queue/build_queue.json` is the ONLY file that sho
 - **gh auth not active in session** — After cloning/forking repos, `gh` CLI may not be authenticated. Fix: `unset GITHUB_TOKEN && cat /root/.git-credentials | head -1 | sed 's|https://[^:]*:\([^@]*\)@.*|\1|' | gh auth login --with-token`. Verify with `gh auth status`.
 - **Nginx .well-known access** — Default nginx denies dotfile access. To serve agent-card.json: add explicit `location /.well-known/` block in server config, fix file permissions (`chmod 644`, `chown www-data:www-data`), reload nginx. Proven on gentechlabs.net.
 - **`__init__.py` relative import breaks pytest** — When `__init__.py` uses `from .module import X`, pytest collection fails with `ImportError: attempted relative import with no known parent package`. Fix: wrap in try/except: `try: from .module import X; except ImportError: from module import X`. Proven on Agent-to-Agent Invoicing (Jun 2026): 18 tests errored until __init__.py was patched.
-- **Split long reports into multiple messages** — Telegram truncates messages over ~1500 chars. When reporting build queue status, split into separate messages: one for completed items, one for in-progress, one for blocked. Jordan (Jun 2026): "message got cut off and this one is short."
+- **Split long reports into multiple messages** — Telegram truncates messages over ~1500 chars. When reporting build queue status, split into separate messages: one for completed items, one for in-progress, one for blocked. <the user> (Jun 2026): "message got cut off and this one is short."
 - **`summary.shipped` is cumulative, not derivable from items[]** — Shipped items are REMOVED from the `items[]` array. `summary.shipped` is the only record. A count like `sum(1 for i in items if i.get('status') == 'shipped')` will always return 0. When verifying summary accuracy, use `summary.shipped` directly — do not derive it from the items array.
 - **Cancelled items stay in items[]** — Unlike shipped items, cancelled items remain in the `items[]` array with `status: "cancelled"`. They are NOT removed. This means `len(items)` includes cancelled items. When computing `total` for the summary, use `len(items)` (includes cancelled). When computing `pending`, exclude cancelled. The tick script's `summary()` function counts `pending` correctly but `total` should match `len(items)`. Verify with `sum(1 for i in items if i['status'] != 'cancelled')` for active count.
 - **Summary counts drift with manual edits** — When adding/removing items via `patch` or `write_file`, the summary counts can fall out of sync. After any queue mutation, run the audit check: load the JSON, count items by status, and verify against `summary`. The tick script (`build_queue_tick.py`) is read-only and never writes the queue — it only reads it. Only the Nightly Build Session or manual edits should mutate the queue.
@@ -604,7 +604,7 @@ cd 10-Labs/<product3> && python3 -m pytest -v
 
 ## Running the Workflow
 
-When Jordan says "run the build list", "go down the queue", or similar — this is a **mandatory trigger** that takes priority over whatever else is in conversation. Stop what you're doing and execute.
+When <the user> says "run the build list", "go down the queue", or similar — this is a **mandatory trigger** that takes priority over whatever else is in conversation. Stop what you're doing and execute.
 
 ### Trigger Phrases (Exact Match)
 | Phrase | Action |
@@ -637,14 +637,14 @@ PHASE 2: VERIFY (expensive model — GLM-5.2 / audit model)
   → Update queue status to "shipped"
 
 PHASE 3: REPORT
-  → Summary to wherever Jordan is
+  → Summary to wherever <the user> is
   → Include: what shipped, test count, cost, blockers
 ```
 
-**Cost rule:** If the item's `assigned_to` is `jordan` or `needs_jordan` is `true`, flag it as Jordan action and skip — don't build without sign-off.
+**Cost rule:** If the item's `assigned_to` is `<the user>` or `needs_jordan` is `true`, flag it as <the user> action and skip — don't build without sign-off.
 
 ### Execution Steps
-1. **CHECK COMPLETIONS FIRST (MANDATORY GATE — Jordan directive Aug 10)** — Before picking
+1. **CHECK COMPLETIONS FIRST (MANDATORY GATE — <the user> directive Aug 10)** — Before picking
    ANY pending item, check what other lanes already completed and handed back. Never redo
    work a group already marked done. This is the "we're cooking with V4" loop.
    ```
@@ -665,7 +665,7 @@ PHASE 3: REPORT
    ```
 2. **Load queue** — Read `${VAULT_DIR}/00-HQ/build-queue/build_queue.json`
 3. **Find first pending** — Items with `"status": "pending"`, sorted by `priority` ascending
-4. **Check item** — If `assigned_to` is not you (and not `auto`), skip. If `needs_jordan` is `true`, flag as Jordan action.
+4. **Check item** — If `assigned_to` is not you (and not `auto`), skip. If `needs_jordan` is `true`, flag as <the user> action.
 5. **Develop** — Phase 1 on cheap model
 6. **Verify** — Phase 2 on expensive model
 7. **Report** — Phase 3

@@ -39,4 +39,4 @@ cronjob action=run job_id=<id>
 
 ## Observed Aug 9, 2026
 
-Hub Nightly Sync, Revenue Monitor, and Harness Evolution all failed at 20:00 UTC with 429. Root cause: crons still pinned to `deepseek-v4-flash` (free) while Jordan's session was on `deepseek-v4-pro` (paid). The `cron-provider-sync` job only runs at 06:00 + 18:00 UTC — the switch happened between windows. Manual sync fixed all 41 jobs in one pass. Three re-runs confirmed green on V4 Pro.
+Hub Nightly Sync, Revenue Monitor, and Harness Evolution all failed at 20:00 UTC with 429. Root cause: crons still pinned to `deepseek-v4-flash` (free) while <the user>'s session was on `deepseek-v4-pro` (paid). The `cron-provider-sync` job only runs at 06:00 + 18:00 UTC — the switch happened between windows. Manual sync fixed all 41 jobs in one pass. Three re-runs confirmed green on V4 Pro.

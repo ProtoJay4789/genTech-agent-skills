@@ -50,7 +50,7 @@ Workaround curl (shared OLLAMA_API_KEY, no new creds): `curl -s -X POST https://
 
 ## MEASURED: thinking vs acting (2026-09-22) — and the counter-intuitive rule
 
-Jordan's read: *"Kimi K3 had the same issue Jev had where it did more thinking and reasoning than
+<the user>'s read: *"Kimi K3 had the same issue Jev had where it did more thinking and reasoning than
 acting."* Measured directly — same task, two framings, two budgets:
 
 | Framing | Budget | reasoning | answer | thinking share |
@@ -73,7 +73,7 @@ IS the deliverable. The exact trait that makes it a bad builder makes it a good 
 engine, different gear** — so we give it a GENEROUS budget for audits (we want the deliberation)
 and a TIGHT one if we ever need it to emit something.
 
-⚠️ **Do not repeat Jordan's Jev analogy without checking it.** Our own Sep 19 deep dive recorded
+⚠️ **Do not repeat <the user>'s Jev analogy without checking it.** Our own Sep 19 deep dive recorded
 TypeSafe AI's Jev as a **System One** decision model — deliberately fast, ~0.4 s typed decision,
 calibrated confidence. Its whole design is about NOT over-thinking, so it is the wrong comparison
 for a reasoning-burn failure. Correct the premise rather than agreeing with it.
@@ -120,7 +120,7 @@ larger model just writes a more persuasive version of the same coin-flip. **If t
 halves, split it into two questions before asking anything.** For facts about the estate, read the
 filesystem or the API and let a model only summarise what you already proved.
 
-## The Lesson (Jordan's insight)
+## The Lesson (<the user>'s insight)
 > The model is the engine. The harness is the transmission. Same engine, wrong
 > gear = burn the whole tank in neutral.
 
@@ -210,7 +210,7 @@ at all.
 
 ## THE FIX, MEASURED — `reasoning_effort: "low"` is the intent dial (2026-11-14)
 
-Jordan's read, before any measurement: *"when you're testing those other models, you have to add intent. The reasoning
+<the user>'s read, before any measurement: *"when you're testing those other models, you have to add intent. The reasoning
 has to have the intent or it's gonna crash out on itself."* Correct, and it is the only lever that worked.
 
 Same 120-word document task, five models, four settings, one variable each:

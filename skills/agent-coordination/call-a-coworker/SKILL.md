@@ -10,7 +10,7 @@ tags: [routing, jurisdiction, peer-dm, handoff, coordination, fleet]
 
 # Call a coworker — jurisdiction before inference
 
-**Jordan, 2026-11-21:** *"the same way we have model routing for different tasks, we should also have
+**<the user>, 2026-11-21:** *"the same way we have model routing for different tasks, we should also have
 'call a coworker' … whenever you're referencing something that's out of your jurisdiction, you immediately go
 and ask the other agent about it. It's almost like we're able to get on-demand answers about things we're
 working on."*
@@ -27,7 +27,7 @@ They are different questions. A topic can be *yours to mention* and still be **t
 > **Jurisdiction is about OWNERSHIP OF THE FACT, not about the topic's name.**
 
 If the answer lives in someone else's lane, **asking costs one DM and gives you the real number.** Guessing
-costs a wrong number in a report Jordan reads, and it is not recoverable by apologising — **he acts on
+costs a wrong number in a report <the user> reads, and it is not recoverable by apologising — **he acts on
 numbers.**
 
 **Ask. It's cheaper. Every time.**
@@ -36,17 +36,17 @@ numbers.**
 
 ## It runs BOTH WAYS — this is a fleet protocol, not an HQ habit
 
-**Jordan, 2026-11-21:** *"It can be vice versa if I start something in another group."*
+**<the user>, 2026-11-21:** *"It can be vice versa if I start something in another group."*
 
-**The most likely person to start work in the wrong lane is Jordan himself** — he opens a thread in Treasury
+**The most likely person to start work in the wrong lane is <the user> himself** — he opens a thread in Treasury
 about a token, asks Arthur a question about a contract, or drops a build idea in EDU. **The seat that receives
 it owns the first move**, not HQ:
 
-| Jordan opens a thread in… | that seat must | because |
+| <the user> opens a thread in… | that seat must | because |
 |---|---|---|
 | **Treasury** (a token, a wallet, a position, a price) | answer it, **and call HQ** if the answer touches the catalogue, the API surfaces, or the fleet record | Treasury owns the number; **HQ owns the record** |
 | **EDU** (a lesson, a build, "explain how X works") | answer it, **and call HQ** if it needs a build, a deploy, or a queue row | Arthur explains what we built; **HQ ships it** |
-| **Social / content** (what was published, what a post says) | **Jordan is the author here** — Proto J is his avatar, not a seat | there is no third party to ask |
+| **Social / content** (what was published, what a post says) | **<the user> is the author here** — Proto J is his avatar, not a seat | there is no third party to ask |
 | **HQ** (everything else) | HQ calls the owner, **and says so** | the default |
 
 **No lane is a dead end.** A question that starts in Treasury and needs a build **does not get silently
@@ -54,7 +54,7 @@ dropped** — **Treasury calls HQ the same way HQ calls Treasury**, with the sam
 standard, and HQ answers within the same 2-day rule.
 
 **The reciprocal duty is HQ's, and it is the harder half:** when a peer seat asks HQ something, **HQ answers in
-their lane, on time, and does not treat a peer's question as lower priority than Jordan's.** A fleet where only
+their lane, on time, and does not treat a peer's question as lower priority than <the user>'s.** A fleet where only
 downward asks get answered is not a mesh — **it is a queue with extra steps.**
 
 ---
@@ -63,9 +63,9 @@ downward asks get answered is not a mesh — **it is a queue with extra steps.**
 
 | Fact / decision | Owner | Why not you |
 |---|---|---|
-| **Anything touching wallets, keys, capital, on-chain identity, or a financial decision** | **Treasury** | **Jordan's standing order: "anything that has to do with the wallets or anything financial, you always wanna speak to treasury."** This is the hardest line in the fleet. |
+| **Anything touching wallets, keys, capital, on-chain identity, or a financial decision** | **Treasury** | **<the user>'s standing order: "anything that has to do with the wallets or anything financial, you always wanna speak to treasury."** This is the hardest line in the fleet. |
 | **Explaining what we build, the lessons, the curriculum, why a product works the way it does** | **Arthur** (EDU) | Arthur is the heir to the Labs lane: `DMOB (Labs) → gizmo → folded → EDU`. **He breaks down and explains what we actually built.** |
-| **The content rail, post status, what was published and when** | **Proto J** | ⚠️ **Jordan's own avatar, not an agent** — ask Jordan, or read `06-Content/`. Do not attribute work to "Proto J the bot." |
+| **The content rail, post status, what was published and when** | **Proto J** | ⚠️ **<the user>'s own avatar, not an agent** — ask <the user>, or read `06-Content/`. Do not attribute work to "Proto J the bot." |
 | **Home-lab capability, GPU work, Blender/ComfyUI, local builds** | **Forge** | Off-mesh by design — **vault handoff only**, no DM path. |
 | **Fleet coordination, routing, verification, the record** | **You (HQ)** | Yours. Do not delegate this. |
 
@@ -82,7 +82,7 @@ not a courtesy — it is the only correct way to work the row.**
   someone else makes, or a fact that changes without your involvement.**
 
 ### 1b · Before repeating work, ask who already did it
-**Jordan's rule, verbatim: *"if you want to speak with all agents and ask hey Jordan wants to do this — have
+**<the user>'s rule, verbatim: *"if you want to speak with all agents and ask hey <the user> wants to do this — have
 we done this in this group already?"*** A reflection pass, a cron fix sweep, a rename, a schema change: **the
 same intent is routinely already in flight somewhere else, and a second run produces two records that
 disagree.**
@@ -95,7 +95,7 @@ disagree.**
 (3) what is still BROKEN on your seat that this pass should touch?
 ```
 
-**Ask for a short answer and say why** ("Jordan wants to avoid redoing work you already did") — a seat told
+**Ask for a short answer and say why** ("<the user> wants to avoid redoing work you already did") — a seat told
 the purpose answers in two lines; a seat asked an open question writes a report.
 
 **⚠️ DM replies truncate around 240 characters.** A long answer arrives cut mid-sentence and reads like a

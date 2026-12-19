@@ -130,7 +130,7 @@ Labs and Treasury groups "not replying" simultaneously — both gateways had bee
 
 ## Confirmed case (Aug 7, 2026)
 
-Entertainment group "not replying" was a **combination**: the bot that owned the group was processing messages, but a Vanito message was stuck on a KeeperHub MCP tool error (`get_execution_status not found`), compounded by Telegram flood-control throttling. The gateway was healthy the whole time. Restarting the gateway (to clear the stuck session + flood state) was the fix — not a gateway outage.
+Entertainment group "not replying" was a **combination**: the bot that owned the group was processing messages, but a <family-member> message was stuck on a KeeperHub MCP tool error (`get_execution_status not found`), compounded by Telegram flood-control throttling. The gateway was healthy the whole time. Restarting the gateway (to clear the stuck session + flood state) was the fix — not a gateway outage.
 
 ## Pitfalls
 

@@ -111,7 +111,7 @@ on a multiplexer it takes every seat down with it. **Do not retry it, do not rou
 operator a host command.**
 
 **Corollary for a multiplexer host:** one gateway process serves every profile
-(`http://127.0.0.1:8642/p/<profile>/v1`) over s6 services named `gateway-<seat>`. **A restart bounces
+(`http://<your-gateway>:8642/p/<profile>/v1`) over s6 services named `gateway-<seat>`. **A restart bounces
 all seats at once** — which is usually what you want when a fleet-wide config changed.
 
 ## ⚠️ FIND THE CONTAINER NAME — DO NOT GUESS IT

@@ -15,7 +15,7 @@ Cloned Jocelyn's voice from Telegram voice messages. Key learnings below.
 ## Pitfalls Encountered
 
 ### Wrong API Key Format
-Jordan sent a 64-char hex string. That was NOT the ElevenLabs key — real keys start with `sk_`. Always test with `curl` before saving.
+<the user> sent a 64-char hex string. That was NOT the ElevenLabs key — real keys start with `sk_`. Always test with `curl` before saving.
 
 ### Wrong Model ID
 `elevenlabs/flash-v2.5` is wrong (the MCP-style path). The correct API model ID is `eleven_flash_v2_5`. The old `eleven_turbo_v2_5` still works but flash is the current recommended model.

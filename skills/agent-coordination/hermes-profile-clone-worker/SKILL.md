@@ -7,7 +7,7 @@ tags: [hermes, profile, clone, multi-agent, cron-migration, worker, telegram]
 # Hermes Profile Clone → Per-Group Worker
 
 ## Purpose
-When Jordan wants a dedicated worker agent per Telegram group (Treasury, Labs, Entertainment) instead of one agent spanning all groups, clone the main agent's profile so the new worker inherits its full brain, then move that group's cron jobs to it.
+When <the user> wants a dedicated worker agent per Telegram group (Treasury, Labs, Entertainment) instead of one agent spanning all groups, clone the main agent's profile so the new worker inherits its full brain, then move that group's cron jobs to it.
 
 ## Core Command — USE `--clone`, NOT `--clone-all` (proven Aug 4 2026)
 ```bash
@@ -51,7 +51,7 @@ hermes profile create <name> --clone --clone-from gentech --description "<role d
 
 ## Persistent Gateways — make the worker answer like the main agent
 **CRITICAL (learned Aug 4 2026):** `hermes send` only pushes an OUTBOUND message. For the
-worker bot to HEAR Jordan and reply, its **gateway process must be running** (polling Telegram).
+worker bot to HEAR <the user> and reply, its **gateway process must be running** (polling Telegram).
 The main agent's gateways are NOT ad-hoc processes — they run as **systemd user units** that
 survive reboots. A freshly-cloned profile has NO gateway until you create one.
 
@@ -82,10 +82,10 @@ if the token is valid and NRestarts=0, give it time; the handshake completes.
 
 ## Profile Pictures
 - Generate per worker with `image_generate` (FAL FLUX 2 Klein 9B active). Distinct theme per group (Treasury = finance/gold, Labs = code/tech, Entertainment = media).
-- Deliver as a MEDIA: path for Jordan to upload as the Telegram bot's profile photo.
+- Deliver as a MEDIA: path for <the user> to upload as the Telegram bot's profile photo.
 
 ## New-Agent Identity
-- Fresh identity — do NOT reuse DMob / YoYo (Jordan started clean Aug 2026).
+- Fresh identity — do NOT reuse DMob / YoYo (<the user> started clean Aug 2026).
 - Worker inherits memory/skills but gets its OWN name, SOUL.md, and profile picture reflecting its role.
 
 ## Pitfalls
@@ -103,7 +103,7 @@ if the token is valid and NRestarts=0, give it time; the handshake completes.
 ## Handoff Federation — shared Obsidian vault as the cross-worker inbox
 Once multiple workers exist (Treasury, Labs, Entertainment), they communicate through the SHARED
 vault `${VAULT_DIR}` — NOT direct messaging and NOT git (GitHub has been
-rate-limited/conflict-prone). Design (Jordan's Aug 2026 plan):
+rate-limited/conflict-prone). Design (<the user>'s Aug 2026 plan):
 
 - **The Obsidian sink is the inbox.** Any worker writes a dated handoff note to the vault; all
   workers read the same vault so everyone sees it. `git push` is periodic backup only, not the live
@@ -112,7 +112,7 @@ rate-limited/conflict-prone). Design (Jordan's Aug 2026 plan):
   `labs-to-gentech/`, etc. (extends the existing Forge↔Gentech sync-protocol pattern).
 - **Handoff note frontmatter convention:** `from:`, `to:`, `status: [open|approved|done]`, `date:`.
 - **Inbox poll** — each worker checks its `<other>-to-me/` folder on session start / via cron.
-- **Weekly maintenance cron** — archive `approved`/`done` handoffs, list `open` ones for Jordan.
+- **Weekly maintenance cron** — archive `approved`/`done` handoffs, list `open` ones for <the user>.
 
 This generalizes the Forge↔Gentech handoff (`sync-protocol.md`) into a full federation where any
 worker can hand off to any other. See `single-agent-multi-channel` for the pre-federation pattern.

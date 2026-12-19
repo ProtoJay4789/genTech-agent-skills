@@ -34,7 +34,7 @@ git rev-parse --abbrev-ref @{u}    # now → vault/main
 ## Before force-pushing local→remote, confirm what remote-only files you'd lose
 List remote-only files and check they're (a) regenerable, (b) submodule gitlinks, or
 (c) genuinely unique. Preserve any unique binary via `git show origin/main:<path>` before
-overwriting. Here the only unique file was a Vanito MP4 (20MB, gitignored) — extract it,
+overwriting. Here the only unique file was a <family-member> MP4 (20MB, gitignored) — extract it,
 then `git add -f` it back after the reconcile.
 
 ## Key lesson

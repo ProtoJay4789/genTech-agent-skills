@@ -4,7 +4,7 @@ Use this template when ecosystem contacts (foundations, protocol teams, recruite
 
 ---
 
-**Name:** Jordan
+**Name:** <the user>
 **Handle:** @ProtoJay4789
 **Location:** Cincinnati, OH (EST)
 

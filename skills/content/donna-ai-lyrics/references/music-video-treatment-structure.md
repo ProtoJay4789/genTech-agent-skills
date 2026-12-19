@@ -1,6 +1,6 @@
 # Music Video Treatment Structure
 
-How to write a scene-by-scene music video treatment for Vanito's songs.
+How to write a scene-by-scene music video treatment for <family-member>'s songs.
 
 ## Format
 

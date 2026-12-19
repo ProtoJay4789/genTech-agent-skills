@@ -2,7 +2,7 @@
 name: privacy-audit
 description: "Scan GitHub repos, local codebases, AND live web surfaces (docroots, systemd journals, edge cache, access logs) for exposed personal information — wallet addresses, email, API keys, tokens, private keys, cloud credentials, and PII. Produces an actionable report with severity levels and rotation steps. Consolidated: absorbs former privacy-sweep."
 tags: [security, privacy, github, api-keys, pii]
-trigger: "When Jordan asks to check repos or live services for personal info — e.g. an audit of anything revealed that shouldn't have been revealed — before pushing code, after a session that touched credentials, or after adding new API keys or wallet addresses to any project."
+trigger: "When <the user> asks to check repos or live services for personal info — e.g. an audit of anything revealed that shouldn't have been revealed — before pushing code, after a session that touched credentials, or after adding new API keys or wallet addresses to any project."
 version: 1.2.0
 author: Gentech
 ---
@@ -285,7 +285,7 @@ A leaked-but-never-funded key still warrants rotation — the exposure is the ca
 
 ## Proactive Git-History Secret Sweep
 
-A secret removed from a file usually still lives in commit history. When Jordan asks "did we ever accidentally commit personal info", sweep ALL repos' history for unknown leaks — not just a known value:
+A secret removed from a file usually still lives in commit history. When <the user> asks "did we ever accidentally commit personal info", sweep ALL repos' history for unknown leaks — not just a known value:
 
 1. **Enumerate every repo on the box** (`find <roots> -maxdepth 3 -name .git -type d` across vault, app, and site roots) and count commits per repo so coverage is visible in the report.
 2. **Scan committed blob content, not diffs.** A pickaxe `git log -S` with one narrow regex (e.g. 64-hex) misses token-shaped secrets (`sk-`, `ghp_`, bot tokens, PEM headers). Enumerate `git rev-list --all --objects`, keep blobs only (`git cat-file -t` = blob), and grep each blob's content for the high-confidence pattern set: private-key assignments, `sk-`, `ghp_`, `xox[baprs]-`, `AIza`, PEM `BEGIN … PRIVATE KEY`, password/secret assignments.
@@ -323,7 +323,7 @@ here is not reputational.
 For every wallet/address/handle found, answer: *what in the same artifact, directory, or page tells a
 reader WHOSE it is?* Specifically co-locate against:
 
-1. A personal name — page `<title>`, heading, filename (`jordan-defi.html`), tenant/owner field.
+1. A personal name — page `<title>`, heading, filename (`<the user>-defi.html`), tenant/owner field.
 2. A live monetary figure — balance, position value, holdings, TVL attributable to them.
 3. A transaction hash — **this is a one-hop lookup, not an opaque value.** Any explorer resolves it to
    the SENDER, plus amounts and timing. Redacting an address while leaving its tx hashes is security
