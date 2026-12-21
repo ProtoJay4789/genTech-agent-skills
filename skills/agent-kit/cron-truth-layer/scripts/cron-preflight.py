@@ -107,7 +107,12 @@ def mask_nonclaims(text: str) -> str:
     t = re.sub(r"0x[0-9a-fA-F]+", " ", t)                          # hashes/addresses
     t = re.sub(r"https?://\S+", " ", t)                            # urls
     t = re.sub(r"[\w./-]*\d[\w./-]*\.(?:md|py|json|sh|js|txt|jsonl|png|mp4|html)", " ", t)  # filenames
-    t = re.sub(r"`[^`]*`", " ", t)                                 # inline code
+    # ⚠️ MEASURED 2026-12-21 by Proto J (their D5): `[^`]*` matches NEWLINES, so ONE stray backtick in a source
+    # file swallowed everything up to the next backtick — a 20,192-char ledger collapsed to 5,182 and the
+    # number we were asked to trace vanished from the evidence. Output said "46.41 not in any source" while
+    # 46.41 sat verbatim in a cited file. A masking rule that reaches across lines is a data-loss bug wearing
+    # a cleanup costume: spans are now SINGLE-LINE, and masking only ever removes what it can see on one line.
+    t = re.sub(r"`[^`\n]*`", " ", t)                               # inline code (single line only)
     t = re.sub(r"^\s*(#+|-|\*|\d+\.)\s", " ", t, flags=re.M)       # list/heading markers
     return t
 
@@ -248,9 +253,17 @@ def selftest() -> int:
     open(old, "w").write("x")
     os.utime(old, (0, 0))
     expect("stale input is caught", check_freshness([old], {"max_input_age_hours": 26})[0], False)
+    # D5 control (Proto J): an unclosed backtick in a SOURCE must not swallow the evidence on later lines
+    ticky = f"{tmp}/ticky.md"
+    open(ticky, "w").write("note with a stray ` backtick\n\nmedia offload 46.41 MB lives on the VPS only\n")
+    expect("a stray backtick does not erase later source lines",
+           check_provenance("media offload 46.41 MB pending", [ticky], {})[0], True)
+    expect("@6h parses as a budget", check_freshness([f"{src}@6h"], {"max_input_age_hours": 1})[0], True)
+    expect("silence passes only when declared", check_shape("", {"sections": [], "allow_silent": True})[0], True)
+    expect("silence without the contract still fails", check_shape("", {"sections": []})[0], False)
     expect("fresh input passes", check_freshness([src], {"max_input_age_hours": 26})[0], True)
 
-    print(f"\n   {11 - len(fails)}/11 controls behaved · {len(fails)} check(s) cannot fail")
+    print(f"\n   {15 - len(fails)}/15 controls behaved · {len(fails)} check(s) cannot fail")
     return 0 if not fails else 2
 
 

@@ -73,3 +73,9 @@ one is now a rule rather than a fix:
 - **Live reads (RPC/API) have no file behind the number, so provenance reds them — correctly.** Do not add an
   exemption: **make the job record its measurements to a file and cite that file.** "It came from the chain" is
   not a citation.
+
+- **A masking rule that reaches across lines is a data-loss bug wearing a cleanup costume.** `[^`]*` matches
+  newlines, so ONE stray backtick in a cited source swallowed everything to the next backtick — a 20k-char ledger
+  collapsed to 5k and the number we were asked to trace vanished from the evidence, which then reddened the job
+  for a number sitting verbatim in the file it cited. **Mask single-line spans only**, and add a control that
+  plants a stray backtick and requires a later-line number to still trace.
