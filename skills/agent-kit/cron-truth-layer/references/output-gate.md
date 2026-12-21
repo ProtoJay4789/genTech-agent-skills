@@ -79,3 +79,9 @@ one is now a rule rather than a fix:
   collapsed to 5k and the number we were asked to trace vanished from the evidence, which then reddened the job
   for a number sitting verbatim in the file it cited. **Mask single-line spans only**, and add a control that
   plants a stray backtick and requires a later-line number to still trace.
+
+- **The gate needs its own receipt.** The preflight report lived only on stdout, and a cron's stdout may be
+  trimmed to a preview — so the evidence that a job WAS gated lived outside the gate, and the only receipt a
+  reader could get was a hand-run second preflight. `cron-verify.sh` now appends one JSON line per invocation
+  (`<backups>/cron-verify-runs.jsonl`: slug, exit, sources, output path, passed[], failed[]) **and** echoes the
+  report to stderr. Same rule as any write path: **the receipt has to outlive the thing that printed it.**

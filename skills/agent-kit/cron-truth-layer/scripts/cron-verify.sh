@@ -38,6 +38,7 @@ done
 [ $# -gt 0 ] || { echo "🔴 cron-verify($SLUG): no command given"; exit 3; }
 
 QDIR="/opt/data/backups/cron-quarantine"
+RUNLOG="/opt/data/backups/cron-verify-runs.jsonl"
 OUTDIR="/opt/data/backups/cron-output"
 mkdir -p "$QDIR" "$OUTDIR"
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
@@ -61,6 +62,27 @@ fi
 
 REPORT=$(python3 <profile>/scripts/cron-preflight.py --output "$OUT" "${ARGS[@]}" 2>&1)
 prc=$?
+
+# ── THE RECEIPT THAT OUTLIVES STDOUT (added 2026-12-21, Proto J's D6) ────────────────────────────────
+# The preflight report only existed on stdout, and a cron's stdout may be trimmed to a preview — so the
+# evidence a job was gated lived outside the gate. Same shape as brain-write.sh: append one machine-readable
+# line per invocation, and echo the report to stderr so it also rides the cron log.
+python3 - "$RUNLOG" "$SLUG" "$prc" "$SOURCES" "$OUT" "$REPORT" <<'PY' 2>/dev/null || true
+import json, os, sys, datetime
+log, slug, rc, sources, out, report = sys.argv[1:7]
+ok = [l for l in report.splitlines() if "✅" in l]
+bad = [l for l in report.splitlines() if "🔴" in l]
+try:
+    os.makedirs(os.path.dirname(log), exist_ok=True)
+    with open(log, "a") as f:
+        f.write(json.dumps({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                            "slug": slug, "exit": int(rc), "sources": sources,
+                            "output": out, "passed": [l.strip() for l in ok],
+                            "failed": [l.strip() for l in bad]}) + "\n")
+except Exception:
+    pass
+PY
+printf '%s\n' "$REPORT" >&2
 
 if [ "$prc" -eq 0 ]; then
   # verified: hand the job's own words to the delivery layer
