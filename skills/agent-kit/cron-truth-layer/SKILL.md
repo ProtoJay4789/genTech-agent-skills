@@ -1687,3 +1687,19 @@ This pattern is part of the Agent Kit trust layer. When deploying agents that ma
 6. **Enforce workflows** — use cron-wrapper.py for all jobs
 
 The preflight script is the reference implementation. Copy it or adapt it for your own agent infrastructure.
+
+**Verify the OUTPUT, not just the inputs — `scripts/cron-preflight.py` + `scripts/cron-verify.sh`:**
+
+```bash
+# run a job, refuse to deliver what it cannot trace (sources are path@freshness-budget)
+cron-verify.sh morning-brief \
+  --sources "<vault>/00-HQ/build-queue/build_queue.json@168,<profile>/state/sync.json@3" \
+  -- /usr/bin/env python3 <profile>/scripts/morning-brief.py
+```
+
+Six checks — SHAPE · PROVENANCE · FRESHNESS · IDENTITY · NO-FIXTURE · SELF-TEST — each one a failure this
+pattern has actually shipped. Provenance masks dates, clock times, hashes, URLs and filenames before scanning
+for claims (**a checker that flags the date stamp is a checker people learn to skip**), exempts future dates
+on lines that talk about deadlines, and takes a per-source budget so a quiet ledger is not called stale.
+On failure the wrapper prints the preflight block **and** the quarantined output's path: a silent refusal is
+indistinguishable from a job that never ran. Full rationale: `references/output-gate.md`.
