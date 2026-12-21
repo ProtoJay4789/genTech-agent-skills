@@ -26,6 +26,11 @@ WHY EACH ONE EXISTS (not theory — measured incidents):
 USAGE
   cron-preflight.py --output OUT.txt [--contract CONTRACT.json] [--source FILE]… [--json PATH]
   cron-preflight.py --selftest
+
+LIVE READS (2026-12-21, Treasury's D4): a number taken from an RPC/API has no file behind it, so PROVENANCE
+reds it — correctly. The fix is on the JOB, not an exemption here: **record the measurement to a file and cite
+that file.** A number a reader cannot open is a claim, and "it came from the chain" is not a citation.
+
 EXIT  0 output is deliverable · 2 output is NOT deliverable (quarantine it) · 3 could not run
 """
 from __future__ import annotations
@@ -66,6 +71,13 @@ def read(path: str) -> str:
 
 
 def check_shape(out: str, contract: dict) -> tuple[bool, str]:
+    # ⚠️ MEASURED 2026-12-21 by Treasury (their D2): a job that is silent BY DESIGN (a deposit watch with nothing
+    # to report) could never pass, so wiring the gate would turn the quietest job in the fleet into the noisiest.
+    # Silence is a valid output only when the job DECLARES it: `"allow_silent": true` in the contract.
+    if not out.strip():
+        if contract.get("allow_silent"):
+            return True, "SILENT — nothing to verify (declared allow_silent)"
+        return False, "output is empty and the contract does not declare allow_silent"
     if len(out.strip()) < 40:
         return False, f"output is {len(out.strip())} chars — nothing to deliver"
     missing = [s for s in contract["sections"] if s.lower() not in out.lower()]
@@ -129,15 +141,30 @@ def check_provenance(out: str, sources: list[str], contract: dict) -> tuple[bool
     return True, f"every claim number traces to {len(sources)} source file(s)"
 
 
-def check_freshness(sources: list[str], contract: dict) -> tuple[bool, str]:
+def check_freshness(sources: list[str], contract: dict, as_of: float | None = None) -> tuple[bool, str]:
     """Each source may carry its OWN budget: `path@hours`. Measured 2026-12-21 — a ledger nobody edits
-    daily is not stale at 35h, and a checker that calls it stale teaches the reader to ignore the line."""
+    daily is not stale at 35h, and a checker that calls it stale teaches the reader to ignore the line.
+
+    ⚠️ MEASURED 2026-12-21 by Treasury (their D3): freshness was computed against wall-clock NOW, so replaying a
+    six-day-old output reported its inputs "162h old" when they were fresh at the moment the job ran. **A gate that
+    cannot be back-tested on a stored output is a gate nobody can audit.** `as_of` (the output's own timestamp)
+    replaces `now` whenever the check is run against history.
+    """
     default = float(contract.get("max_input_age_hours", 26))
     stale, checked = [], []
-    now = dt.datetime.now(dt.timezone.utc).timestamp()
+    now = as_of if as_of is not None else dt.datetime.now(dt.timezone.utc).timestamp()
     for spec in sources:
         path, _, budget_s = spec.partition("@")
-        budget = float(budget_s) if budget_s else default
+        # ⚠️ MEASURED 2026-12-21 by Treasury (their D1): `@6h` — the format this script's OWN usage string and
+        # HQ's instruction specify — crashed with `ValueError: could not convert string to float: '6h'`. Every
+        # seat that followed the instruction literally got a false NOT DELIVERABLE with a traceback in it.
+        budget = default
+        if budget_s:
+            try:
+                budget = float(str(budget_s).strip().rstrip("hH"))
+            except ValueError:
+                stale.append((os.path.basename(path), f"unparseable budget {budget_s!r} (use 6 or 6h)"))
+                continue
         if not os.path.exists(path):
             stale.append((os.path.basename(path), "missing"))
             continue
@@ -233,6 +260,8 @@ def main() -> int:
     ap.add_argument("--contract")
     ap.add_argument("--source", action="append", default=[])
     ap.add_argument("--json")
+    ap.add_argument("--as-of", default=None,
+                    help="ISO timestamp to measure freshness against (use the output's own time when replaying history)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
 
@@ -250,11 +279,20 @@ def main() -> int:
     # before anything opens the file.
     plain_sources = [s.partition("@")[0] for s in a.source]
     srcs = plain_sources or [os.path.realpath(a.output)]
+    # as_of: explicit ISO wins; otherwise a STORED output is judged at its own mtime, which is what makes the
+    # gate back-testable (Treasury's D3). A fresh run is judged at wall clock.
+    as_of_ts = None
+    if a.as_of:
+        try:
+            as_of_ts = dt.datetime.fromisoformat(a.as_of.replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            print(f"COULD NOT RUN — unparseable --as-of {a.as_of!r}", file=sys.stderr)
+            return 3
 
     checks = [
         ("SHAPE", check_shape(out, contract)),
         ("PROVENANCE", check_provenance(out, plain_sources, contract)),
-        ("FRESHNESS", check_freshness([s for s in a.source], contract)),
+        ("FRESHNESS", check_freshness([s for s in a.source], contract, as_of_ts)),
         ("IDENTITY", check_identity(out, contract)),
         ("NO-FIXTURE", check_placeholders(out)),
     ]

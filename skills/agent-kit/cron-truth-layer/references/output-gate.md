@@ -55,3 +55,21 @@ wrapper's stdout IS the product: pass output when verified, print the failure wh
 
 Every check must be shown able to FAIL on a fixture. Ours runs 11 controls, and two of them caught genuine
 false-positive classes (the date fragment storm, the future-deadline case) before the gate shipped.
+
+## Field defects found by the seats within an hour of shipping (2026-12-21)
+
+Three seats ran the gate against their own live jobs and returned four defects. All four were real, and each
+one is now a rule rather than a fix:
+
+- **`@6h` crashed the gate.** The usage string documented `path@hours`; the parser did `float("6h")`. **A format
+  documented in your own help text is a promise — parse the thing you told people to type**, or every obedient
+  user gets a false failure with a traceback in it. (strip a trailing `h`/`H`.)
+- **A silent job could never pass.** A watch that is quiet until something happens is *correct behaviour*, and a
+  gate that reds it converts the quietest job in the fleet into the noisiest. Silence is valid only when the job
+  declares it (`"allow_silent": true`); without the declaration an empty output is still a failure.
+- **Freshness was measured against wall clock, not the output's own time**, so replaying a week-old output
+  reported its inputs as "162h old" when they were fresh when the job ran. **A gate that cannot be back-tested
+  on a stored output cannot be audited.** Add `--as-of <ISO>`; judge a stored output at its own mtime.
+- **Live reads (RPC/API) have no file behind the number, so provenance reds them — correctly.** Do not add an
+  exemption: **make the job record its measurements to a file and cite that file.** "It came from the chain" is
+  not a citation.
