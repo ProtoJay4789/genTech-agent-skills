@@ -1,7 +1,7 @@
 #!/bin/bash
 # cron-verify.sh — run a job's output through preflight BEFORE it is delivered.
 #
-# <the user>, 2026-12-21: "Cron jobs that can verify they are accurate before deploying, or catching errors
+# Jordan, 2026-12-21: "Cron jobs that can verify they are accurate before deploying, or catching errors
 # before I do."
 #
 # The shape of every cron failure we have shipped is the same: the job produced a plausible report, the
@@ -25,13 +25,17 @@ set -u
 SLUG="${1:?usage: cron-verify.sh <slug> --sources 'f@24,…' -- <cmd…>}"
 shift
 SOURCES=""
+ANNOTATE=""
 CONTRACT=""
 while [ $# -gt 0 ]; do
   case "$1" in
-    --sources)  SOURCES="$2"; shift 2 ;;
-    --contract) CONTRACT="$2"; shift 2 ;;
-    --)         shift; break ;;
-    *)          break ;;
+    --sources)          SOURCES="$2"; shift 2 ;;
+    # bq174: human-progress inputs are measured and REPORTED, never a veto. Declared per path here, at
+    # the call site — a job cannot ask for a softer gate in general, only for a named file.
+    --annotate-sources) ANNOTATE="$2"; shift 2 ;;
+    --contract)         CONTRACT="$2"; shift 2 ;;
+    --)                 shift; break ;;
+    *)                  break ;;
   esac
 done
 
@@ -58,16 +62,27 @@ if [ -n "$SOURCES" ]; then
   IFS=',' read -ra S <<< "$SOURCES"
   for s in "${S[@]}"; do ARGS+=(--source "$s"); done
 fi
+# bq174 — the annotate specs ride the same argv shape AND the receipt. `annotate:` in the run log is what
+# makes a softened check auditable later: without it, a job that excused its own stale input leaves no trace.
+LOGSRC="$SOURCES"
+if [ -n "$ANNOTATE" ]; then
+  IFS=',' read -ra A <<< "$ANNOTATE"
+  for s in "${A[@]}"; do
+    [ -n "$s" ] || continue
+    ARGS+=(--annotate-source "$s")
+    LOGSRC="${LOGSRC:+$LOGSRC,}annotate:$s"
+  done
+fi
 [ -n "$CONTRACT" ] && ARGS+=(--contract "$CONTRACT")
 
-REPORT=$(python3 <profile>/scripts/cron-preflight.py --output "$OUT" "${ARGS[@]}" 2>&1)
+REPORT=$(python3 /opt/data/profiles/gentech/scripts/cron-preflight.py --output "$OUT" "${ARGS[@]}" 2>&1)
 prc=$?
 
 # ── THE RECEIPT THAT OUTLIVES STDOUT (added 2026-12-21, Proto J's D6) ────────────────────────────────
 # The preflight report only existed on stdout, and a cron's stdout may be trimmed to a preview — so the
 # evidence a job was gated lived outside the gate. Same shape as brain-write.sh: append one machine-readable
 # line per invocation, and echo the report to stderr so it also rides the cron log.
-python3 - "$RUNLOG" "$SLUG" "$prc" "$SOURCES" "$OUT" "$REPORT" <<'PY' 2>/dev/null || true
+python3 - "$RUNLOG" "$SLUG" "$prc" "$LOGSRC" "$OUT" "$REPORT" <<'PY' 2>/dev/null || true
 import json, os, sys, datetime
 log, slug, rc, sources, out, report = sys.argv[1:7]
 ok = [l for l in report.splitlines() if "✅" in l]

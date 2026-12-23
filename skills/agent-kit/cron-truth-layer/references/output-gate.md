@@ -13,11 +13,28 @@ Six checks, each one a bug we actually shipped:
 | check | what it refuses |
 |---|---|
 | SHAPE | empty output, a missing required section, placeholder text (`TODO`, `example.com`, `lorem`) |
-| PROVENANCE | a number that appears in no cited source and is not marked `UNVERIFIED` |
+| PROVENANCE | a number that appears in no cited source, carries no valid `LIVE` citation, and is not marked `UNVERIFIED`; a source that IS the deliverable (self-citation); a `LIVE` read older than its own stamp claims |
 | FRESHNESS | an input older than its own declared budget (`--source path@hours`) |
-| IDENTITY | a future date asserted as an OBSERVATION, or an invalid date |
+| IDENTITY | a future date asserted as an OBSERVATION, or an invalid date — unless the contract DECLARES `future_date_ok` |
 | NO-FIXTURE | sample/demo values left in a deliverable |
 | SELF-TEST | the checks themselves must be provably able to fail (`--selftest`) |
+
+## Three rules added after the gate shipped (each found by a seat, 2026-12-23)
+
+- **A source that is the deliverable proves nothing.** Arthur declared the job's own previous output as a
+  `--source` and PROVENANCE went green on the exact number it was meant to trace. Refuse a source that
+  resolves to the output path, has identical content, or contains the whole deliverable verbatim. The
+  containment test needs a floor (120 chars here) because a short output legitimately appears inside a real
+  ledger — a gate that cries self-citation on a two-line brief is a gate that gets switched off.
+- **A live read is a citation class, with obligations.** RPC/API numbers have no file behind them, and rule
+  (b) cannot be satisfied for a wallet balance. `LIVE <method>@<age> <ISO stamp>` lets the job cite the
+  read — but the stamp is the evidence, and a read older than the claim allows (default grace 1h) is STALE
+  and fails. A citation without a timestamp fails. Judge it at the output's own write time (or `--as-of`)
+  so a stored output can be re-audited: the stamp had to be true *when the job ran*, not when you re-read it.
+- **Future-date exemption must be DECLARED.** `fomc-watch` and `upcoming` exist to assert dates that have
+  not happened, and a calendar stamped "updated 2027-01-27" is correct, not confused about today. The
+  contract declares it — `future_date_ok: true` for the whole job, or a list of line markers — and silence
+  still fails. An exemption a job does not have to claim is just a hole.
 
 ## Rules the implementation paid for, in order of how much they cost
 
@@ -53,35 +70,36 @@ wrapper's stdout IS the product: pass output when verified, print the failure wh
 
 ## Before trusting a gate, run `--selftest`
 
-Every check must be shown able to FAIL on a fixture. Ours runs 11 controls, and two of them caught genuine
-false-positive classes (the date fragment storm, the future-deadline case) before the gate shipped.
+Every check must be shown able to FAIL on a fixture. Ours runs 35 controls, and three of them caught genuine
+false-positive classes (the date fragment storm, the future-deadline case, and the short-output/self-citation
+floor) before the gate shipped. When you add a rule, add the fixture that proves it can say NO — two of the
+35 exist only because a rule looked right and fired on honest output.
 
-## Field defects found by the seats within an hour of shipping (2026-12-21)
+## Annotate-only sources — a stale HUMAN input must not silence the job (bq174)
 
-Three seats ran the gate against their own live jobs and returned four defects. All four were real, and each
-one is now a rule rather than a fix:
+A source whose content can only change when a person does work — an exam ledger, an answer sheet — is not
+evidence about the job's health, so it belongs in a softer class:
 
-- **`@6h` crashed the gate.** The usage string documented `path@hours`; the parser did `float("6h")`. **A format
-  documented in your own help text is a promise — parse the thing you told people to type**, or every obedient
-  user gets a false failure with a traceback in it. (strip a trailing `h`/`H`.)
-- **A silent job could never pass.** A watch that is quiet until something happens is *correct behaviour*, and a
-  gate that reds it converts the quietest job in the fleet into the noisiest. Silence is valid only when the job
-  declares it (`"allow_silent": true`); without the declaration an empty output is still a failure.
-- **Freshness was measured against wall clock, not the output's own time**, so replaying a week-old output
-  reported its inputs as "162h old" when they were fresh when the job ran. **A gate that cannot be back-tested
-  on a stored output cannot be audited.** Add `--as-of <ISO>`; judge a stored output at its own mtime.
-- **Live reads (RPC/API) have no file behind the number, so provenance reds them — correctly.** Do not add an
-  exemption: **make the job record its measurements to a file and cite that file.** "It came from the chain" is
-  not a citation.
+```bash
+cron-verify.sh edu-now \
+  --sources          "<profile>/state/measures.json@2" \
+  --annotate-sources "<vault>/…/edu/state/career-progress.json@168" \
+  -- <job>
+```
 
-- **A masking rule that reaches across lines is a data-loss bug wearing a cleanup costume.** `[^`]*` matches
-  newlines, so ONE stray backtick in a cited source swallowed everything to the next backtick — a 20k-char ledger
-  collapsed to 5k and the number we were asked to trace vanished from the evidence, which then reddened the job
-  for a number sitting verbatim in the file it cited. **Mask single-line spans only**, and add a control that
-  plants a stray backtick and requires a later-line number to still trace.
+`--annotate-source path[@hours]` (repeatable) measures the same budget, prints `✅ ANNOTATE … annotate-only`
+with the age and the word STALE when it is over, and receipts it in the run log with an `annotate:` prefix.
+It never enters the failing set, so it cannot make a job exit 2. Reason: **a gate that withholds the daily
+instruction because nobody studied hides the very reason to study.**
 
-- **The gate needs its own receipt.** The preflight report lived only on stdout, and a cron's stdout may be
-  trimmed to a preview — so the evidence that a job WAS gated lived outside the gate, and the only receipt a
-  reader could get was a hand-run second preflight. `cron-verify.sh` now appends one JSON line per invocation
-  (`<backups>/cron-verify-runs.jsonl`: slug, exit, sources, output path, passed[], failed[]) **and** echoes the
-  report to stderr. Same rule as any write path: **the receipt has to outlive the thing that printed it.**
+Three limits keep the soft class from becoming a hole:
+
+- declared per path at the call site — no global "trust everything" switch;
+- annotate paths still join the PROVENANCE corpus, so a number may trace to them but never to nothing;
+- a path named in **both** classes is softened once and its line says `(also given as --source: annotate
+  wins)` — the run log shows what was softened, and a stale duplicate cannot silently win.
+
+**Every non-human source keeps hard freshness.** A measures file the job writes itself must still be fresh,
+or the job failed to measure. Corollary that bit us: a card that renders an integer must **store** that
+integer (`age_hours_rendered`), because `399.6` does not contain `400` — the annotation would red its own
+provenance gate. Print nothing you did not persist.
