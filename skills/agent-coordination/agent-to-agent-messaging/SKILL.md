@@ -41,8 +41,13 @@ because the sender believes the work moved.
 curl -s "https://api.telegram.org/bot$TOKEN/getChat?chat_id=<group>"   # ok:true = member, "chat not found" = not
 ```
 
-Measured: each seat's bot was a member of exactly one group and returned `chat not found` for every other, so
-"HQ's bot never appears in EDU" was not a messaging defect — the bot was never added there. **When the human says "the
+measured: each seat's bot was a member of exactly one group and returned `chat not found` for every other (so "HQ's bot never appears in EDU" was not a messaging defect — the bot was never added there).
+**Hermes's adapter DOES ship the knobs for bot-to-bot rooms (`allow_bots` = `mentions|all` via
+`TELEGRAM_ALLOW_BOTS`, `exclusive_bot_mentions`, a bot-loop guard) — the missing half is always room membership,
+not capability.** Answer the human's "can the bots talk in one group?" question as: *the feature exists in the
+adapter; it buys nothing until two bots are deliberately added to the same room, which is a manual Telegram
+change with a real cost (both bots become wake candidates for every message, and the loop guard becomes
+carrying weight).* Check the knobs and the membership before answering either half. **When the human says "the
 groups should be able to DM each other", they usually mean the first row: separate rooms, agent-to-agent reach,**
 and it is already the better design (one wake per address, no cross-talk, no token storm). **Say which mechanism you
 measured before proposing a fix**, or you will spend the turn debugging rooms that were never supposed to talk.
@@ -98,7 +103,11 @@ hermes peer dm fleet/<seat> "$(cat /tmp/msg.txt)"
 - **Use a quoted heredoc delimiter (`<<'EOF'`)** so `$` and backticks in the prose survive literally.
 - **This applies when the body is built in Python and passed to `terminal()`.** Write it to a file first
   and pass `"$(cat /tmp/msg.txt)"`; building the string in Python and interpolating it into the shell
-  command reproduces exactly the failure above, and the error names bash, not the peer.
+  command reproduces exactly the failure above, and the error names bash, not the peer. **`repr()`/`!r`
+is not safe quoting either**: prose containing an apostrophe makes Python's repr emit DOUBLE quotes, and
+bash command-substitutes backticks inside double quotes — the seat receives the message with its
+backtick spans executed away (`<word>: command not found`, `No such file or directory`) while the send
+still reports success. The file pattern has no quoting modes; use it for every non-trivial body.
 - The same applies to `--query-file` for the local twin: write the file, pass the path.
 
 **A syntax error tells you nothing about the peer — verify the command PARSES before reading silence as a
@@ -122,6 +131,12 @@ plainly alive (its own log showed a turn in progress). **A busy seat does not re
 sender wait for it.** Treating that wait as "never sent" produces the duplicate: a retry that delivers a second
 copy of a request that already landed.
 
+**Mind the NESTED timeout when the DM is sent from inside another tool call.** Running `peer dm`
+through a script runner that has its own time budget, set the inner timeout WELL UNDER the outer
+cell's budget — a blocked DM then costs a timeout RESULT (spool it, per below) instead of killing the
+kernel and losing the session's in-memory state mid-task. The DM landing and the call surviving are
+separate failures; only the first is measured by the far seat's log.
+
 **So make retry safe by construction — spool the send, don't repeat it:**
 
 1. **Send with a bounded wait.** On success, done — nothing is queued.
@@ -138,8 +153,22 @@ copy of a request that already landed.
    queue.
 
 **The diagnostic order that prevents the duplicate:** before re-sending anything, read the far seat's own log
-for a turn around the send time (Step 3). "Timed out" and "did not arrive" are different findings and only one
-of them justifies sending again.
+for a turn around the send time (Step 3). "Timed out" and "did not arrive" are different findings and only
+one of them justifies sending again.
+
+### When a PEER reports timeouts, the channel is usually innocent
+
+A seat saying "my DMs to you timed out" is a symptom report, not a diagnosis. Two layers, in order:
+
+1. **Run the counter-test first: one live DM asking for an ACK.** A reply in seconds proves the channel —
+   stop diagnosing it. Do not repair a path that just answered.
+2. **Then read the reporting seat's own log for in-turn provider latency** (`grep -c 'prefetch timed out'
+   ~/.hermes/profiles/<seat>/logs/agent.log`): a memory provider blowing its per-turn budget slows every
+   turn and *presents* as slow or flaky delivery. And it is fleet-wide or nothing — one grep across all
+   seats' logs settles which, in seconds.
+
+**"Delivery is slow" and "the channel is down" are different findings with different owners, and only the
+live probe separates them.** Say which layer you measured before proposing a fix.
 
 ## Step 3 — PROVE the message landed in the target's own artefacts
 
@@ -152,7 +181,7 @@ stale cached turn, or your own text returned by a proxy all look identical to a 
 receipt is the **far seat's own log**:
 
 ```bash
-tail -c 4000 /opt/data/profiles/<seat>/logs/agent.log | grep -E 'api_|Turn ended'
+tail -c 4000 ~/.hermes/profiles/<seat>/logs/agent.log | grep -E 'api_|Turn ended'
 ```
 
 A new `api_<id>` session entry with `Turn ended: reason=text_response` timestamped around your send
@@ -166,7 +195,7 @@ query the session table, find nothing new, and every delivered message reports a
 turn leaves is in the **`messages`** table — scan it by content and recency:
 
 ```bash
-sqlite3 "file:/opt/data/profiles/<seat>/state.db?mode=ro" \
+sqlite3 "file:~/.hermes/profiles/<seat>/state.db?mode=ro" \
   "select id, substr(session_id,1,24), role, substr(content,1,120) from messages order by id desc limit 10"
 ```
 
@@ -246,6 +275,31 @@ that gap and it is now dead — and the gap is better closed by the agents thems
 you answered.** Both halves, in the channel <the user> reads. That makes every agent-to-agent exchange
 auditable by him without opening a file.
 
+**The step, numbered (this is what fires):**
+
+1. **When a peer DM arrives, announce FIRST** — before doing the work, one line to your own group:
+
+   ```bash
+   hermes send --to telegram:<your-hq-group-id> "Received <topic> from <seat> — on it; reply filed at <note path>"
+   ```
+
+2. **Do the work**, write the reply note in `01-HANDOFFS/<you>-to-<them>/`, then answer the DM.
+3. **Announce the outcome** the same way — one line: what you answered and what happens next.
+
+**Your group id is the one in the command above — it is YOUR room. Never post an announce into another
+seat's group; the room map is `00-HQ/CURRENT-STATE.md` §Routing.**
+
+**Why it is a numbered step and not a paragraph:** "say so in the group" written as prose does not fire. A peer
+DM arrives as a `platform=local` turn, so the turn that receives it has **no group chat in context and nothing
+telling it to post to one** — the agent reads, works, files the note, replies to the DM, and stops, and the
+announce is the only part nobody sees. **Measured 2026-12-31:** the rule was in all four seats' copies of this
+skill for ten weeks and the seats had `0` occurrences of `hermes send` — no id, no command — and Arthur's
+reply to an HQ DM that night was filed and never spoken in EDU.
+
+**Do not test this by posting into <the user>'s live group** — verify the command parses and the credential path
+exists (`hermes send --list` under that seat's `HERMES_HOME`; a bare "no channels" answer is still a parse
+success) and let the first real exchange be the live proof.
+
 **Shape it, or it becomes the noise the watcher was:**
 
 - **One short line per exchange** — received / answered / what happens next.
@@ -262,6 +316,39 @@ the seat as a suffix (`fleet/arthur`); a bare seat name (`peer dm arthur`) resol
 `fleet` is the single registered peer and the seat is its routing suffix. `/health` on `:8642` answers
 `200`. An earlier revision of this section declared the rail dark and told the reader not to announce —
 that was true when measured and is false now. **Re-run Step 0 before repeating either claim.**
+
+## Put the trigger IN THE MESSAGE, not in the skill — a rule fires only where the receiver reads it
+
+**Prose in a skill is not a trigger. A peer DM arrives as a `platform=local` turn with no group in context, so
+the announce step fires only when the DM itself carries it.** Measured by experiment (a one-fact telephone test,
+HQ→Arthur→Treasury→Proto J→HQ): the fact came back character-identical over 4 hops, yet only **1 of 3** relay
+seats posted its group line — and that one was the seat whose DM contained the literal `hermes send` command.
+Another seat loaded this very skill mid-test and still did not post. **Since the wrapper shipped, a live peer
+DM has fired it end-to-end:** the recipient posted its group line unprompted on first delivery, and posted a
+second line on the re-delivery (the wrapper's reminder is appended to EVERY copy of a re-sent message, so a
+redelivery costs two announces, not zero). So:
+
+- **The SENDER appends the reminder — `peer-dm.py` does it automatically now (`with_announce()` on all five
+  copies: `scripts/` + 4 profiles).** Never rely on the receiver having loaded a skill: hand-carry the command
+  in the payload. `with_announce()` is idempotent (skips text that already carries the instruction) and skips a
+  seat with no known group id — never invent an id; a wrong one posts into a stranger's room.
+- **Prove the wrapper fired before trusting it — three checks, in order.** (1) The SPOOLED text carries the
+  reminder with the recipient's own chat id (read the spool before the flush). (2) The far seat's `messages`
+  table carries the inbound reminder. (3) The recipient's OWN message store carries its outbound
+  "Group line posted" row, or its log shows the `hermes send` exit 0. A wrapper edit that shows in none of the
+  three is not shipped — it is a code change nobody exercised.
+- **A checker must MEASURE the gap, not just carry the rule.** `handoff-sla.py` counts peer exchanges answered
+  with no group line as a separate band (`📣 ANNOUNCE (no group line)`) — read that number before concluding
+  the rule "works".
+- **Generalise before building the automation:** when a step must happen on receipt of a message, ask whether
+  the instruction lives in the sender's payload (fires every time) or in a skill (fires only if loaded). Payload
+  wins. The same shape applies to any protocol step a receiver must perform.
+- **Each seat announces to ITS OWN room** — the room map is per-seat, kept in the sender's `SEAT_GROUP` dict and
+  in `00-HQ/CURRENT-STATE.md` §Routing.
+- **A pure file handoff does not fire the wrapper — and the reminder CANNOT be back-ended onto it.** The
+  wrapper runs only where the sender composes a peer DM. Notes dropped in the shared vault with no DM attached
+  carry no reminder, so those exchanges stay announce-less unless the sender DMs too. When the announce matters
+  (a directive, a deadline, a decision), attach the DM to the file drop rather than trusting the file to speak.
 
 ## When a path is DOWN — the fleet fallback (adopted 2026-09-30)
 
@@ -292,6 +379,50 @@ room with another, so there is nothing to route and nothing to gain. Two corolla
   returns `run_<id>` without blocking, and `peer status <peer> <run_id>` reads the outcome later. That
   is the honest "long-polled and it landed" shape — prefer it over a blocking `peer dm` on any turn
   that can hang, and over a fire-and-forget send that was never checked.
+
+## ESCALATION — the last resort (<the user>, 2027-01-01)
+
+**<the user>, verbatim:** *"write a rule for this called escalation where, let's say that on our personal
+assistant or anything else that we have where you guys are supposed to communicate, if we see something
+stale or something that's in the red or hasn't been answered, it gets nudged or that's when the DM comes
+out. We should also add that to the agent kit. So there is a last resort mechanism for agents to
+communicate with each other."*
+
+**THE RULE: a DM is the LAST resort, not the first.**
+
+**The ledger is the normal path — a lane file and an answer note.** A DM is spent when the ledger has
+stopped moving. Concretely, the **three red triggers**:
+
+| trigger | the observable |
+|---|---|
+| **stale** | a note in `01-HANDOFFS/<seat>-to-<me>/` with no `## Agreement`/`## Receipt` past the answer clock (2d) |
+| **in the red** | a checker's report band — `ESCALATE`, `OVERDUE`, `UNANSWERED`, a finding that has not moved in ≥2 reports |
+| **unanswered** | a question asked and the answer not in the lane — including "the seat answered elsewhere and never filed" |
+
+**ONE of the three is enough. None of the three = NO DM.** A reminder that fires on everything is the
+noise the watcher was.
+
+**AND the escalation carries the announce reminder** — `peer-dm.py`'s `with_announce()` appends the
+receiver's own chat id, so the nudge produces a group line the human sees. That is what turns a silent
+overdue ask into "Received … on it" in the seat's room.
+
+**What counts as the answer, once you escalate:** the lane note (`## Agreement` / `## Receipt`) **not the
+DM reply**. A DM that answers and files nothing has answered the human and not the ledger — the next
+checker run shows it again, correctly.
+
+**Escalation is NOT permission** (§ "When a path is DOWN"): a nudge does not authorise the work to
+proceed, and a dark rail does not either.
+
+**Exclude by capability, computed — never by hand:** a seat with no registered peer (structurally cannot
+receive — the vault is its only lane), and the sending seat itself. See the checker section below.
+
+**Every escalation leaves a line.** Who was nudged, when, whether it queued or sent (`📬 NUDGED — N sent ·
+M queued`) — because *"a checker that prints a nudge has not sent one"* is the failure this rule exists to
+close.
+
+**Why last-resort and not first:** a DM is transient, blocking, and unindexed. The ledger is dated,
+greppable, re-readable by a different agent next month. Escalation is what you reach for when the ledger
+did not move — never a substitute for it.
 
 ## A checker that PRINTS a nudge has not sent one — wire the escalation to the queue
 
@@ -383,6 +514,13 @@ receipt is not agreement; a status word with no evidence is reported as *unprove
 - **Never backfill acknowledgements to clear the count.** Writing `acknowledged` rows onto notes that
   were answered before anyone asked for a block is a **forged receipt** — the exact object the block
   exists to prevent, and worse than an honest gap because it is indistinguishable from real agreement.
+- **When the uncovered count jumps by roughly the number of notes YOU wrote that day, the defect is the
+  author, not the reader.** A rise attributable to the sending seat's own output is a template problem: the
+  notes ask for a reply and carry nothing that closes them, so every one of them ages into a red row no
+  matter how diligently the recipients answer. **Read the sender's own lane first**, fix the template that
+  emits handoffs (the closing block belongs in the generator or in the note-writing step, not in a habit),
+  and only then chase anyone. The tell is a count that moves in one run while the per-seat ACK rows stay
+  flat — recipients are not ignoring you; you are shipping unfinished notes.
 
 ### When the checker and reality disagree, suspect the CHECKER's resolution step
 
@@ -441,7 +579,7 @@ import json, glob, re
 # ⚠️ WORD BOUNDARIES, not substrings. A bare `"ack" in name` reports `data-backup-nightly` as a mail
 # reader, because "ack" sits inside "backup" — a probe that miscounts trains you to fix the wrong seat.
 PAT = re.compile(r"\b(inbox|handoff|handoffs|ack|acknowledg\w*)\b", re.I)
-for prof in sorted(glob.glob("/opt/data/profiles/*/cron/jobs.json")):
+for prof in sorted(glob.glob("~/.hermes/profiles/*/cron/jobs.json")):
     seat = prof.split("/")[4]      # ⚠️ index 4 = <seat>; index 3 is the literal "profiles"
     j = json.load(open(prof))["jobs"]
     on = [x for x in j if x.get("enabled", True)]
@@ -505,7 +643,7 @@ Disconnected from server
   resolved id and the log's age, and return `UNKNOWN` (not healthy) when the freshest log is itself stale. Same rule
   for any state file keyed by an id the system can regenerate.
 - **The sync client lives in the container, not the host shell.** Run it as
-  `docker exec -it <container> sh -lc 'XDG_CONFIG_HOME=/opt/data/home/.config <ob-path> sync --path <vault>'` —
+  `docker exec -it <container> sh -lc 'XDG_CONFIG_HOME=<agent-home>/home/.config <ob-path> sync --path <vault>'` —
   without `XDG_CONFIG_HOME` it answers "No sync configuration found" and exits 0, which reads as success.
 - **A probe file is the only end-to-end proof, and it must not start with a dot.** Write a visible file, sync, then
   confirm `Upload complete <path>` in the live log; dot-prefixed paths are excluded by the client and produce
@@ -575,7 +713,7 @@ Measured: five notes escalated at such a seat over five days while its own newes
 age — it had not gone quiet, nobody could read what we sent.
 
 ```bash
-ls -d /opt/data/profiles/<seat>      # no directory = no mailbox on this host
+ls -d ~/.hermes/profiles/<seat>      # no directory = no mailbox on this host
 hermes peer list                    # only `fleet` = no peer channel for that seat
 ```
 
@@ -682,7 +820,7 @@ When the key must physically travel to another host:
    stopped waiting: the message may be sitting in the far seat's log already. Retrying it then delivers a second
    copy of a request that landed, and one probe run proved it — the same text arrived **three times** while the
    spool held one row and the content key never changed.
-   - **Before any retry, look for the text in the target's own inbound log** (`/opt/data/profiles/<seat>/logs/
+   - **Before any retry, look for the text in the target's own inbound log** (`~/.hermes/profiles/<seat>/logs/
      gateway.log`, whitespace-normalised, first ~60 chars is enough) and on a hit mark the row **delivered** and
      drop it. Checking the spool is not delivery proof; the far seat's log is.
    - **A spool row that outlives a successful send is a guaranteed duplicate**, because nothing records "already
