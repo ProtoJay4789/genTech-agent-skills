@@ -29,6 +29,12 @@ tags: [security, audit, vulnerability, pen-test, mcp, agent-security]
 > loops, agent memory, prompt injection as a *delegation boundary* failure — our threat model),
 > `references/CLOUD-AND-DEPLOYMENT.md` (ingress/proxy/edge identity — our Cloudflare + nginx
 > surface), `references/WEB-PROTOCOL-AND-AUTH.md`, `references/SUPPLY-CHAIN-AND-RELEASE.md`.
+>
+> **A third-party agent skill / plugin you were asked to install or assess?**
+> `references/auditing-third-party-agent-skills.md` — the read-only procedure: license first (no LICENSE =
+> nothing may be copied), install hooks, CODE hosts vs DOC host literals, key-handling false positives, test
+> fixtures that look like attacks, the four money-path guards, and grading the SKILL.md instructions rather
+> than the announcement that surfaced it.
 
 # Security Audit
 

@@ -17,6 +17,12 @@ metadata:
 
 # Telegram group routing
 
+## When the question is "should we move to Discord?"
+
+Score the platform by reading the adapter code, not the marketing — the measured comparison, its
+setup gates (privileged intents) and the migration rule live in
+`references/discord-fleet-comparison.md`.
+
 ## When to Use
 
 Several bots and/or humans share one Telegram room, and you must decide who answers, who may run
@@ -33,14 +39,14 @@ Two commands, no messaging, decided on evidence:
 
 ```bash
 # who is actually in a room — the ONLY proof a bot can see it
-grep -rho 'chat=-[0-9]*' /opt/data/profiles/<seat>/logs/*.log | sort | uniq -c
+grep -rho 'chat=-[0-9]*' ~/.hermes/profiles/<seat>/logs/*.log | sort | uniq -c
 # who is allowed to give the bot orders at all
-grep -E '^TELEGRAM_ALLOWED_USERS=|^TELEGRAM_ALLOWED_CHATS=' /opt/data/profiles/<seat>/.env
+grep -E '^TELEGRAM_ALLOWED_USERS=|^TELEGRAM_ALLOWED_CHATS=' ~/.hermes/profiles/<seat>/.env
 ```
 
 **A seat that has never logged inbound from a chat cannot be reached there — no setting fixes
 absence.** Measured 2026-11-06 on this fleet: each of the four seats has exactly ONE room in its
-inbound (`gentech` HQ, `arthur` EDU, `gentech-treasury` Strategies, `protojay` Social). No room is
+inbound (`gentech` HQ, `arthur` EDU, `Treasury` Strategies, `protojay` Social). No room is
 shared. So the multi-bot-in-one-room features below buy **nothing** here, and enabling them would not
 create the overlap. Say that rather than shipping a feature that looks like progress.
 
@@ -114,3 +120,15 @@ Deliberately NOT adopted from Hermes's design:
   authentication wants the `NNNN:AA…` token.
 - **Widening a gate to 'fix' a silent seat usually widens it for the wrong party.** Turn it on in one
   room, with a human watching, or not at all.
+- **An allowlist ID is copied character-for-character from the source of record — never re-typed.
+** A collaborator's Telegram ID silently fails when copied one digit short, and the symptom (every
+message from that person ignored) looks like the allowlist not working rather than the ID being
+wrong. Verify the digit count against the collaborator record before writing it, and when a fix is
+made, propagate it to EVERY seat profile carrying the same allowlist — a fix on one seat while
+others keep the wrong value produces a person whose messages work on one bot and vanish on the rest.
+- **Granting a collaborator operator authority over one room for a window:** fix the allowlist on
+all seats FIRST (a wrong ID means the whole window is silent), then confirm membership with
+`getChatMember` — `is_member: true` and `can_send_messages: true` is the proof, an invite link sent
+is not. Write the operator line (who, window, authority, limits) into the seated agent's own memory
+with a backup of the old memory, and ask before pausing or re-pointing that room's scheduled cron
+posts — a change of operator is not consent to silence the room's automation.

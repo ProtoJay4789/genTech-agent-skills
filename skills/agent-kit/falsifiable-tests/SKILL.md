@@ -43,6 +43,15 @@ same service, and only one of them was the name a buyer searches for.
 - **A generated surface needs the same check as a hand-written one** — generation stops drift at the source,
   not in the artifact, and the artifact is whatever the last deploy uploaded.
 
+### An ESCAPE condition looser than its DETECTION condition is a fail-open gate
+
+A guard that excuses a finding when it sees "acknowledgement" has a second matcher — the excuse — and a loose excuse auto-clears every present and future finding. Measured: a drift probe excused any record carrying a date token, but the record named the current date for an unrelated reason — every correction was excused forever, and the probe reported clean while the drift it was built for sat in front of it.
+
+- **The escape condition must be at least as strict as the detection condition.** If flagging requires matching a specific record+note pair, excusing may not accept less — otherwise the gate's default state is clean regardless of the world.
+- **Anchor the excuse in STRUCTURE, not in prose keywords.** A closing convention written by the closer (a `## Receipt` heading block naming the corrected item) is a fact; the word REVISED or a bare date anywhere in a body is a coincidence. Grep the corpus for the convention first — if the artifacts already carry it, the probe should read it, not guess at synonyms.
+- **Classify prose by the artifact's own convention, not by keyword presence.** A note that addresses the decision-maker is an ask; a report that mentions the word "decision" is not — and closing an ask addressed to the user silently discards a pending decision.
+- **After fixing the excuse, re-prove BOTH directions on the real artifact:** a genuinely stale record must fire, and a properly receipted one must stay silent. Clearing a stuck flag and killing the firing in the same edit is the classic outcome.
+
 ### To falsify a "wrong vs right" pair, CONSTRUCT the input that separates them
 
 When a test proves an anti-pattern is a bug — the naive packer, the proximity parser, the greedy

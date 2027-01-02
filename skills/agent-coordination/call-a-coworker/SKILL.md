@@ -115,8 +115,8 @@ spends a cycle arguing with a ghost.
 ### 2 · Ask the owner — both channels, in this order
 ```bash
 # The canonical sender. Flags, NOT positional args — a positional seat+text is rejected.
-python3 /opt/data/scripts/peer-dm.py --seat gentech-treasury --text "…"
-python3 /opt/data/scripts/peer-dm.py --seat arthur         --text "…"
+python3 <agent-home>/scripts/peer-dm.py --seat gentech-treasury --text "…"
+python3 <agent-home>/scripts/peer-dm.py --seat arthur         --text "…"
 ```
 **A `⏳ QUEUED` reply means the ask was SPOOLED, not that it will arrive.** The seat was busy inside the answer
 window, so the message went to the spool file and `peer-dm-flush.sh` retries it on cron (every 20 min). **Do not
@@ -126,10 +126,26 @@ that the ask exists.
 **But the spool is best-effort, and the vault note is the delivery of record — never let a queued row stand in for
 the note.** Two properties of the implementation make a queue an *unverified* delivery, not a receipt:
 
-- **The spool is ONE shared file, not one per sender** (`profiles/gentech/state/dm-spool.jsonl`), and it is written
-  with a read-modify-write, no lock. **Two seats enqueuing in the same instant can lose a row.** Reproduce before
-trusting any queue you have not tested: fire N concurrent enqueues of distinct texts and compare rows on disk to
-  attempts — a shortfall at 60 attempts means the loss is rare, a shortfall at several hundred means it is real.
+- **The spool must belong to the SENDER, and a flush must know whether the message already ARRIVED.** Audited
+  as one tool, four silent defects, each of which makes a queue lie:
+  1. **The path was hardcoded to one seat's profile.** Every seat running the tool wrote its outbound queue
+     into that one seat's state dir, so a message *addressed to* that seat was later retried *by* that seat *to
+     itself* — an inbound loop, and the reason the same handoff can arrive three times. **Scope the spool to the
+     sending profile** (`HERMES_PROFILE_DIR`), never to a fixed seat.
+  2. **Delivery was conflated with REPLY** — the client posts, then waits for an answer, so a slow seat's timeout
+     read as "not delivered" and the row was retried, delivering identical text up to five times. Before any
+     retry, **check the target's own `logs/gateway.log` for the text**; if it is there, the delivery happened and
+     only the answer is missing.
+  3. **Two flushes could overlap with no lock**, so one row could be delivered by both writers. Hold a lock
+     across the read-modify-write, and prove it with two racers against one labelled row.
+  4. **A non-zero exit counted as success and the row was deleted** — a failed hand-off was indistinguishable from
+     a successful one. Treat a non-zero exit as failure, whatever the speed.
+
+  **The diagnostic that saves the most time:** a colleague repeating a handoff you already answered is a symptom
+  of YOUR transport, not their nagging. Read their gateway log before replying a second time — and when you find
+  a duplicate, fix the sender and tell them, or they will keep re-sending a message that arrived.
+  *(The delivery-versus-reply root cause is also stated in the merged block at the end of this file; that block is
+  the second writer's evidence for the same rule, not a second rule.)*
 - **A queued message is never re-validated against reality.** It is delivered verbatim minutes or hours later, so a
   nudge queued at 10:31 can arrive after the item it complains about was closed at 10:33. **Read the spool row's
   `queued_at` and compare it to your own closure timestamp before doing the work again** — if your fix predates the
@@ -144,6 +160,28 @@ that says whether the message landed. A client timeout is not a delivery failure
 seat's own `logs/gateway.log` (`inbound message: platform=local user=api-peer msg='…'`), never from your
 client's silence. **Symptom to recognise: a seat that keeps repeating the same handoff is usually a seat whose
 ACK never reached the asker — check the spool before re-sending.**
+
+### 3 · Match the RECEIVING side's log schema, not the text you sent
+
+**A delivery check that looks for your own message text fails against any gateway that logs only its
+length.** Measured 2026-12-24: the sender searched the target's `gateway.log` for the first 60 characters of
+the message, while that gateway recorded arrivals as
+`inbound message: platform=local user=… chat=… msg_len=3112 reply_to_id=None` — **no text at all**. Every
+retry therefore looked undelivered, and **one message was delivered four times** (19:27, 19:32, 19:33,
+19:35). The seat read the same ruling four times and nothing in either log said why.
+
+- **Read one arrival line of the target's log before writing the matcher.** Its schema decides the check:
+  text, `msg_len=`, a message id, or nothing usable.
+- **Match every form the log offers** — text OR `msg_len=<len(text)>` on an `inbound message` line — and if
+  neither is present, report `UNDELIVERABLE TO CONFIRM` rather than retrying blind.
+- **On a retry, the floor is the row's age, not this attempt's start.** A spooled message was delivered by an
+  earlier attempt; a detector scoped to "since I started this attempt" can never recognise it and re-sends
+  forever. Use the spool row's first-seen time (a day's lookback is enough) with a 2s clock-skew allowance.
+- **Keep the content key as the duplicate guard, not the log.** The log is evidence; the key is prevention.
+
+**This is the delivery-vs-reply failure one layer down:** the client confused *posted* with *acknowledged*;
+this checker confused *my text* with *their schema*. Both end with a message sent repeatedly to a colleague
+who already has it.
 
 **Then write the vault handoff — it is the delivery of record.** A DM that lands nowhere is silence.
 

@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [MCP, Tools, Integrations]
-    related_skills: [mcporter]   <!-- ⚠️ not installed (checked 2026-11-17): no skill named `mcporter` exists on this seat -->
+    related_skills: [mcporter]   # mcporter is NOT installed on this seat — no such skill exists
 ---
 
 # Native MCP Client
@@ -23,7 +23,7 @@ Use this whenever you want to:
 - Connect to remote HTTP/StreamableHTTP MCP servers
 - Have MCP tools auto-discovered and available in every conversation
 
-For ad-hoc, one-off MCP tool calls from the terminal without configuring anything, see the `mcporter` skill instead.
+For ad-hoc, one-off MCP tool calls from the terminal without configuring anything, use the HTTP transport above with `curl`/`terminal` — the `mcporter` skill is NOT installed on this seat.
 
 ## Prerequisites
 
@@ -160,6 +160,10 @@ The subprocess inherits a **filtered** environment (see Security section below) 
 ### HTTP / StreamableHTTP Transport
 
 For remote or shared MCP servers. Requires the `mcp` package to include HTTP client support (`mcp.client.streamable_http`).
+
+If the server answers `401` with `www-authenticate: Bearer resource_metadata=…`, it is **OAuth-only — no API-key
+path exists**. Add it with `--auth oauth` and follow `references/oauth-remote-mcp-headless.md` for the
+non-interactive seat procedure.
 
 ```yaml
 mcp_servers:
@@ -527,11 +531,11 @@ Disable sampling for untrusted servers with `sampling: { enabled: false }`.
 
 ## Editing config.yaml (Adding MCP Servers)
 
-The `patch` tool is **denied** on `/opt/data/profiles/gentech/config.yaml` — it's a protected system file. Use Python with `pyyaml` instead:
+The `patch` tool is **denied** on `~/.hermes/profiles/gentech/config.yaml` — it's a protected system file. Use Python with `pyyaml` instead:
 
 ```python
 import yaml
-with open('/opt/data/profiles/gentech/config.yaml', 'r') as f:
+with open('~/.hermes/profiles/gentech/config.yaml', 'r') as f:
     config = yaml.safe_load(f)
 
 config['mcp_servers']['new_server'] = {
@@ -541,13 +545,13 @@ config['mcp_servers']['new_server'] = {
     'sampling': {'enabled': False}
 }
 
-with open('/opt/data/profiles/gentech/config.yaml', 'w') as f:
+with open('~/.hermes/profiles/gentech/config.yaml', 'w') as f:
     yaml.dump(config, f, default_flow_style=False, sort_keys=False)
 ```
 
 **After any config change**, restart the gateway: `hermes gateway restart --profile gentech`
 
-**Always verify** the change took effect: `grep <server_name> /opt/data/profiles/gentech/config.yaml`
+**Always verify** the change took effect: `grep <server_name> ~/.hermes/profiles/gentech/config.yaml`
 
 ## Hermes MCP Catalog — Submitting Your Own Entry
 
@@ -634,6 +638,7 @@ After editing, verify: `grep <server_name> ${PROFILE_DIR}/config.yaml`
 
 ## References
 
+- `references/oauth-remote-mcp-headless.md` — Connecting an OAuth-only hosted MCP from a non-interactive seat (probe grants, pty + paste-the-redirect flow)
 - `references/ampersend-mcp-setup.md` — Ampersend x402 MCP integration
 - `references/blockrun-mcp.md` — BlockRun MCP server: 18 tools
 - `references/hermes-catalog-submission.md` — Full example manifest and PR template

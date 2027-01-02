@@ -48,9 +48,9 @@ their own stub. Installing the real package needs root a container agent usually
 zipfile shim on PATH instead (`scripts/unzip-shim.py` in this skill):
 
 ```bash
-mkdir -p /opt/data/tools/bin
-cp <skill>/scripts/unzip-shim.py /opt/data/tools/bin/unzip && chmod +x /opt/data/tools/bin/unzip
-export PATH=/opt/data/tools/bin:$PATH     # must be exported before the installer runs
+mkdir -p <agent-home>/tools/bin
+cp <skill>/scripts/unzip-shim.py <agent-home>/tools/bin/unzip && chmod +x <agent-home>/tools/bin/unzip
+export PATH=<agent-home>/tools/bin:$PATH     # must be exported before the installer runs
 ```
 
 ⚠️ **Installers pass combined short flags** (`-oqd <dir>`), so a shim that only understands a bare `-d`
@@ -650,6 +650,7 @@ curl -s -H "Host: your-site.net" http://localhost/ | wc -c
 
 ## Related References
 
+- `references/endpoint-hosting-decision.md` — cheapest host per workload class: stateless API container vs always-on agent fleet vs edge compute; Workers-Pyodide rewrite constraint; split endpoints from fleet state before pricing
 - `references/vps-migration-pattern.md` — Complete workflow for moving static sites from GitHub Pages to VPS
 - `references/hermes-dashboard-setup.md` — Hermes dashboard systemd deployment, auth stubs, theme config
 - `references/datahub-self-host-deployment.md` — DataHub 14-container stack: stale-tag bypass, port remapping off 8080/8081, schema-registry DNS race, and the token-signing-key fix

@@ -1,9 +1,83 @@
 ---
 name: eat-the-meat-spit-out-the-bones
-description: "Use when processing an archive, backup or handed artifact."
+description: "Default on any handed artifact or shared link."
+version: 1.7.0
+author: Gentech
+license: MIT
+tags: [triage, absorption, research, agent-kit]
 ---
 
 # Eat the meat, spit out the bones
+
+## THE DEFAULT, not the fallback (<the user>, 2026-12-09)
+
+**<the user>'s ruling:** *"eat the meat spit out the bones should be the default action if there's nothing to
+contribute to."*
+
+So when a link, repo, announcement, product page or thread has **no lane we can contribute to**, the correct
+answer is not a summary and not a pitch attempt — it is **this procedure, run without being asked**:
+
+| | |
+|---|---|
+| **Bones (drop)** | the repo, the campaign, the ecosystem, the "should we build here" question, the invite to contribute |
+| **Meat (keep)** | the mechanism worth reimplementing, the number worth citing, the failure worth avoiding, the design we can use in our own words |
+
+- **Decide the contribution lane FIRST, in one line, before evaluating anything else.** Measurable gates
+  (toolchain present, licence readable, contract meetable, language we actually write) — a `no` ends the
+  question immediately and turns the rest into an extraction exercise. Do not let a good idea turn a `no`
+  into a maybe.
+- **The extraction still has to land somewhere usable** — a note with a destination, a handoff to the seat
+  that owns the mechanism, or a line in an existing design. Meat left in the chat is bones.
+- **Rank the meat.** One idea worth keeping, said plainly, beats five observations.
+- **Say the skip out loud and record it**, so the next session does not re-open a settled `no`.
+
+**Measured (2026-12-09):** Starknet L1's repo — Apache-2.0, Rust, a 15 KB `AGENTS.md` requiring NIST-vector
+KATs and constant-time discipline, 271 PRs merged in two days by the team itself, and no Rust toolchain on
+this seat. Contribution: **no**, in one line. Meat: their *delayed transfers + watchtowers* account design,
+which turns an irreversible outflow into a reversible one — filed as a research note and routed to the seat
+that owns custody. Bones: the rest of it, dropped without ceremony.
+
+### The point is NOISE (<the user>, 2026-12-09)
+
+**<the user>'s reasoning, in his words:** *"anything I share with you, if we could contribute to it, of course, if we
+could learn from it, you know, great. But there are times where I give you a repo and there's not much going on…
+so then by doing this by default, it'll cut down on the noise."*
+
+He spent a day of shared links getting us to a way of working, and the cost he remembers is not the reading — it
+is **the time it took to reach the routine**. So the rule exists to protect a budget he is spending for him:
+
+- **Every link answered with a full evaluation is noise**, even a correct one. Three short lines answering "is there
+  a lane here" beats a page that ends in "what do you want to do?".
+- **A weak no deserves a shorter answer than a strong yes.** A repo with nothing going on gets one line; a repo with
+  a real lane earns the work.
+- **Asking him to choose is noise when the answer is already determinable.** If the gates say skip, skip — say it in
+  one line and put the decision in the record, rather than returning a menu of options.
+- **The savings compound:** fewer items added to queues, fewer considerations rows, fewer follow-ups, less to re-read.
+
+### The meat is judged against a DESTINATION, and our live work is that destination (<the user>, 2026-12-09)
+
+*"Eat the meat and spit out the bones could be anything between. Maybe you look and see if it could help our current
+hackathons. You could see if it's something that would benefit GenTech."*
+
+The rule was never "keep only what impresses me". It is **keep what serves something we are actually doing**, and the
+list of those things is knowable — so run the artifact against it rather than judging it in the abstract:
+
+| Run it against | The question that earns a keep |
+|---|---|
+| **Live hackathons** (with their real deadline) | does this reduce submission work, or strengthen a claim we must make? |
+| **A fleet capability** (an agent lane, a rail, a service) | does it replace something we hand-rolled, or close a gap we have named? |
+| **The site / catalogue / brain** | does it make us more discoverable, or less wrong in public? |
+| **A live decision on a seat's desk** | does it give a better answer to a question already open? |
+
+- **An item that serves none of these is bones even when it is excellent.** That is the honest reason to drop a good
+  idea, and saying it that way is kinder than pretending the idea was weak.
+- **The bare minimum meat is still worth keeping:** one line recording *"this exists, and here is why it is not ours"*.
+  A dropped idea with a reason is knowledge; a silent drop is a loss the next session repeats.
+- **Mid-range is the normal case, so name which rung it hit** — helped a hackathon, closed a gap, or merely recorded.
+  "Somewhere between" is a real answer, and the destination is what qualifies it.
+- **Prefer the destination that has a deadline.** A hackathon closing in six days beats a someday-gap it partly closes.
+
+---
 
 **<the user>'s rule, 2026-11-02:** *"Whenever we have some type of archive or something like that, let's go
 through it… we just wanna take the stuff we need and get rid of the stuff we don't, so that way we
@@ -234,6 +308,31 @@ means "keep for its own sake". A handed artifact usually has one, and the meat i
 - **Stop at the seam of ownership.** Extracting seeds for a curriculum someone else owns is the job;
   writing their lessons is not. Hand the seeds over and say plainly that you did not write them.
 
+### When the thing handed to you is a CODE repo
+
+A repo is not an archive to mine — it is a source with a **licence gate** and a **pitch** attached, and the two
+answer different questions.
+
+- **Read the code, not the thread that announced it.** Marketing and implementation disagree routinely: a
+  project sold as *"your agent trades and makes money"* may ship only a transaction *preparer* that simulates,
+  shows the result, and requires an explicit confirm. Grade what executes and say plainly which claim the code
+  does **not** support.
+- **A repo with no LICENSE file is all rights reserved.** Not permissive-by-default, not "probably MIT because
+  it's on GitHub". That forbids copying the bytes — directories, scripts, doc corpora — however useful they are.
+  **The extractable meat is the DESIGN, reimplemented in your own words**, and the honest delivery is a pointer
+  to their repo plus your own version of the mechanism.
+- **Check whether the repo ships more than one product.** A "skill" that also carries deploy scripts and a
+  contract kit has a *second* key path and a second audience; the README only describes one of them. Two
+  products in one tree is where a testnet key ends up pointing at mainnet.
+- **Audit the ingest in this order, because each step can end it cheaply:** install hooks
+  (`preinstall`/`install`/`postinstall`/`prepare`) → outbound hosts **in code, not in docs** (a docs corpus
+  carries hundreds of link literals and none of them is a call) → key handling (printed? sent? taken from argv?)
+  → the instructions themselves. A host that looks alarming in a docs file and a `host` inside a *test asserting
+  it is refused* are both false positives; say so instead of reporting them.
+- **The dangerous part is usually the description, not the code.** A careful money path sold as a money printer
+  invites exactly the behaviour the code refuses to allow — hand an agent a funded key and let it run. Name that
+  gap in the receipt, because the next reader will otherwise install the pitch.
+
 ## Worked example — the two that paid off today
 
 **`privacy-sweeps/` — 49 daily files, 127.7 MB.**
@@ -250,3 +349,10 @@ Bones, moved out of the synced tree to disk. **713 MB freed across the whole cle
 **⚠️ And the one that looked like bones and wasn't:** `10-Labs/x402-gateway` — a service directory with
 `node_modules` and logs, obviously not notes. **Eight scripts read from it.** Moved + symlinked, then
 verified all four consumers still ran. **Check references before you act on an obvious conclusion.**
+
+**And the one that was meat only in one part:** `starkware-libs/starknet-l1` (2026-12-09) — a real, fast-moving
+post-quantum L1 node, which for us was **bones as a contribution target** (Rust toolchain absent, FIPS-205 KAT
+bar, the team merging its own PRs) and **meat in exactly one design**: a public delay on every outflow plus
+watchtowers that can extend it. That single paragraph became a research note and a custody handoff; the other
+99% of the repo was dropped on purpose. **A whole repo can be 1% meat, and the procedure's job is to find
+which 1% without pretending the rest is a project.**

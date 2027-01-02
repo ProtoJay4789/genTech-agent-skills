@@ -98,7 +98,7 @@ minutes. **The claim was true of the scope and false of the world.**
 ### A walk that prunes by SUBSTRING can prune the whole population
 
 Path filters written as `if "/skipme" in root` also match the ROOT itself when the root's own path
-contains the token. A tree at `/opt/data/.vault` filtered on `/.vault` walks **zero** directories and
+contains the token. A tree at `<agent-home>/.vault` filtered on `/.vault` walks **zero** directories and
 returns a clean zero — which reads exactly like a verified empty result.
 
 - **Compare path COMPONENTS, not the joined string:**
@@ -204,6 +204,33 @@ conceals that it found nothing.** Two failure shapes to expect: a filter that ec
 regardless (broken), and a filter that is honoured (working) — you cannot tell them apart without the
 control. A `total=0` beside `items=0` is the working signature; an unchanged `total` is the broken one.
 
+### A STRUCTURAL filter must be proved to select the population — a control validates the search, not the selector
+
+`dataSize=272`, `type=pool`, `schema=…`: a filter that selects by **shape** can return a large, healthy,
+non-empty list and still contain none of the members you are asking about, because the shape changed.
+
+Measured 2026-12-13: *"Meteora Pro has 159 pool-shaped accounts and **no** SOL/USDC pool — it cannot host our
+pair."* The filter was `dataSize: 272`. Pro's real account sizes are 64 / 72 / 128 / **648** / 776 / **1000** /
+1024, and a 648-byte pool **cannot appear in a 272-byte filter**. Re-scanning the full 14,128 accounts for the
+two mint byte-sequences found **94 SOL/USDC pools, 21 of them at the exact tick spacing wanted**, all 94 of
+which decoded through the SDK's own `fetchPool`. The conclusion was a filter artefact, one step from deciding
+which program a real $100 went to.
+
+**The control that was run proved the wrong half.** Searching a *known* classic pool for the mints (found at
+bytes 88 and 120) proves the **byte search** works. It says nothing about whether `dataSize: 272` selects
+pools — and the classic pool in question was **904 bytes**, so 272 was never a pool size on either program.
+
+- **Two controls, not one:** (a) the *search* finds a member you know is there, **and** (b) the *selector*
+  admits that same member. Run (b) on the member itself — if your `dataSize`/type filter excludes the thing
+  you already have in hand, the filter is wrong and every zero it returns is about the filter.
+- **Never inherit a struct size from your own older note.** Sizes drift between program versions and between
+  v1/v2 of the same product; re-derive from a member you can confirm, or from the SDK's decoder.
+- **Decode a sample before believing the count.** A filter returning N "pool-shaped" accounts is a claim
+  about a struct. Passing them through the official decoder turns "N accounts shaped like pools" into
+  "N pools", which is the sentence you actually wanted.
+- **A zero over a filtered subset is the weakest form of absence.** Report the denominator as *accounts
+  matching a struct I chose*, never as *the population*.
+
 ### A FIRST is a negative claim — and the record usually answers it before you publish
 
 **"The first customer", "the only one", "never been done" are absence claims over the whole record**, and they
@@ -226,6 +253,12 @@ was a `--days 30` window and the earlier event was at day 30 — so the instrume
   payer, one receipt, zero documentation. That is not "a customer nobody told us about"; it is proof that the
   record was never complete. **Report it as a documentation gap, not as a discovery**, because the next reader
   will otherwise assume the record is now whole.
+- **"Cannot be confirmed" is its own verdict — never round it down to "did not happen" or up to "done".**
+  When an external action (a submission, a payment, a message) left no confirmation record, the finding is
+  `UNCONFIRMED`, stated together with what the observation cannot prove: **a portal's state today is evidence
+  about today, not about the day of the action.** "The draft was never submitted" and "the application is
+  pending review" are both stronger than the evidence supports. Keep the row open under the honest wording,
+  and keep a watcher on the state change that would settle it.
 
 ## 6. When the negative is about a loss, separate existence from recoverability
 

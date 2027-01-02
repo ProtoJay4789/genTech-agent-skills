@@ -265,7 +265,7 @@ path you see from inside points at nothing:
 docker inspect <app-container> --format '{{range .Mounts}}{{.Source}} -> {{.Destination}}{{"\n"}}{{end}}'
 ```
 
-Use the **SOURCE** side. Measured: a path under `/opt/data/...` that resolves perfectly inside the container
+Use the **SOURCE** side. Measured: a path under `<agent-home>/...` that resolves perfectly inside the container
 **did not exist at all on the host**, so the obvious `ExecStart` would have failed at load.
 
 > **Rule: before proposing any fix to a service behind a host-level proxy, answer three questions in one

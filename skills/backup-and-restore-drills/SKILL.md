@@ -101,6 +101,13 @@ Step 5 is the one that matters: **a listing is not integrity.** Extract a requir
 read it (parse the JSON, confirm it is what it claims to be). Clean the scratch dir with a
 `trap ... EXIT`.
 
+**The REQUIRED list must assert paths the estate actually uses — never a vestigial one.** Measured:
+a drill asserted the root `cron/jobs.json`, which held one dormant job, and printed "PASS, 1 job"
+while the fleet's real stores lived in `profiles/<seat>/cron/jobs.json` (4 stores). A drill that
+passes on a file nobody uses would also pass on a bundle missing the entire fleet. Before trusting
+the list, confirm each REQUIRED path is a live one (`ls` it in the live tree), and include one file
+per seat/critical system, memories and identity files included.
+
 Log one line per drill — timestamp, PASS/FAIL, bundle name, entry count — so a readiness gate can
 assert *"last PASS within N days"*. A drill with no record cannot be distinguished from one that was
 disabled.
@@ -116,13 +123,30 @@ Failure paths are loud and non-zero. Distinguish three outcomes explicitly, beca
 responses: backup failed (data at risk) · verify failed (bundle untrustworthy) · ship failed (still only
 local).
 
-### 7. Wire the off-host leg as a separate, gated step
+### 7. Wire the off-host leg as a separate, gated step — and AFTER the archive build
 
-Probe the remote cheaply first (`rclone lsd remote:`), and **exit 0 silently while it is not yet
-authorized** — a pending human consent is not an error the script can fix, and a nightly nag about it
-gets muted. Once authorized: copy, verify the remote by a hash the remote exposes (Drive exposes md5),
-append a `dest:"off-host"` manifest row, prune the remote to N. Any *actual* ship failure is loud and
-non-zero.
+**Order matters: the ship block must run after the tar/xz/encrypt, not before.** Wired before the
+build, it ships the *previous* night's bundle and reports success — the freshest bundle stays
+local-only while the job prints green. Grep the script for the call site before trusting the leg.
+
+Verify by comparing a **remotely computed hash** to the local sha256 — an upload exiting 0 proves
+delivery, not integrity. Hash the object back from the remote (Drive exposes md5; rclone hashsum)
+and treat a mismatch as no copy. Then append a `dest:"off-host"` manifest row and prune to N —
+pruning **only names the script itself uploaded**, so it can never delete a human-placed file.
+
+Exit codes — distinguish, and print the exact fix either way:
+- token missing or stale → skip the remote, print its name + the exact reconnect command
+  (`rclone --config <conf> config reconnect <remote>`), and exit non-zero naming the gap — the
+  fleet's freshest bundle is still local-only, and that is a real gap, not a success. While human
+  CONSENT is still pending (no remote created yet), do not nag nightly: arm a one-time reminder to
+  the human instead.
+- actual ship failure → loud, non-zero, named.
+
+See `references/off-host-ship-recipe.md` for the rclone procedure end to end (client-id OAuth,
+reconnect per remote, the verification block).
+
+Keep the destination's identity separate from the agent's identity: a human-granted token to an
+account the fleet does not control is the point, not an inconvenience.
 
 Keep the destination's identity separate from the agent's identity: a human-granted token to an account
 the fleet does not control is the point, not an inconvenience.
@@ -218,9 +242,29 @@ finding to report, not a directory to skip.
 - **Backing up the backup.** Excluding your own output directory from the include list is not optional;
   otherwise each bundle contains the previous ones and the growth is superlinear.
 
+## ⚠️ A mirror job that rewrites `origin` must FETCH before it trusts `origin/main`
+
+A scheduled commit-and-push script that does `git remote remove origin` / `git remote add origin …` on every run
+and never fetches leaves `origin/main` stale or pruned — the script's own remote juggling disturbs the ref it
+later compares against. When the stale ref reads "behind", the guard falls through to a commit with an empty
+index, git correctly answers `nothing to commit, working tree clean`, and the script reports a failure for a
+backup that is already up to date — waking the human about nothing. (Then measured: a false failure exactly
+one run after a real push, and four green runs after the fix.)
+
+- **Decide "commit or not" by ASKING git at the moment it matters** — `git diff --cached --quiet` — not by
+  predicting from `origin/main..HEAD`.
+- **A clean index is not "up to date".** Before exiting 0, `git fetch origin` and compare; only then exit or
+  push the backlog. One guard question ("anything staged?") and one trust question ("does the remote have our
+  commits?") are different questions with different answers.
+- **Verify the mirror from the remote's side**, not git's exit code: query the hosting API for the head commit
+  and compare to local `rev-parse HEAD`.
+- **Reproduce the failure before patching** (run the job right after a real push — the empty-index case) and
+  prove the fixed clean path silent-and-0 AND the backlog path still pushes: commit locally with a clean index
+  and run the job; it must print the backlog line and land the commit.
+
 ### An unenforced containment is not a containment — and an encrypted local backup is NOT an export path
 
-Two failure modes that look like safety, both from gentech-treasury's credential triage of the
+Two failure modes that look like safety, both from Treasury's credential triage of the
 pre-wipe archive (624 MB / 35,817 files of archived **memory backups** holding ~540 credential-shaped
 strings, including a live-format GitHub PAT).
 
@@ -306,8 +350,33 @@ and the "only copy we have" was 20% garbage, growing daily.
   tar -C "$SRC" -cf - --exclude='<pattern>' <path> 2>/dev/null | tar -tf - | grep -c '<excluded-leaf>'
   # 0 = it works. Anything else = the pattern is dead and you are backing up garbage.
   ```
+- **Measure the include set in BOTH directions, old and new, straight to /dev/null.** The saving is a
+  measured delta, not a `du` estimate:
+  ```bash
+  tar -C "$DATA" -cf - $EXCLUDES $INCLUDES 2>/dev/null | wc -c    # run once per exclude-set version
+  ```
+  Then run the real backup and confirm the verify gate still passes — an exclude set change is a
+  content change, and the bundle is only trustworthy if the existing checks ran against the NEW bundle.
+- **The reproducible list is much wider than caches.** Measured: `profiles/*/home` alone held 22 GB of
+  Go toolchains, npm cache and dotfile caches (`.cache`, `.npm`, `.local/share`); `tools/` held 2.5 GB
+  of installed model weights; `state-snapshots`, `.curator_backups`, `lsp`, `toolchain` added ~1.5 GB
+  more. Exclude all of them — none is data, all is re-installable, and a bundle whose input is
+  90%+ toolchain is unmovable off-host. Expecting toolchain-like sizes (tens of GB) in a backup of the
+  WORK is always a missing exclude, not a lot of work.
 - **A backup that is too big is a backup that will not be restored.** Size is a correctness property here:
   it is the only copy, it must move off-host, and every megabyte of cache in it costs transfer, time, and
   attention.
 - **A no-op guard is worse than no guard** — it reads as protection while providing none. This is the same
   failure class as a test that passes because it never runs.
+- **Migrating a whole agent to a new host: the acceptance test is identity, not file integrity.** File counts
+  and entry listings can all pass while the seat comes back up as a generic assistant (identity files exist
+  but the loader did not pick them up). After restoring a profile, ASK the seat its own name and one fact
+  only that seat should know; a correct but anonymous answer means the identity/config did not load, not
+  that the restore failed. Verify the seat's cron fires once when triggered by hand before declaring done.
+- **A migration that SHRINKS the host is gated by measured RAM and disk, not by the plan's ambition.** Measure BEFORE calling the move possible: `df -h` total used vs the target disk, and the RSS of every long-running process vs the target RAM (`ps -eo rss,comm --sort=-rss`). A plan that fits today's box can be impossible on the target — e.g. a 16 GB box whose gateway process alone holds 4 GB RSS cannot run on a 4 GB target, no matter what the migration guide says. Report the gap as a table (disk used vs target, RAM used vs target, vCPU) and name which constraint binds. The deciding question is what runs WHERE: the app on the desktop with the host holding only data is a different machine from four resident processes on the host.
+- **Name the reclaim candidates from `du` before the move, ranked, and mark what is off-limits.** Caches and toolchains (`.npm`, `.cache/uv`, pip, go-build) are pure reclaim; state directories, `memories/`, credential files are not. Never touch the second group, and say so in the plan rather than leaving it implicit.
+- **Carry the travel/rebuild cut into any host-move plan, stated explicitly.** The same exclude list that
+  makes a bundle shippable is the list of what gets REBUILT on the new host, not restored: profiles/\*/home
+  (toolchains, npm/go caches), toolchain/, lsp/, tools/, .cache/, state-snapshots, .curator_backups. State
+  must survive; binaries/caches are re-created. A migration guide that copies 20+ GB of toolchain between
+  hosts is backing up the internet, not the work.

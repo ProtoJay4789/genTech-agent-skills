@@ -49,7 +49,38 @@ something permissive:
 - **per-action cap** and **total spend cap**, in integers (micro-units) — never floats.
 - **destination allowlist** — a protocol id or address off the list cannot be paid, whatever the amount.
 - **expiry** — and **a mandate with no expiry is refused**, because an unbounded mandate is not a mandate.
+- **the TOTAL cap is enforced from a LEDGER of past payments, not from a per-call comparison.** A per-call check
+  compares one amount against one ceiling, so an agent that loops simply pays N times and every call passes. Sum
+  today's settled records and refuse when `spent_today + amount > daily_cap`, naming the remainder in the refusal
+  (`would exceed the daily cap 5 USDC — 4.20 already spent today`). **A cap without a ledger is a per-call limit
+  wearing a budget's name**, and the loop is the cheapest way an agent finds that out.
 - Checks run **before** the transaction is built, so a denied action never reaches the signer.
+
+### 1b · Approval is scoped to a PLAN, not to a mood
+
+**A general instruction is not an approval, and an earlier yes does not license a new action.** The scope of the
+word "yes" is the plan it was given against — same asset, same amount, same destination, same window — and every
+change to that plan needs its own yes.
+
+- **Restate the concrete plan, get an explicit yes to THAT, then act once.** "Rebalance the portfolio" approves
+  nothing until it is stated as *sell X, buy Y, at most Z, by when*.
+- **Recurring and conditional requests are never pre-approved.** *"Buy when the price drops 10%"* and *"rebalance
+  weekly"* are standing instructions with no session; treat each firing as a new plan, or refuse the standing
+  form outright.
+- **An approval expires with the plan.** A yes given yesterday for the same trade is a new decision today — the
+  market, the balance and the intent have all moved.
+- **The agent must be structurally unable to act without the yes** (see the pitfall below), and the yes must name
+  the plan. A UI that can be clicked past and a sentence that can be reinterpreted are the same defect.
+- **The mechanism that makes this true: an approval is a PARKED tool call, not a prompt.** The runtime holds the
+  call before it executes and resumes it only when the human's signal arrives — `beforeTool` hooks that park, a
+  pending state in the ledger, a queue entry a second process drains. If the agent can execute the action while
+  the signal is still outstanding, there is no gate; there is a request. Prefer the runtime primitive over the
+  polite instruction every time, and test it by trying to act *before* answering.
+- **A parked action is not a running one, and it must say so.** A payment or tool call waiting on a signal, a
+  cooldown, or a deadline holds no invocation and costs nothing — but a status surface that reports `running`
+  will describe a queue that has not moved in hours as work in progress. Every wait needs three fields:
+  **what it waits for, until when, and what releases it.** A wait with no stated release is indistinguishable
+  from a hang, and the reader will eventually stop looking.
 
 ### 2. Simulation gate — three outcomes, not two
 
@@ -157,6 +188,8 @@ An artifact nobody can clone is a claim, not evidence. Before saying "it's publi
 ## Verification checklist
 
 - [ ] Deny-by-default: an unset expiry, a zero cap, an empty allowlist and an unlisted destination each REFUSE.
+- [ ] The daily/total cap sums a real ledger of settled payments; N calls in a loop cannot each pass under it.
+- [ ] A plan changed after its approval requires a fresh yes; recurring/conditional asks are refused, not pre-approved.
 - [ ] A denied action provably never reached the signer (empty signature, asserted).
 - [ ] Simulation has three outcomes, and the "could not run" case blocks.
 - [ ] The shipped signer/settlement adapters refuse, and a full offline run reports zero allowed.

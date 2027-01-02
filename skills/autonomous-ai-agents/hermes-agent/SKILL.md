@@ -110,12 +110,15 @@ Profiles use `~/.hermes/profiles/<name>/` with the same layout. When a profile i
 | delegate_task "capped at N" reports | `references/delegate-task-concurrency-diagnosis.md` |
 | "Can app X use my Nous Portal subscription/OAuth?" | `references/portal-auth-for-third-party-apps.md` |
 | Connecting a messaging platform (Telegram, Discord, Slack, WhatsApp, …) | docs: `/user-guide/messaging` |
+| Hermes Mobile app pairing (phone → gateway); version gate + tunnel + Tailscale | `references/mobile-app-pairing.md` |
 
 The reference list above is not the feature list — it is the set of topics that
 need more than their docs page. For everything else Hermes ships, fetch
 `llms.txt` and it maps the question to the page that answers it.
 
 Two theming rules that hold even without loading the reference: **you apply skins yourself** (`hermes config set display.skin <name>` — every surface repaints live within ~a second; don't tell the user to run `/skin`), and **to tweak one color, edit the ACTIVE skin** (`hermes skin set <key> <hex>`) — never fork `default`, which drops the palette and resets the background.
+
+Engine notices that reach the user are your explanation job, not their chore. When the engine surfaces a maintenance prompt to the user (e.g. the `/memory` / `/skills` write-approval notices — a pending-review + approval-gate control whose `*_write_approval` config is `False` by default, so nothing is queued on them), answer what it IS, confirm the pending queue is empty before asserting nothing waits on them, and keep memory/skill housekeeping owned by the agents unless the user asks to inspect writes themselves.
 
 ## Spawning Additional Hermes Instances
 

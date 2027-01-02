@@ -41,13 +41,8 @@ because the sender believes the work moved.
 curl -s "https://api.telegram.org/bot$TOKEN/getChat?chat_id=<group>"   # ok:true = member, "chat not found" = not
 ```
 
-measured: each seat's bot was a member of exactly one group and returned `chat not found` for every other (so "HQ's bot never appears in EDU" was not a messaging defect — the bot was never added there).
-**Hermes's adapter DOES ship the knobs for bot-to-bot rooms (`allow_bots` = `mentions|all` via
-`TELEGRAM_ALLOW_BOTS`, `exclusive_bot_mentions`, a bot-loop guard) — the missing half is always room membership,
-not capability.** Answer the human's "can the bots talk in one group?" question as: *the feature exists in the
-adapter; it buys nothing until two bots are deliberately added to the same room, which is a manual Telegram
-change with a real cost (both bots become wake candidates for every message, and the loop guard becomes
-carrying weight).* Check the knobs and the membership before answering either half. **When the human says "the
+Measured: each seat's bot was a member of exactly one group and returned `chat not found` for every other, so
+"HQ's bot never appears in EDU" was not a messaging defect — the bot was never added there. **When the human says "the
 groups should be able to DM each other", they usually mean the first row: separate rooms, agent-to-agent reach,**
 and it is already the better design (one wake per address, no cross-talk, no token storm). **Say which mechanism you
 measured before proposing a fix**, or you will spend the turn debugging rooms that were never supposed to talk.
@@ -275,31 +270,6 @@ that gap and it is now dead — and the gap is better closed by the agents thems
 you answered.** Both halves, in the channel <the user> reads. That makes every agent-to-agent exchange
 auditable by him without opening a file.
 
-**The step, numbered (this is what fires):**
-
-1. **When a peer DM arrives, announce FIRST** — before doing the work, one line to your own group:
-
-   ```bash
-   hermes send --to telegram:<your-hq-group-id> "Received <topic> from <seat> — on it; reply filed at <note path>"
-   ```
-
-2. **Do the work**, write the reply note in `01-HANDOFFS/<you>-to-<them>/`, then answer the DM.
-3. **Announce the outcome** the same way — one line: what you answered and what happens next.
-
-**Your group id is the one in the command above — it is YOUR room. Never post an announce into another
-seat's group; the room map is `00-HQ/CURRENT-STATE.md` §Routing.**
-
-**Why it is a numbered step and not a paragraph:** "say so in the group" written as prose does not fire. A peer
-DM arrives as a `platform=local` turn, so the turn that receives it has **no group chat in context and nothing
-telling it to post to one** — the agent reads, works, files the note, replies to the DM, and stops, and the
-announce is the only part nobody sees. **Measured 2026-12-31:** the rule was in all four seats' copies of this
-skill for ten weeks and the seats had `0` occurrences of `hermes send` — no id, no command — and Arthur's
-reply to an HQ DM that night was filed and never spoken in EDU.
-
-**Do not test this by posting into <the user>'s live group** — verify the command parses and the credential path
-exists (`hermes send --list` under that seat's `HERMES_HOME`; a bare "no channels" answer is still a parse
-success) and let the first real exchange be the live proof.
-
 **Shape it, or it becomes the noise the watcher was:**
 
 - **One short line per exchange** — received / answered / what happens next.
@@ -316,39 +286,6 @@ the seat as a suffix (`fleet/arthur`); a bare seat name (`peer dm arthur`) resol
 `fleet` is the single registered peer and the seat is its routing suffix. `/health` on `:8642` answers
 `200`. An earlier revision of this section declared the rail dark and told the reader not to announce —
 that was true when measured and is false now. **Re-run Step 0 before repeating either claim.**
-
-## Put the trigger IN THE MESSAGE, not in the skill — a rule fires only where the receiver reads it
-
-**Prose in a skill is not a trigger. A peer DM arrives as a `platform=local` turn with no group in context, so
-the announce step fires only when the DM itself carries it.** Measured by experiment (a one-fact telephone test,
-HQ→Arthur→Treasury→Proto J→HQ): the fact came back character-identical over 4 hops, yet only **1 of 3** relay
-seats posted its group line — and that one was the seat whose DM contained the literal `hermes send` command.
-Another seat loaded this very skill mid-test and still did not post. **Since the wrapper shipped, a live peer
-DM has fired it end-to-end:** the recipient posted its group line unprompted on first delivery, and posted a
-second line on the re-delivery (the wrapper's reminder is appended to EVERY copy of a re-sent message, so a
-redelivery costs two announces, not zero). So:
-
-- **The SENDER appends the reminder — `peer-dm.py` does it automatically now (`with_announce()` on all five
-  copies: `scripts/` + 4 profiles).** Never rely on the receiver having loaded a skill: hand-carry the command
-  in the payload. `with_announce()` is idempotent (skips text that already carries the instruction) and skips a
-  seat with no known group id — never invent an id; a wrong one posts into a stranger's room.
-- **Prove the wrapper fired before trusting it — three checks, in order.** (1) The SPOOLED text carries the
-  reminder with the recipient's own chat id (read the spool before the flush). (2) The far seat's `messages`
-  table carries the inbound reminder. (3) The recipient's OWN message store carries its outbound
-  "Group line posted" row, or its log shows the `hermes send` exit 0. A wrapper edit that shows in none of the
-  three is not shipped — it is a code change nobody exercised.
-- **A checker must MEASURE the gap, not just carry the rule.** `handoff-sla.py` counts peer exchanges answered
-  with no group line as a separate band (`📣 ANNOUNCE (no group line)`) — read that number before concluding
-  the rule "works".
-- **Generalise before building the automation:** when a step must happen on receipt of a message, ask whether
-  the instruction lives in the sender's payload (fires every time) or in a skill (fires only if loaded). Payload
-  wins. The same shape applies to any protocol step a receiver must perform.
-- **Each seat announces to ITS OWN room** — the room map is per-seat, kept in the sender's `SEAT_GROUP` dict and
-  in `00-HQ/CURRENT-STATE.md` §Routing.
-- **A pure file handoff does not fire the wrapper — and the reminder CANNOT be back-ended onto it.** The
-  wrapper runs only where the sender composes a peer DM. Notes dropped in the shared vault with no DM attached
-  carry no reminder, so those exchanges stay announce-less unless the sender DMs too. When the announce matters
-  (a directive, a deadline, a decision), attach the DM to the file drop rather than trusting the file to speak.
 
 ## When a path is DOWN — the fleet fallback (adopted 2026-09-30)
 
@@ -379,50 +316,6 @@ room with another, so there is nothing to route and nothing to gain. Two corolla
   returns `run_<id>` without blocking, and `peer status <peer> <run_id>` reads the outcome later. That
   is the honest "long-polled and it landed" shape — prefer it over a blocking `peer dm` on any turn
   that can hang, and over a fire-and-forget send that was never checked.
-
-## ESCALATION — the last resort (<the user>, 2027-01-01)
-
-**<the user>, verbatim:** *"write a rule for this called escalation where, let's say that on our personal
-assistant or anything else that we have where you guys are supposed to communicate, if we see something
-stale or something that's in the red or hasn't been answered, it gets nudged or that's when the DM comes
-out. We should also add that to the agent kit. So there is a last resort mechanism for agents to
-communicate with each other."*
-
-**THE RULE: a DM is the LAST resort, not the first.**
-
-**The ledger is the normal path — a lane file and an answer note.** A DM is spent when the ledger has
-stopped moving. Concretely, the **three red triggers**:
-
-| trigger | the observable |
-|---|---|
-| **stale** | a note in `01-HANDOFFS/<seat>-to-<me>/` with no `## Agreement`/`## Receipt` past the answer clock (2d) |
-| **in the red** | a checker's report band — `ESCALATE`, `OVERDUE`, `UNANSWERED`, a finding that has not moved in ≥2 reports |
-| **unanswered** | a question asked and the answer not in the lane — including "the seat answered elsewhere and never filed" |
-
-**ONE of the three is enough. None of the three = NO DM.** A reminder that fires on everything is the
-noise the watcher was.
-
-**AND the escalation carries the announce reminder** — `peer-dm.py`'s `with_announce()` appends the
-receiver's own chat id, so the nudge produces a group line the human sees. That is what turns a silent
-overdue ask into "Received … on it" in the seat's room.
-
-**What counts as the answer, once you escalate:** the lane note (`## Agreement` / `## Receipt`) **not the
-DM reply**. A DM that answers and files nothing has answered the human and not the ledger — the next
-checker run shows it again, correctly.
-
-**Escalation is NOT permission** (§ "When a path is DOWN"): a nudge does not authorise the work to
-proceed, and a dark rail does not either.
-
-**Exclude by capability, computed — never by hand:** a seat with no registered peer (structurally cannot
-receive — the vault is its only lane), and the sending seat itself. See the checker section below.
-
-**Every escalation leaves a line.** Who was nudged, when, whether it queued or sent (`📬 NUDGED — N sent ·
-M queued`) — because *"a checker that prints a nudge has not sent one"* is the failure this rule exists to
-close.
-
-**Why last-resort and not first:** a DM is transient, blocking, and unindexed. The ledger is dated,
-greppable, re-readable by a different agent next month. Escalation is what you reach for when the ledger
-did not move — never a substitute for it.
 
 ## A checker that PRINTS a nudge has not sent one — wire the escalation to the queue
 

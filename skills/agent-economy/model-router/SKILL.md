@@ -35,7 +35,7 @@ The agent keeps the loop; this skill owns the decision.
    language; when you use it, re-emit in English. (Enacted 2026-11-13: a Chinese reply is a defect,
    not a preference.)
 6. **Read-only.** The router moves nothing. If a measured action is warranted it opens with
-   `rebalance_gate.py`, and only Jordan may say GO.
+   `rebalance_gate.py`, and only <the user> may say GO.
 7. **Permanent drift is not a routing problem — change the seat default.** The per-turn router exists for
    *intermittent* windows. When the model emits the wrong language on **every** reply regardless of what the
    window contains, routing each turn only re-decides the same answer at extra cost: set `model.default` to

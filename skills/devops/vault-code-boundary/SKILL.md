@@ -138,7 +138,7 @@ again. **Deleting files cannot outrun a writer.** The decisive move was repointi
 deleted inside a running service is recreated on the next write, so a delete-only fix has an unbounded number
 of rounds.
 - **Point the writer at a MOUNTED path, never a host path that merely looks right.** An env var naming
-  `/opt/data/<dir>` inside a container creates that directory in the **writable layer** — the data vanishes at
+  `<agent-home>/<dir>` inside a container creates that directory in the **writable layer** — the data vanishes at
   the next recreate, i.e. the bug relocated somewhere harder to see. Mount it (`-v host:/logs`) and make the
   variable name the mount (`X402_TRAFFIC_DIR=/logs`).
 - **Verify UPLOADS, not just deletions.** `ob` exits 0 while failing; read the log for `Upload complete` /

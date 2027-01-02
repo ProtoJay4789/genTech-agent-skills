@@ -37,9 +37,53 @@ A repo is measured *before* it gets a remote, because everything published is a 
 - **Size**, **count of binary/media files**, and **secret-shaped filenames** — in that order.
 - **Scan the CONTENT of anything template-named, not just the name.** A file called something like a
   password-gate template is usually inert, but the check is cheap and the failure is unbounded.
+- **Use the shared gate before any publish — do not write a new scanner.**
+  `<agent-home>/scripts/publish-preflight.py <paths>` · ten secret classes + opt-in `--pii` · `--selftest` proves
+  **both directions** (four classes must fire, five benign shapes must stay silent) · allowlist at
+  `<agent-home>/shared/publish-preflight-allow.json` — **shared, never `~`**, because each seat has its own HOME and
+  a per-seat list is invisible to the fleet; **every entry must carry a `reason`** or it is refused at load.
+  It scans what git would publish (`git ls-files`), so a staged deletion does not crash it and an untracked
+  scratch file is not counted.
+  **Tune it so the shapes you publish ON PURPOSE stay silent** — a `0x…` contract address, a placeholder, a
+  documented insecure default, a PEM literal inside `tests/`, a scanner's own regex. Measured across 150 public
+  repos: 168 secret-shaped hits, 147 fixtures, and **six of the remaining seven were token CONTRACT ADDRESSES.**
+  A gate that calls those secrets gets switched off, and a switched-off gate protects nothing.
 - **Exclude build artifacts** (`__pycache__`, `*.pyc`, editor droppings) rather than committing them.
 - A file excluded from the working tree is still **in history** if it was ever committed — removing it
   later requires a rewrite, so the decision belongs before the first push.
+
+### Allowlist granularity — the gate matches the TOKEN, so a fixture needs a PATH allowance
+
+When the gate fires on something safe, the fix is an allowlist entry **with a reason** — and the granularity of
+that entry decides whether the gate survives:
+
+- **An entry matches the TOKEN, not the line.** Writing a pattern that describes the surrounding code (the
+  variable name, the list it sits in) matches nothing and leaves the finding exactly where it was. Match what the
+  scanner captured.
+- **A TOKEN-level allowance for a generic shape blinds the gate everywhere.** Allowing the bare PEM header to
+  silence one test fixture also silences every real private key in the tree — the fixture is then safe and the
+  key is not. **When the collision is fixture-vs-real, allow by PATH**: one relative path fragment for the file
+  that legitimately contains a detector pattern, with the reason recorded. A path rule cannot spread.
+- **A test fixture that contains the detector's own patterns is the normal case, not an exception** — a scanner's
+  self-test lists the strings it must catch, written as concatenations. Say so in the README rather than deleting
+  the test to satisfy the gate.
+- **Re-run a NEGATIVE CONTROL after every allowance change:** plant a real PEM (or a real `sk_live_`) outside the
+  allowlisted path and confirm the gate still fails. A gate that passes everything after you touch it has been
+  disarmed, and nothing in its output says so.
+
+### Verify a published path by LISTING the tree, never by guessing the URL
+
+**A 404 from a URL you constructed proves nothing about the repo.** A preserved body is renamed on purpose (a
+`SKILL.md` inside `references/` re-indexes as a live skill), so the obvious path is the wrong path and the check
+reports a failure that does not exist. Enumerate instead:
+
+```bash
+curl -s "https://api.github.com/repos/$R/git/trees/<branch>?recursive=1" | grep -o '"path": "[^"]*"'
+# then grep that list for the name you are looking for
+```
+
+The same rule in reverse: a spot-check that PASSES (200, plausible size) is not a count. Report the tree's own
+`truncated` flag and file/skill counts alongside the spots you opened.
 
 ## Writing to a repo you do not own outright — read the permissions first
 
@@ -49,6 +93,11 @@ every failure below disguises itself as something else:
 - **`push: false` makes a write fail as `404 Not Found`** — the same body a missing path returns. Nothing in the
   response says "no permission", so the natural reading is "wrong filename" and you hunt a file that is right there.
   The content read (`GET .../contents/x`) succeeding while the write 404s is the tell: **read works, write is refused.**
+- **Archiving needs `permissions.admin`, and the refusal is also a `404`.** Measured: `PATCH {"archived": true}`
+  answered `404 Not Found` on a repo the current token could `GET` (push yes, admin no) while the account that owned
+  it archived the same repo on the first call. **Read `admin` out of the `permissions` object before concluding the
+  repo is missing**, and switch tokens by OWNER when a fleet holds more than one — a near-identical repo under
+  `Org-Named-With-Dash` and `OrgName` is a different account, not a typo.
 - **Fork → commit on the fork → open the PR** is the pull-only path, and it is the honest one: it leaves the merge
   with the owner. `POST /repos/{owner}/{repo}/forks`, wait for the fork to populate, `PUT` onto the fork's branch,
   then `POST /repos/{owner}/{repo}/pulls` with `head: "<you>:<branch>"`.
@@ -68,6 +117,12 @@ a burned address. Replacing the line with a placeholder plus the warning is the 
 
 Say both facts in the report: **gone from the branch head**, and **still in history** — the scrub is hygiene, the
 rotation is the fix.
+
+**After a rewrite, the clone you were working in is no longer a publish path.** Its HEAD is clean and its ancestry
+is not, so the next content push is rejected as non-fast-forward — and `--force` or `pull --rebase` both put the
+pre-scrub history back on the wire. **Publish the TREE onto a fresh clone of the scrubbed branch:** clone, assert
+its HEAD is the rewrite commit, copy the prepared tree in, re-run the gate, commit, push. Recipe:
+`references/secret-history-removal.md` §5.
 
 ## Which account is canonical — measure `owner.type` before you promise a URL
 
@@ -93,6 +148,23 @@ by anyone who is not already that person** — so "fix the permissions in Settin
 
 When the repo is a library and only part of it may go public, the split is a decision with a written test, not
 a keyword filter.
+
+**A test applied to a DESCRIPTION is not applied to anything.** The same library, filtered by *"ship unless the
+skill's own description names something of ours"*, shipped **339 of 369** — because descriptions are sanitised for
+the very audience a publisher is thinking about, so almost nothing trips. Worse, it withheld the most reusable
+items (`build-queue`, `agent-tool-distribution`) while releasing the ones that exist only for our own venues.
+**Apply the test to the PATHS — a named allowlist, or whole directories — never to prose about the paths.** And
+when a filter returns a suspiciously large keep-list, treat the count as evidence against the filter, not as
+evidence that the library is nearly clean.
+
+**Publish UMBRELLAS, not a flat dump — the reader's clone is the product.** A library where dozens of entries are
+siblings of one idea arrives at a stranger as a tree they cannot navigate, and it re-creates the problem the
+publisher has. Merge like-minded entries into one skill with `references/<topic>.md` per sub-area (the pattern
+already proven on the biggest entries in this fleet), then publish the umbrella and the files under it. Before the
+push, prove nothing was dropped: **grep each absorbed skill's first heading somewhere in the new tree** — a merge
+that silently loses an entry is indistinguishable, from outside, from a deliberate removal. Two other shapes that
+survive the merge: the umbrella's own `SKILL.md` stays small (the detail lives in references), and the repo's
+README names what is deliberately withheld instead of leaving the gap unexplained.
 
 - **State the test in one sentence and reuse it for every borderline file.** Ours: *does it need our
   infrastructure, our wallets, or our people?* A test a reader can apply is what stops the next pass from
@@ -310,6 +382,33 @@ seed-then-blob sequence, and the secret check that follows: `references/empty-re
 remove a few, verify each one landed (delete succeeds, then a readback confirms it is gone), and only then
 continue. A delete that returned success but left the repo readable is a false receipt.
 
+## Withdrawing OUR OWN open PRs on third-party repos — read the AUTHOR, then the repo, then the comments
+
+An unmerged PR parked on a dormant repo is an idle notification with our name on it: nobody will merge it,
+but every event surface keeps it alive. Withdrawing a batch is routine hygiene — in this order of checks,
+each one catching what the previous misses:
+
+1. **Read `pr.user.login` BEFORE choosing credentials — a PR belongs to the account that authored it, not
+   to the repo it points at.** The repo is third-party, so no owner-name rule picks the token; the token
+   that can comment or close is the author's. **A `404` on a PR you can see in the account's own open-PR
+   list is not a missing PR — it is the wrong token.** Measured: the same PR list 404'd on every call from
+   one token and answered on the other's first call — a full round trip spent re-checking a filename that
+   was never wrong.
+2. **Measure the REPO's dormancy (`pushed_at`), not the PR's age.** An old PR on a live repo is a live
+   offer someone may still review; a recent PR on a repo silent for a season is not. Dormancy is the
+   property that makes withdrawal safe, and it is one API read.
+3. **Read the PR's comments and classify the ENGAGEMENT before closing.** A maintainer reply — or any
+   human question — means the offer is alive: stop and check. CI and review bots (lint bots, summariser
+   bots) and our own bump comments look exactly like interest in the event list and are noise. **Count
+   humans, not events.**
+4. **Close with a courteous comment naming the reason** — repo dormant, offer expired, no objection to
+   the maintainers — *then* `PATCH {"state":"closed"}`, **then read the PR back and assert
+   `state == "closed"`**. The PATCH response is a receipt for the request; the readback is the receipt
+   for the state.
+5. **Re-count the account's open PRs after the batch** and report before → after. A sweep whose total
+   does not move closed nothing; a total that moved by the wrong number is hiding a failed PATCH (or a
+   truncated repo slug that 404'd) inside a loop that looked successful.
+
 ## ⚠️ Exposure found on a repo that is ALREADY public
 
 **Different problem from publishing, and it has its own order. The trigger is usually a red X on some
@@ -322,14 +421,24 @@ that matters may be sitting in the file tree. The failing job costs nothing to l
 ### Containment order
 
 ```
+0  SETTLE whether the value is still ALIVE   → one read-only call to the issuer (401 / invalid_grant = already dead)
 1  ENUMERATE the whole tree anonymously   → the attacker's view, no token
 2  FILTER by suspicious path patterns    → .env, secret, credential, token, .key, .pem, wallet, seed
 3  CONFIRM by fetching each anonymously  → 200 + key-shaped content = live exposure
 4  DELETE from the branch head           → verify each returns 404 on a CACHE-BUSTED anonymous GET
 5  FLIP visibility                       → private, verify anonymous 404
 6  CHECK HISTORY                         → a head delete is not a removal
-7  ROTATE                                → every value that was in those files
+7  REWRITE the history, then prove it     → every commit's tree, and the anonymous URL
+8  ROTATE                                → every value that was in those files
 ```
+
+**Step 0 comes first because it changes the whole report.** A prefix tells you which key space issued a value; only
+the issuer tells you whether it still works. `sk_live_` on a key that answers **401** is a clean-up; the same prefix
+on a key that answers **200** is an incident with a stopwatch. **Measure before you say the word "leak".**
+History rewriting is a separate job with its own five traps — first-match-per-line substitution, a `python -c`
+payload the tree-filter's own shell destroys, a pattern aimed at a string your previous pass already renamed,
+`git log -S` counting count-changes instead of contents, and a cached clone that re-measures pre-fix state.
+Recipe and verification loop: `references/secret-history-removal.md`.
 
 **Do steps 1–3 before saying the word "leak" out loud, and do step 4 before debating whether it is
 one.** A file that returns `200` with no credential to anyone who asks is not a risk assessment, it is
@@ -456,4 +565,9 @@ different repo*.
 - **Distinguish "withheld" from "missing" before publishing a batch.** A drift list is computed against every
   file; the publish list subtracts deliberate exclusions. Merging the two turns a decision into an apparent gap
   and invites publishing something the operator chose to keep private.
+- **A published-repo ORPHAN usually means "archived locally on purpose" — verify before re-publishing.**
+  A drift report's orphan (present in the published repo, absent from the live tree) is frequently a skill
+  the local curator archived deliberately. Check the curator's `.archive/` and its mutation ledger before
+  treating the orphan as a publication gap: re-publishing an archived skill reverses a curation decision,
+  and the drift tool cannot tell an intentional archive from an accidental loss.
 

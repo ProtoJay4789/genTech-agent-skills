@@ -16,7 +16,7 @@ metadata:
 
 Two triggers, both narrow:
 
-1. **Jordan sends something** — a link, a tool, an announcement, an incident, a claim.
+1. **<the user> sends something** — a link, a tool, an announcement, an incident, a claim.
 2. **You hit infrastructure or fleet practice** during ordinary work — a credential, a deploy path, a
    pipeline, a rule about how seats work together.
 

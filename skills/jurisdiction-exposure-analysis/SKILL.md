@@ -143,12 +143,6 @@ answer worthless.
 
 ## Pitfalls
 
-- **Issuer distribution restrictions bind the HOLDER, not just the platform.** Before judging any tokenized asset
-  (RWAs, tokenized stocks), read the ISSUER's terms — not the DEX, not the aggregator. If the issuer restricts
-  distribution by person-class (e.g. "not available in the U.S. or to U.S. persons"), that binds the buyer
-  regardless of venue: a permissionless pool with no KYC cannot consent on their behalf, and "the pool let me"
-  is not a defence. This is a different line from operator licensing — operator rules bind the platform;
-  issuer/holder-class restrictions bind you. Check the issuer's own site for the restriction text and quote it.
 - **Do not call an advisory "not a rule" without reading who it binds.** Softening a prohibition into an
   "advisory" because it does not bind *you* is a factual error the reader will catch. Word it precisely:
   *"operators are prohibited from facilitating X; that prohibition binds the operator, not the card network."*

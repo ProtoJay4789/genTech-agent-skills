@@ -76,7 +76,7 @@ run produced four real faults and three usable instrument proposals from three s
 1. **DEPARTMENT — cron and instruments.** *Name ONE job not earning its slot, and the measurement that proves it.*
    Then: *one instrument you would build that nobody asked you for, with the test that would prove it works.*
 2. **STRATEGY — what is next in your lane, and what blocks it.** The blocker gets an owner tag
-   (`NEEDS-<the user>` / `NEEDS-HOST` / `UPSTREAM` / `FIXABLE-NOW`), per `cron-improvement-audit`.
+   (`NEEDS-JORDAN` / `NEEDS-HOST` / `UPSTREAM` / `FIXABLE-NOW`), per `cron-improvement-audit`.
 3. **OPEN — one thing you would build or change that nobody has asked you for.** *This is the intent that produces
    the ideas nobody thought to request.* **It is not optional and it is not last for being least.**
 
@@ -213,7 +213,7 @@ OPEN         (per seat) one idea nobody requested
 
 PEER REVIEW  proposal · reviewer · verdict (CHALLENGE/AGREE/UNMEASURABLE) · the counter-measurement
 GREEN LIGHTS approved / ask-<the user> / refused — with the one reason
-<the user>'S     the things only he can do, each with its release condition
+JORDAN'S     the things only he can do, each with its release condition
 ```
 
 **Every line carries a number or an owner.** A meeting minute that says *"improve X"* is a wish with a timestamp.

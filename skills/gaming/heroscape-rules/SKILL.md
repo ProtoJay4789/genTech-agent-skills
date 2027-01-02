@@ -1,6 +1,6 @@
 ---
 name: heroscape-rules
-description: "Heroscape rules and army-building questions for Vanito."
+description: "Heroscape rules and army-building questions for <family-member>."
 version: 1.0.0
 author: gentech
 license: internal
@@ -12,13 +12,13 @@ metadata:
 
 # Heroscape Rules & Army Building
 
-> Class-level skill for answering Vanito's Heroscape: Age of Annihilation / Rising Tide rules
-> and army-building questions, including resolving disputes with other players. Vanito plays
+> Class-level skill for answering <family-member>'s Heroscape: Age of Annihilation / Rising Tide rules
+> and army-building questions, including resolving disputes with other players. <family-member> plays
 > the Skordyre/insect faction (Queen Maladrix + Oathbound + Festering Honor Guard).
 
 ## When to Use
-- Vanito asks about Heroscape unit points, legality, abilities, bonding, or army construction.
-- A fellow player disputes the legality of Vanito's army and he needs a grounded rebuttal.
+- <family-member> asks about Heroscape unit points, legality, abilities, bonding, or army construction.
+- A fellow player disputes the legality of <family-member>'s army and he needs a grounded rebuttal.
 - Any rules-lawyer argument that hinges on "too many X" / "too many turns" / "you can't attack
   while bonding."
 
@@ -45,8 +45,8 @@ Always confirm point costs and card text against the official sources (do NOT gu
   counts (wide cheap swarm vs few expensive heroes). Both are legal; size is a tactical tradeoff,
   not a violation.
 
-## Resolving Rules-Lawyer Disputes (Vanito's scenario, Aug 2026)
-Vanito's opponent repeatedly claimed his Skordyre swarm army was illegal. Every claim was wrong:
+## Resolving Rules-Lawyer Disputes (<family-member>'s scenario, Aug 2026)
+<family-member>'s opponent repeatedly claimed his Skordyre swarm army was illegal. Every claim was wrong:
 1. "Too many unique squads" — WRONG. Only one copy of each unique card is restricted; multiple
    different uniques are legal.
 2. "Army looks too big / more figures than mine" — WRONG. Equal points = different figure counts.

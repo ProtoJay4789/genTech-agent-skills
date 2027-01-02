@@ -30,9 +30,9 @@ Two things were missing, and this skill is both:
 ## The command that matters
 
 ```bash
-S=/opt/data/.obsidian-vault/10-Labs/skills-distribution/agent-kit/platform-policy-guard/scripts/policy-guard.py
+S=<your-vault>/10-Labs/skills-distribution/agent-kit/platform-policy-guard/scripts/policy-guard.py
 
-python3 $S preflight --platform github --action push --repo /opt/data/.obsidian-vault
+python3 $S preflight --platform github --action push --repo <agent-home>/.obsidian-vault
 ```
 
 Read the verdict line, not the exit code alone:
@@ -59,8 +59,8 @@ that is not written down is the 2026-09-16 posture again.
 per-file limit — the largest file was 31.4 MiB. The exposure was **aggregate**: 1.8 GB of mostly
 media, pushed automatically, serving as our backup. A check that only reads the 50/100 MiB rule
 would have called that repository compliant. This is measured, not asserted:
-`preflight --repo /opt/data/recovered-github-2026-10-15/gentech-vault` → `REFUSE` on
-`tracked_media`; `--repo /opt/data/.obsidian-vault` → `PASS`.
+`preflight --repo <agent-home>/recovered-github-2026-10-15/gentech-vault` → `REFUSE` on
+`tracked_media`; `--repo <agent-home>/.obsidian-vault` → `PASS`.
 
 **A timer-driven mirror trips the cadence WARN by construction — read it as a design question, not a
 breach.** A scheduled job that commits and pushes on a timer will always exceed "1 commit/24h", so the

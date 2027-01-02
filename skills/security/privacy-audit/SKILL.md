@@ -123,7 +123,7 @@ When the question is "what has actually been revealed" about a deployed box — 
 7. **Sweep the agent's own SESSION STATE, not just the served surfaces.** A secret that was pasted or echoed in
    a conversation persists in the profile's session store, and removing the remote copy removes none of it:
    ```bash
-   grep -rl "<the value>" /opt/data/profiles/*/state.db /opt/data/profiles/*/state.db-wal 2>/dev/null
+   grep -rl "<the value>" ~/.hermes/profiles/*/state.db ~/.hermes/profiles/*/state.db-wal 2>/dev/null
    ```
    Measured: one leaked key sat in **two live `state.db` files** (plus a `-wal`) and half a dozen scratch
    copies at once, each a separate door — while the only actions taken were the remote deletion and a curl.
@@ -222,6 +222,33 @@ private corpus (everything)  ──►  build script  ──►  public tree (~4
 **Build/review recipe, the exact regexes and the three-gate layout:
 `references/curated-publication-from-private-corpus.md`.**
 
+### Curating a SKILL LIBRARY for publication: descriptions are not a filter
+
+**Judging a library by its `description:` lines is the denylist mistake wearing a filter's clothes.** Descriptions
+are short and already written for a loader, so almost nothing trips a "does it name something of ours" pattern:
+measured on a 369-skill shelf, that rule shipped **339** and held 30 — a dump with a manifest stapled to it. The
+same sweep put the four most useful skills (`build-queue`, `platform-registration`, `queue-truth-verification`,
+`agent-tool-distribution`) on the wrong side.
+
+**Curate in named bands, largest certainty first:**
+
+1. **What is already public and already curated** — the doctrine set. Publish as-is.
+2. **The instruments the team invented** — named one by one by a human who knows why each exists. This is the band
+   with the actual value, and no regex can find it: the memory dietician, the build queue, the reflection passes.
+3. **Whole CRAFT CATEGORIES** — media, creative, productivity, research, software-development, coordination,
+   security, devops, ops, email, web. **A category is an honest boundary; a description is marketing.** A file
+   ships because its category was chosen, never because it failed to match a pattern.
+4. **Named HOLDS with a reason each**: *our money and venues*, *our product line*, *our people*, *our housekeeping*.
+   The reason is the artifact — it makes the exclusion reviewable and stops the same question being re-litigated.
+
+**And don't over-merge to compensate.** When the curated set still looks long, the fix is not to collapse whole
+categories into umbrellas — that hides 250 sub-areas one level down and reads as smaller without being smaller.
+Merge only pairs that are the same JOB (see `duplicate-skill-merge`), then publish the rest as themselves.
+
+**When a tool doesn't exist yet, that is the finding.** Two of the most valuable entries in that library had no
+`SKILL.md` at all — they were cron scripts nobody had written down. Publishing a library is where you discover
+that; write the missing skill rather than shipping the script's directory.
+
 ## Pattern precision: a key needs BOTH halves, and the scope is the FILE not the repo
 
 A key pattern that tests only one property produces false positives and false negatives in the same
@@ -280,6 +307,12 @@ Concretely (the journal-leak mechanics): a secret stored under a digit-leading e
 **Verify the rotation by derivation, not by shape.** Derive the address from the stored key (`eth_account.Account.from_key(key).address`) and compare to the stored address — a count of key-shaped lines proves presence, not correctness. And after any state-changing rotation script crashes, read the on-disk target BEFORE re-running: a traceback raised in a print statement after the writes leaves correct partial state, and a blind re-run can overwrite state you have not audited.
 
 Also sweep git history for the leaked value (`git log --all -S "<value>"`) before concluding scope — but distinguish name-hits (discussions/audits mentioning the var) from value-hits (actual secret in a blob). A gitignored env's absence from history is expected; verify with a path-specific `git log --all -- <path>` that returns nothing.
+
+**Removing it from history is a separate procedure with four ways to half-succeed** — `sed` leaving the token tail,
+`python -c` dying inside `--tree-filter`, a re-run that hunts the string its own previous pass renamed, and
+`git log -S` reporting the removal commit as a hit. Recipe, correct verification (fresh anonymous clone, every
+commit's tree), the token-by-owner push rule and the read-only liveness probes:
+`references/git-history-secret-removal.md`.
 
 A leaked-but-never-funded key still warrants rotation — the exposure is the capability, not the balance.
 
@@ -362,6 +395,74 @@ For a named-person page on an otherwise-public site, add
 `Disallow` would take the legitimate public portfolio down with it, and — the subtle part — a
 `robots.txt` the crawler refuses to fetch cannot stop indexing. Per-page meta leaves the rest of the
 site crawlable while de-indexing the sensitive pages.
+
+## Fleet-scale publish gate — sweep every public repo, then CLASSIFY before you report
+
+When the ask is *"audit all the repos and make it so we scrub before we publish"*, the deliverable is two
+things: a **number that survives classification**, and a **gate that runs by default**. Neither is the raw
+hit count.
+
+**Procedure**
+
+1. **Enumerate both accounts, then split public from private.** `GET /user/repos?per_page=100&affiliation=owner,collaborator,organization_member`
+   per token, dedupe by `full_name`; private repos are a different risk class and belong in a separate count.
+2. **Shallow-clone every public repo** (`--depth 1`, default branch) into one scratch tree, falling back to the
+   second token on failure, and print the fail list — a silent skip shrinks the denominator and turns a partial
+   sweep into a clean verdict.
+3. **Scan, then CLASSIFY into three buckets before writing a sentence:** `TEST/FIXTURE` (path-based: `tests/`,
+   `fixtures/`, `.env.example`, or the secret-scanner's own source), `REAL`, `UNVERIFIED`. **A raw count is a
+   corpus, not a finding list** — one sweep returned 5,320 hits, of which 147 were fixtures, and of the 21
+   remaining, **six were `0x…` token CONTRACT ADDRESSES and one was already `[REDACTED PRIVATE KEY]` in the
+   source**. Reporting 168 "secrets" would have buried the single live key and discredited the audit.
+4. **Read every `UNVERIFIED` by hand, and describe a value by SHAPE only** — prefix class, length, sha256
+   prefix, and whether it matches a key we hold. Never the value.
+5. **One secret in N repos is ONE finding with N locations.** Publishing a mirror under three namespaces is
+   the ordinary case, and counting it three times both inflates the total and lets each location look
+   individually explained-away.
+6. **Settle liveness with ONE read-only call, then say what a rewrite cannot do.** A prefix tells you which
+   bucket a key came from (`sk_live_` = real money, `sk_test_` = sandbox) and nothing about whether it still works.
+   Present it to the issuer on a side-effect-free endpoint — Stripe `GET /v1/balance` → `401` is dead; an OAuth
+   `grant_type=refresh_token` → `invalid_grant` is dead — and report `LIVE` / `REVOKED` with the endpoint and
+   status. Never construct a charge, customer or write to test it. If no such probe exists, then "unverified" is
+   the honest state; defaulting to it while a one-call probe was available is not honesty, it is an omission.
+   And whatever the verdict: **a history rewrite does not reach anyone who already cloned, and it does not kill a
+   live key — rotation does.**
+
+**The permanent fix is a gate, and it has three properties that were each learned by getting it wrong:**
+
+- **Silence on the shapes we publish on purpose.** A `0x…` address, a placeholder, a documented insecure default
+  (`"dev-secret-change-in-production"`), a PEM header inside `tests/` — every one of those is legitimate. **A
+  gate that fires on them gets switched off, and a switched-off gate is worse than none.** Ship it with a
+  `--selftest` that proves BOTH directions (N must fire, N must stay silent) and run the selftest every time.
+- **The allowlist lives in a SHARED path, never in `~`.** Each seat has its own `HOME`
+  (`~/.hermes/profiles/<seat>/home`), so a per-seat allowlist is invisible to the rest of the fleet and the same
+  benign shape is re-litigated seat by seat. Shared file first, `~` as a personal override. **Every entry carries
+  a `reason`; an entry without one is refused at load**, because an unjustified exemption is a blindfold with a
+  note.
+- **It must survive its own file list.** `git ls-files` lists paths deleted in the working tree (staged
+  deletions), so a `getsize` call crashes the scan before it reports anything. Skip unreadable paths and keep
+  going — a gate that dies on its inputs never delivers a verdict.
+- **Allowances are PATH-scoped, never TOKEN-scoped.** Some files legitimately contain a detector pattern: a
+  scanner's own test fixture lists the strings it must catch, written as concatenations so the file never holds a
+  real one. Allowing the token (`^-----BEGIN .*PRIVATE KEY-----$`) satisfies that fixture **and blinds the gate to
+  every real private key in the tree** — the allowance spreads to a class instead of staying on a file. Allow the
+  path, require a `reason`, and the exemption stays reviewable and cannot propagate.
+- **After you touch the allowlist, re-prove the gate still fires.** Add the exemption, re-run on the publish tree
+  (expect PASS), then point it at a synthetic real key **outside** the exemption (expect FAIL). A gate that passes
+everything after you adjust it is a gate you disarmed; the passing run alone cannot tell you which happened.
+
+**A working copy that predates the history rewrite cannot be pushed — it reintroduces the secret.** The clone you
+built the publication in still has the key in its ancestry, so `git push` refuses (`remote contains work you do not
+have`) and the tempting fixes — `--force`, or pull-and-merge — republish the secret under a new commit id where a
+content scan of HEAD will not see it. The correct move is a **fresh clone of the scrubbed remote, then copy the
+working TREE onto it, then commit**: the tree is what you are publishing, the old ancestry is what you are leaving
+behind. Verify by re-cloning anonymously afterwards and grepping that tree, not by trusting the push's output.
+
+Fleet tool: `<agent-home>/scripts/publish-preflight.py` (`--selftest`, `--pii` opt-in, `--json`), allowlist at
+`<agent-home>/shared/publish-preflight-allow.json`, wired into the pre-publish section of `develop-and-verify`.
+
+**`--pii` is opt-in for a reason:** 3,335 emails across 150 repos is a corpus. Docs legitimately carry addresses;
+scrubbing them wholesale destroys real content. Report the count per repo and decide per repo.
 
 ## Prevention
 - `.env` files in `.gitignore`

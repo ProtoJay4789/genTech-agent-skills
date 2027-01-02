@@ -153,6 +153,8 @@ named outlets before calling anything fact, and read likes/views as reach, not t
 4. `browser_navigate` → `browser_snapshot` — last resort (often times out from VPS)
 5. Ask <the user> to paste the content
 
+**Promo tweets put the substance in the VIDEO GRAPHIC, not the 280 chars** — fxtwitter's `media.videos[0].url` → curl the mp4 → `ffmpeg -i v.mp4 -vf fps=1 frame_%02d.png` → vision_analyze a mid frame for verbatim on-screen text (headline amount, caps, apply URL). Short clips (≈6s) routinely carry the entire offer.
+
 **DO NOT skip fxtwitter and go straight to `web_extract`** — `web_extract` uses DDGS backend which cannot extract URL content. It WILL fail for X/Twitter links.
 
 **Critical: `web_extract` Backend Limitation**
@@ -302,7 +304,7 @@ Returns JSON with `items` array (each: name, chain_id, owner_address, x402_suppo
 - Discover named agents (not "Agent #xxxxx") with descriptions
 - Monitor Base chain (8453) for ecosystem growth
 
-**Monitor cron job:** Runs hourly, delivers to Labs group. Script at `/opt/data/profiles/gentech/scripts/8004scan-monitor.py`.   <!-- ⚠️ ABSENT (verified 2026-11-17): this tool is not present on this host. Do not assume it runs. See build-queue #108. -->
+**Monitor cron job:** Runs hourly, delivers to Labs group. Script at `~/.hermes/profiles/gentech/scripts/8004scan-monitor.py`.   <!-- ⚠️ ABSENT (verified 2026-11-17): this tool is not present on this host. Do not assume it runs. See build-queue #108. -->
 
 > **Reference:** `references/8004scan-agent-monitor.md` — full API reference, monitor script details, and ecosystem context. *(reference not shipped with this release — the body was consolidated and the file was not carried across; treat the guidance above as complete)*
 
@@ -317,6 +319,12 @@ When researching agent tool marketplaces or considering listing our x402 service
 - **Docs:** `https://monid.ai/docs`
 
 > **Reference:** `references/monid-platform-evaluation.md` — full evaluation, API reference, competitive landscape, and next steps.
+
+## Open-source sponsorship & grant links
+
+When the link offers money/credits to OSS builders: extract from the video graphic and the page's COLLAPSED
+accordions (web_extract misses them), then measure OUR repos' eligibility with the GitHub API (license file,
+private, fork, archived) before any verdict. Full procedure: `references/oss-sponsorship-grants.md`.
 
 ## GitHub Repos (Primary Pattern)
 

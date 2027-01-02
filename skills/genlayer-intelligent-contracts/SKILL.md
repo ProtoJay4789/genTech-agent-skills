@@ -14,11 +14,11 @@ metadata:
 
 ## When to use
 
-- Jordan asks to build, fix, deploy, or verify a GenLayer intelligent contract (GenVM, Studio, StudioNet 61999).
+- <the user> asks to build, fix, deploy, or verify a GenLayer intelligent contract (GenVM, Studio, StudioNet 61999).
 - A Studio deploy fails, the methods panel is empty, or a contract's state vanishes after transactions.
 - GenLayer Builder/Portal GLP program work that requires shipping a contract artifact.
 
-Jordan builds GenLayer contracts via Builder/Portal programs (GLP-earning) and deploys them on
+<the user> builds GenLayer contracts via Builder/Portal programs (GLP-earning) and deploys them on
 Studio (chain 61999, StudioNet). The failure class that costs the most time is **schema load**:
 contracts that parse as Python but are refused by Studio before anything executes. Apply the
 hard rules below at write time — they are not discoverable by testing, because the contract
@@ -36,15 +36,15 @@ never runs.
 
 ## Verify BEFORE Studio, always — the linter is installed on this seat
 
-**Never hand Jordan a contract that has only been `ast.parse`d.** A Python parse proves syntax; it proves nothing about whether GenVM accepts the file, and Studio's only message is `could not load contract schema` for every cause.
+**Never hand <the user> a contract that has only been `ast.parse`d.** A Python parse proves syntax; it proves nothing about whether GenVM accepts the file, and Studio's only message is `could not load contract schema` for every cause.
 
 ```bash
-python3 /opt/data/profiles/arthur/scripts/genvm-check.py --all        # every known contract
-python3 /opt/data/profiles/arthur/scripts/genvm-check.py <file.py>    # one file
+python3 ~/.hermes/profiles/arthur/scripts/genvm-check.py --all        # every known contract
+python3 ~/.hermes/profiles/arthur/scripts/genvm-check.py <file.py>    # one file
 # exit 0 = all passed · 1 = real failure · 2 = linted but NOT validated (not a pass)
 ```
 
-`genvm-lint check` runs AST lint + SDK semantic validation + schema extraction. **Validation is the same gate Studio's schema loader uses**, so it names the cause Studio hides. Venv: `/opt/data/profiles/arthur/cache/scratch/genvm-tools/` (`pip install genvm-linter`, v0.11.0 measured 2026-12-07). Artifacts cache to `~/.cache/genvm-linter/` (129 MB per version, once).
+`genvm-lint check` runs AST lint + SDK semantic validation + schema extraction. **Validation is the same gate Studio's schema loader uses**, so it names the cause Studio hides. Venv: `~/.hermes/profiles/arthur/cache/scratch/genvm-tools/` (`pip install genvm-linter`, v0.11.0 measured 2026-12-07). Artifacts cache to `~/.cache/genvm-linter/` (129 MB per version, once).
 
 **A cache miss reads exactly like a bad pin.** `Failed to load SDK: filename 'runners/py-genlayer/xx/…tar' not found` means THIS BOX lacks that GenVM release's index — not that the hash is stale. Check the cache index (`~/.cache/genvm-linter/*.index.json`) before concluding anything about a pin, and **never rewrite a pin just to make a local check go green.** Measured: `1jb45aa8…` (the pin in every docs example) is current in GenVM v0.3.0-rc7 and validates clean; a wrong "the pin is four versions stale" theory cost a full round-trip.
 
@@ -55,7 +55,7 @@ python3 /opt/data/profiles/arthur/scripts/genvm-check.py <file.py>    # one file
 ```bash
 # the venv also carries gltest (genlayer-test 0.30.2) + genvm-linter
 cd /path/to/project        # MUST be the project root; relative contract paths resolve from cwd
-/opt/data/profiles/arthur/cache/scratch/genvm-tools/bin/python -m pytest tests_direct/ -v
+~/.hermes/profiles/arthur/cache/scratch/genvm-tools/bin/python -m pytest tests_direct/ -v
 ```
 
 ```python
@@ -101,7 +101,7 @@ The `direct_vm` and `direct_deploy` fixtures come from an auto-registered pytest
 
 ## Design standard: falsifiable contracts
 
-For GLP/builder-program artifacts, Jordan's bar is output that **can be proven wrong**, not a pipeline demo. The tutorial contract (one string, one LLM call, one read) proves nothing because no output can falsify it. Build so validators can check the answer: e.g. an LLM verdict about numbers, with the criteria telling validators to judge the verdict against the *input figures* — a verdict naming the wrong direction then fails consensus.
+For GLP/builder-program artifacts, <the user>'s bar is output that **can be proven wrong**, not a pipeline demo. The tutorial contract (one string, one LLM call, one read) proves nothing because no output can falsify it. Build so validators can check the answer: e.g. an LLM verdict about numbers, with the criteria telling validators to judge the verdict against the *input figures* — a verdict naming the wrong direction then fails consensus.
 
 **Cannot run GenVM from a seat with no GenVM SDK — say so plainly.** A contract checked against docs and parsed by AST is 'unproven until first deploy', not 'verified'. Never report schema-load rules as runtime-verified.
 

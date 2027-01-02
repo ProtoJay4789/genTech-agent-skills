@@ -51,7 +51,7 @@ Consequences to state out loud, not assume:
 ## Read the board correctly
 
 ```bash
-python3 -c "import sqlite3;c=sqlite3.connect('file:/opt/data/kanban/boards/<slug>/kanban.db?mode=ro',uri=True);print(dict(c.execute('select status,count(*) from tasks group by status')))"
+python3 -c "import sqlite3;c=sqlite3.connect('file:<agent-home>/kanban/boards/<slug>/kanban.db?mode=ro',uri=True);print(dict(c.execute('select status,count(*) from tasks group by status')))"
 ```
 
 - **`task_events` is the only way to prove WHO moved a card and how fast.** The kinds, in order: `created`,
@@ -171,7 +171,7 @@ policy. Ship the policy only after the second run is silent.
 - ❌ **Reading `done` as delivered.** A worker can create a card and close it inside a few minutes, and a
   burst of `done` rows reads as a completed lane. Audit each closed card for a handle a stranger can open —
   a commit, a tx, a URL, an artefact path that resolves — before crediting the work; a closure whose
-  evidence is a sentence is a claim, and a card that never carried a goal ("notify Jordan and ask") can close
+  evidence is a sentence is a claim, and a card that never carried a goal ("notify <the user> and ask") can close
   itself by writing the very note it was asked for.
 - ❌ **Accepting `exit 0` as the result of a card whose goal was to PRODUCE something.** A "prove it runs"
   card closed itself as done with `exit code 0`, empty stdout, empty stderr, and a 2-byte `{}` state file —

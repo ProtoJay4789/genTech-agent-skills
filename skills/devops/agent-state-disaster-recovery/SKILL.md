@@ -94,7 +94,7 @@ into a checklist. Protect it as deliberately as the key material.
    drill. Then fire the job once on demand and confirm it by reading the FIELD (a new manifest line,
    a heartbeat timestamp) — not by waiting for a message, because a healthy silent job sends none.
 
-Working scripts for this fleet live at `/opt/data/scripts/`: `backup-data.sh`, `backup-verify.sh`,
+Working scripts for this fleet live at `<agent-home>/scripts/`: `backup-data.sh`, `backup-verify.sh`,
 `restore-drill.sh`, with `backup-nightly.sh` and `backup-drill-weekly.sh` as the silent cron
 wrappers. Reuse them rather than rewriting the pipeline.
 
@@ -104,7 +104,7 @@ wrappers. Reuse them rather than rewriting the pipeline.
   proof is the manifest/heartbeat/drill-log, not stdout.
 - **A cron `script` must be a real file inside the profile's `scripts/` directory.** A symlink that
   points outside it is rejected at creation with a traversal error, even though the target runs
-  fine when invoked by hand. Use a **thin wrapper** — `exec /opt/data/scripts/<name>.sh "$@"` — so
+  fine when invoked by hand. Use a **thin wrapper** — `exec <agent-home>/scripts/<name>.sh "$@"` — so
   one canonical implementation serves both the profile path the validator requires and any other
   caller. Copying the file instead creates two versions that drift, and the drifting copy is the one
   that gets executed.

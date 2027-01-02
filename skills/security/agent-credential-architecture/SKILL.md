@@ -144,7 +144,7 @@ def _credentials():
     k = os.getenv("X_API_KEY", "")
     if k:
         return k                    # an operator who set the var meant it
-    for path in ("/opt/data/.x.env",                # the container's own volume — preferred   <!-- ⚠️ NOT PRESENT (checked 2026-11-17): this file does not exist on this seat. Do not assume it; verify before relying on it. -->
+    for path in ("<agent-home>/.x.env",                # the container's own volume — preferred   <!-- ⚠️ NOT PRESENT (checked 2026-11-17): this file does not exist on this seat. Do not assume it; verify before relying on it. -->
                  os.path.join(os.path.dirname(os.path.abspath(__file__)), ".x.env")):
         if not os.path.exists(path):
             continue

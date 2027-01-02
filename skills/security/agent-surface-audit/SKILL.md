@@ -20,7 +20,7 @@ related_skills: [gentech-x402-services, fleet-self-reflection]
 
 **An agent-facing API — above all a payment API — is read by a caller that cannot tell data from
 instruction and cannot tell a price from a permission.** Seven deterministic checks grade the disclosure
-that fixes this. **The tool: `/opt/data/profiles/gentech/scripts/agent-surface-audit.py`**
+that fixes this. **The tool: `~/.hermes/profiles/gentech/scripts/agent-surface-audit.py`**
 (`--selftest`, `--json`; every check quotes its evidence, never a bare verdict).
 
 ## The seven checks

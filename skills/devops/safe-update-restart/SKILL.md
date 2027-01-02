@@ -76,7 +76,7 @@ systemctl --user is-active hermes-gateway.service
 systemctl --user show hermes-gateway.service -p MainPID -p ExecMainStartTimestamp -p ActiveState
 python3 - <<'PY'
 import json, pathlib, datetime
-st = json.loads(pathlib.Path('/opt/data/profiles/gentech/gateway_state.json').read_text())   <!-- ⚠️ NOT PRESENT (checked 2026-11-17): this file does not exist on this seat. Do not assume it; verify before relying on it. -->
+st = json.loads(pathlib.Path('~/.hermes/profiles/gentech/gateway_state.json').read_text())   <!-- ⚠️ NOT PRESENT (checked 2026-11-17): this file does not exist on this seat. Do not assume it; verify before relying on it. -->
 print('gateway_state:', st.get('gateway_state'))
 for k, v in (st.get('platforms') or {}).items():
     print(f'  {k}: {v.get("state")}')
@@ -373,7 +373,7 @@ multiplexed host, use the gateway's own state file:
 ```bash
 python3 - <<'PY'
 import json, pathlib
-st = json.loads(pathlib.Path('/opt/data/profiles/gentech/gateway_state.json').read_text())
+st = json.loads(pathlib.Path('~/.hermes/profiles/gentech/gateway_state.json').read_text())
 print('gateway_state:', st.get('gateway_state'))
 for k, v in (st.get('platforms') or {}).items():
     print(f'  {k}: {v.get("state")}')
@@ -461,7 +461,7 @@ discards the fix; run only if <specific symptom>`. `cp x.bak x` looks like house
 - **Validate the undo command before handing it over** — a missing file or a wrong directory makes it
   fail harmlessly, and the operator reads that failure as "the rollback is unavailable" rather than
   "my path was wrong". Resolve the real path first (`docker inspect … Mounts`) and give the HOST path;
-  a container path like `/opt/data/...` usually does not exist on the host that binds it.
+  a container path like `<agent-home>/...` usually does not exist on the host that binds it.
 - **After ANY `cp` over live code, re-run the identity checks** — the deploy is not "done" until the
   live file is provably the patched one, not merely until a restart succeeded.
 

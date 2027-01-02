@@ -77,7 +77,7 @@ under the harness workdir (there is no `harness/skills/devops/`), so use the
 
     python3 "$HERMES_HOME/skills/devops/harness-critic/scripts/check-prediction-outcomes.py"
 
-(`$HERMES_HOME` = the profile dir, e.g. `/opt/data/profiles/gentech`. A bare
+(`$HERMES_HOME` = the profile dir, e.g. `~/.hermes/profiles/gentech`. A bare
 `skills/devops/...` relative path resolves against the harness workdir and fails.)
 
 Record the `parsed:` / `graded:` / `LIVE corpus:` lines and the exit code in the entry.
@@ -348,7 +348,7 @@ publish.
 
 **Corollary — write fixes to the SYNC SOURCE, not the profile copy.** Profile-local edits
 under `skills/` are overwritten nightly: `30 4 * * *` runs `cp -r
-/opt/data/.obsidian-vault/10-Labs/skills-distribution/* skills/`. A repair written only to
+<your-vault>/10-Labs/skills-distribution/* skills/`. A repair written only to
 `~/.hermes/profiles/<p>/skills/…` survives at most a day, and its own "verified" claim decays
 with it.
 
@@ -690,7 +690,7 @@ cell on 4/4 rows from the CORRECT `opencode-go` (already present at `7a79891`) t
 verified by plain string equality, no regex)". `grep -n 'provider'
 scripts/refresh-next-events.sh scripts/refresh-harness-state.sh scripts/harness-gardener.sh`
 returns **0** — nothing ever read that cell. Sweep EVERY store before accepting the claim:
-`/opt/data/profiles/*/cron/jobs.json` plus `/opt/data/profiles/gentech/cron/jobs.json`. Here the four
+`~/.hermes/profiles/*/cron/jobs.json` plus `~/.hermes/profiles/gentech/cron/jobs.json`. Here the four
 harness job ids exist in exactly one store, all four reading `opencode-go`, and
 `ollama-cloud` is the `provider` of zero jobs in it (it appears once, inside another job's
 `prompt` text) — so the value was not read from anywhere. Distinguish the store's
@@ -810,7 +810,7 @@ with the refreshers stubbed and require a non-zero rc. A class with no falsifica
 control is not covered, whatever the message says.
 
 **Corollary — a near-miss fix is a finding, not a private correction.** The first edit here
-landed in `/opt/data/profiles/gentech/scripts/provider-auto-switch.py`; the runtime executes   <!-- ⚠️ ABSENT (verified 2026-11-17): this tool is not present on this host. Do not assume it runs. See build-queue #108. -->
+landed in `~/.hermes/profiles/gentech/scripts/provider-auto-switch.py`; the runtime executes   <!-- ⚠️ ABSENT (verified 2026-11-17): this tool is not present on this host. Do not assume it runs. See build-queue #108. -->
 `$HERMES_HOME/scripts/provider-auto-switch.py`
 (`hermes_cli/cron.py:562-565` `_scripts_dir_for_cron() → CRON_DIR.parent/"scripts"`;
 `tools/cronjob_job_args.py:365-384` `_validate_cron_script_path`). Same filename, same

@@ -174,7 +174,7 @@ closer a checker can read**. Three blocks exist and they are not interchangeable
   and the state never moved.
 - **Verify closure with the CHECKER, never with the file.** Reading your own note and seeing `## Supersede` is a
   claim about the file; the scanner has a resolution rule of its own, and only its output settles yours.
-  `python3 /opt/data/scripts/handoff-sla.py --no-nudge` (report-only, sends nothing), then grep its output for the
+  `python3 <agent-home>/scripts/handoff-sla.py --no-nudge` (report-only, sends nothing), then grep its output for the
   note's path — **absence from the list is the proof it closed**, and a falling count is the second reading.
   Do this before replying to a second nag: if the note is already gone from every bucket, the repeat is a queued
   message, not an open note.
@@ -207,7 +207,7 @@ closer a checker can read**. Three blocks exist and they are not interchangeable
   If it reads *acked but not closed*, the fix is a closer block or a patch proposal to the checker's owner —
   **a fifth identical reply changes no bytes.** If the checker already says the note is gone (`3 notes owe a
   reply` → `2`, absent from both buckets) and the message still arrives, the repetition is a **durable DM
-  spool**: `python3 /opt/data/scripts/peer-dm.py --status` will show one entry with `attempts=N` and a
+  spool**: `python3 <agent-home>/scripts/peer-dm.py --status` will show one entry with `attempts=N` and a
   `queued_at` EARLIER than your closing block — the nudge was queued while the note was open and every retry
   re-spools because this seat is mid-turn. Remove that single obsolete entry (copy it to scratch first),
   verify `--status` prints `spool empty`, and propose the upstream fix — a flush should re-run the SLA check

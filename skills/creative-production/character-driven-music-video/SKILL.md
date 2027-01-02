@@ -4,12 +4,12 @@ description: >-
   Produce animated music videos with consistent AI-generated characters using
   reference-driven workflows. Covers the full pipeline: character model sheets,
   animation with xAI video model, ffmpeg overlay effects, audio sync, and
-  Wav2Lip lip-sync. Optimized for Vanito/KAGEKŌ dark gothic visual kei style.
+  Wav2Lip lip-sync. Optimized for <family-member>/KAGEKŌ dark gothic visual kei style.
 trigger: >-
   🔴 CRITICAL — ONLY use this skill when the user EXPLICITLY asks to
   generate/animate/create a music video, teaser, GIF, or
   character-driven AI video, OR to transform characters in existing
-  artwork/promotional images. Vanito's exact words: "No more videos unless I say so."
+  artwork/promotional images. <family-member>'s exact words: "No more videos unless I say so."
   Do NOT trigger video generation on: discussing lyrics, song concepts, Donna formatting,
   character backstory, character design requests, or album artwork —
   those are NOT video requests. HOWEVER, album artwork / promotional
@@ -32,9 +32,9 @@ tags:
 # Character-Driven AI Music Video Production
 
 ## 🚫 Rule 0: Only Run When Explicitly Asked
-Vanito's exact words: **"No more videos unless I say so."**
+<family-member>'s exact words: **"No more videos unless I say so."**
 
-Do NOT generate, animate, or create any video output — including teasers, GIFs, Seedance clips, or poster loops — without Vanito explicitly and unambiguously requesting video work. Discussing lyrics, song concepts, Donna tags, character backstory, or album art is NOT a video request. If there's any doubt, ask before running.
+Do NOT generate, animate, or create any video output — including teasers, GIFs, Seedance clips, or poster loops — without <family-member> explicitly and unambiguously requesting video work. Discussing lyrics, song concepts, Donna tags, character backstory, or album art is NOT a video request. If there's any doubt, ask before running.
 
 This rule overrides all other rules below. No exceptions.
 
@@ -42,13 +42,13 @@ This rule overrides all other rules below. No exceptions.
 
 Before generating ANY image of KAGE — character sheet, poster, scene, or animation — you MUST consult the definitive reference image first. KAGE's design has evolved across multiple looks; guessing from memory or vault notes produces the wrong character every time.
 
-**Primary definitive reference (2026-07-24+):** `music/vanito/kage-character-sheet.png` in the repo — official multi-view sheet with phoenix emblem, winged cross, razor blade pendant, industrial chain, blackwork tattoos. Also reference `kage-blood-on-strings-v5.jpg` for the gritty poster aesthetic.
+**Primary definitive reference (2026-07-24+):** `music/<family-member>/kage-character-sheet.png` in the repo — official multi-view sheet with phoenix emblem, winged cross, razor blade pendant, industrial chain, blackwork tattoos. Also reference `kage-blood-on-strings-v5.jpg` for the gritty poster aesthetic.
 
-**Workflow (enforced 2026-07-24 after Vanito correction):**
+**Workflow (enforced 2026-07-24 after <family-member> correction):**
 1. Run vision_analyze on the definitive reference (`kage-character-sheet.png` first, then `kage-blood-on-strings-v5.jpg`)
 2. Enumerate EVERY visible detail from the reference — do NOT skip anything
 3. Write the generation prompt with ALL details included
-4. Pre-verify with vision_analyze before showing Vanito
+4. Pre-verify with vision_analyze before showing <family-member>
 
 **Known KAGE pitfalls (learned 2026-07-24):**
 - ❌ Zombie skin — Seedream adds black vein patterns unless told "natural human pale skin, no zombie texture, no black veins, no cracks"
@@ -68,7 +68,7 @@ Inspired by @Mayz1169 on X: create a multi-view character sheet, then use it as 
 - Enumerate EVERY character detail in the prompt
 
 **Step 2 — Save and push:**
-- Save to `music/vanito/kage-character-sheet.png`
+- Save to `music/<family-member>/kage-character-sheet.png`
 - Git add → commit → pull --rebase → push
 - Use raw.githubusercontent.com URL as permanent reference
 
@@ -83,7 +83,7 @@ When an image needs specific additions (tattoos, emblems, accessories):
 - Model: openai/gpt-image-2 ($0.065/image)
 - Prompt: "Add [detail]. Keep everything else exactly the same — same face, same hair, same coat, same background."
 - CRITICAL: Every edit pass reinterpretes the entire image. Do NOT cascade edits — apply ALL fixes in ONE pass
-- Pre-verify with vision_analyze before showing Vanito
+- Pre-verify with vision_analyze before showing <family-member>
 
 ## 🔥 Cinematic 15-Second Film Pipeline (Confirmed 2026-07-24)
 
@@ -208,11 +208,11 @@ ffmpeg -y -i vid-audio.mp4 \
 
 ### Rule 2: Seedance 2.0 is THE primary model — do not use xAI for character scenes.
 
-**✅ Seedance 2.0 (bytedance/seedance-2.0)** — MANDATORY for ALL poster/album-art character animation. Vanito explicitly endorsed this model. It preserves the dark gothic digital painting style perfectly. Cost: ~$2.55/8s, ~$3.19/10s, ~$1.60/5s.
+**✅ Seedance 2.0 (bytedance/seedance-2.0)** — MANDATORY for ALL poster/album-art character animation. <family-member> explicitly endorsed this model. It preserves the dark gothic digital painting style perfectly. Cost: ~$2.55/8s, ~$3.19/10s, ~$1.60/5s.
 
-**❌ xAI grok-imagine-video** — NEVER use for any scene with character art. It adds photorealistic/shimmer texture to digital painted art. Vanito will reject output as "too real." Only use for: abstract/background-only shots, or quick $0.26 previews the user explicitly approves for non-character content.
+**❌ xAI grok-imagine-video** — NEVER use for any scene with character art. It adds photorealistic/shimmer texture to digital painted art. <family-member> will reject output as "too real." Only use for: abstract/background-only shots, or quick $0.26 previews the user explicitly approves for non-character content.
 
-**⚠️ ffmpeg overlay effects** — Fallback only when user explicitly asks for a poster loop with NO animation. Vanito called this approach "underwhelming" (2026-07-12) because overlays are too subtle against the poster's existing lighting. If you must use it:
+**⚠️ ffmpeg overlay effects** — Fallback only when user explicitly asks for a poster loop with NO animation. <family-member> called this approach "underwhelming" (2026-07-12) because overlays are too subtle against the poster's existing lighting. If you must use it:
 - Work at half resolution (640×426 max)
 - Use 15fps max, limit to 10-12 seconds  
 - Make effects VERY strong/visible (high alpha, high contrast)
@@ -233,16 +233,16 @@ Complex scenes (walk onto stage → perform) need 2+ clips stitched together:
 5. Overlay audio track
 
 ### Rule 6: Remove text from posters first when requested
-Use GPT-Image-2 edit mode to remove title text, logos, and branding before animating. Vanito explicitly requested this (2026-07-12) for clean looping GIFs.
+Use GPT-Image-2 edit mode to remove title text, logos, and branding before animating. <family-member> explicitly requested this (2026-07-12) for clean looping GIFs.
 When the user sends a poster/album art image and asks for a looping GIF, they want the image EXACTLY as-is with effects on top. They do NOT want AI animation that changes character positions, style, or adds realistic motion. The ffmpeg overlay effects approach is the only correct path for poster loops.
 
-## User Preferences (Vanito — KAGEKŌ)
+## User Preferences (<family-member> — KAGEKŌ)
 
 **🔴 CRITICAL: Never generate character images from text description alone.**
-Vanito's character designs evolve. Always start from his current reference image. If you don't have one, ask him to send it — don't guess from memory. Multiple failed generations waste budget and patience. Confirmed 2026-07-17: three generations failed because the KAGE design had changed (see Look 3 below).
+<family-member>'s character designs evolve. Always start from his current reference image. If you don't have one, ask him to send it — don't guess from memory. Multiple failed generations waste budget and patience. Confirmed 2026-07-17: three generations failed because the KAGE design had changed (see Look 3 below).
 
 - **Style:** Dark gothic visual kei digital painting. NOT anime, NOT photorealistic.
-- **KAGE has three confirmed looks (full details in references/vanito-character-specs.md):**
+- **KAGE has three confirmed looks (full details in references/<family-member>-character-specs.md):**
   - **Look 1** (older, ornate): Spiky black hair, long dark coat with red kanji, star/cross pendant, skull-antler tee, waist chain, Dean ML / Flying V guitar.
   - **Look 2** (poster): Sleeveless black tee with back text, no jacket/accessories.
   - **Look 3 (current as of 2026-07-17):** Plain black t-shirt, no jacket, rectangular pendant, FULL BLACKWORK SLEEVE TATTOOS both arms, Stratocaster with "KAGE" text, wet messy hair, bloody hands. Grungier/rawer.
@@ -260,11 +260,11 @@ Vanito's character designs evolve. Always start from his current reference image
   - Black Gibson Les Paul electric guitar
   - Blood on hands (theatrical performance blood)
   - Setting: Tokyo rooftop, blood red moon, rain, ravens
-  - Source: `music/vanito/kage-character-sheet.png` on hub
+  - Source: `music/<family-member>/kage-character-sheet.png` on hub
 - **Poster:** KAGE on left (arms crossed, coat with kanji), HIKARI on right-center (mic, red-highlight hair). View from BEHIND them facing crowd + moon.
-- **All assets** are served from: https://raw.githubusercontent.com/GentechLabs/gentechlabs.github.io/main/github/gentechlabs.github.io/music/vanito/scenes/
+- **All assets** are served from: https://raw.githubusercontent.com/GentechLabs/gentechlabs.github.io/main/github/gentechlabs.github.io/music/<family-member>/scenes/
 
-For publishing completed songs with cover art to Vanito's hub page, see `references/hub-music-deployment.md`.
+For publishing completed songs with cover art to <family-member>'s hub page, see `references/hub-music-deployment.md`.
 
 ## 🔥 Cinematic Storyboard Technique — Per-Second Film Script
 
@@ -317,7 +317,7 @@ Mood: She's not just watching anymore. She's in it. Both of them now.
 
 ### Step 1: Lock the Reference
 - Save the user's character sheet image
-- Upload to hub (`git add -f music/vanito/scenes/<name>.jpg`)
+- Upload to hub (`git add -f music/<family-member>/scenes/<name>.jpg`)
 - Push commit to gentechlabs.github.io (origin remote)
 - Use the raw.githubusercontent.com URL as the image source
 
@@ -334,7 +334,7 @@ If the user describes a scene that doesn't exist yet (characters walking through
 
 ### Character Transformation (Image-to-Image Editing)
 
-When Vanito sends existing artwork or promotional images where the characters don't yet match the established KAGE/HIKARI designs, use **openai/gpt-image-2** in edit mode to transform them. This preserves the composition, mood, lighting, text overlays, and setting while updating character appearances.
+When <family-member> sends existing artwork or promotional images where the characters don't yet match the established KAGE/HIKARI designs, use **openai/gpt-image-2** in edit mode to transform them. This preserves the composition, mood, lighting, text overlays, and setting while updating character appearances.
 
 **Tool:** `openai/gpt-image-2` via blockrun_image with `action="edit"` ($0.06–0.12/image, 1536x1024 recommended for widescreen scenes)
 **Do NOT use:** FLUX 2 (drifts photorealistic), xAI grok-imagine-image (adds shimmer/drift), zai/cogview-4 (too cheap/fast for detailed character work)
@@ -367,7 +367,7 @@ Art style: Dark gothic visual kei digital painting. Textured, dramatic lighting.
 - Always include the art-style guard: "NOT photorealistic. NOT anime/cartoon."
 - For silhouetted or distant figures, focus on what IS visible (hair silhouette, jacket shape, stance). Fine details like chokers or rings won't render at that distance.
 
-**Post-generation review (mandatory before showing Vanito):**
+**Post-generation review (mandatory before showing <family-member>):**
 Run vision_analyze and check all seven:
 1. KAGE: spiky black hair + signature jacket/accessories?
 2. HIKARI: red hair highlights + specific outfit items? Hair must be BLACK with RED highlights/streaks, not solid red or ombre-only.
@@ -391,7 +391,7 @@ Do NOT send output until all seven pass.
 - Duration: 8-10 seconds per clip
 - Cost: ~$2.55/8s, ~$3.19/10s
 
-**🔥 Confirmed poster-to-character-animation pattern (Jul 14 — Vanito approved):**
+**🔥 Confirmed poster-to-character-animation pattern (Jul 14 — <family-member> approved):**
 Seedance 2.0 CAN animate specific dramatic character movements from a single poster — not just subtle breathing:
 - **Prompt structure:** Describe the character arc (starts X → then Y — with emotion Z)
 - **Dual-character motion works:** KAGE screaming upward while HIKARI reacts emotionally in the same frame
@@ -404,17 +404,17 @@ Seedance 2.0 CAN animate specific dramatic character movements from a single pos
   ```
 - **Cost confirmed:** $2.55 for 8 seconds (Seedance 2.0, Jul 14 session)
 - **GIF conversion:** ffmpeg at 8fps/480px → ~9MB for 8s clip
-- **Hub hosting:** push GIF to `music/vanito/` on gentechlabs.github.io
+- **Hub hosting:** push GIF to `music/<family-member>/` on gentechlabs.github.io
 
 **Prompts to AVOID** from failed attempts:
-- ❌ "Subtle cinematic movement... gentle flickering... slight breathing" — Vanito called this "underwhelming"
+- ❌ "Subtle cinematic movement... gentle flickering... slight breathing" — <family-member> called this "underwhelming"
 - ✅ Instead use specific character arcs: "starts hunched over reading, then lifts head and screams to the sky"
 
 **Path B — xAI Video Model (grok-imagine-video)**  ← Use only for quick previews
 - For: quick animation tests, background-only shots, scenes with no character faces
 - Use the character sheet directly as `image_url`
 - Prompt MUST emphasize: "The exact same image comes to life... Nothing about their appearance changes... Same art style, same camera angle..."
-- **Pitfall:** The xAI model makes images look "too real" — Vanito will reject this style for character animation
+- **Pitfall:** The xAI model makes images look "too real" — <family-member> will reject this style for character animation
 - Duration: 5-12 seconds per clip
 - Cost: ~$0.26-0.63 per clip
 
@@ -492,14 +492,14 @@ mcp__blockrun__blockrun_image(
 - Use `image` parameter for edit action, NOT `image_url` — `image_url` returns "image parameter required for edit action" error
 - Model: openai/gpt-image-2 ($0.065/image) — it has the best preservation of original composition
 - Apply ALL fixes in ONE edit pass — do NOT cascade edits (each pass reinterprets everything)
-- Pre-verify with vision_analyze before showing Vanito
+- Pre-verify with vision_analyze before showing <family-member>
 - Cost per edit: ~$0.065
 
 ### Step 9: Character Sheet Generation (Confirmed 2026-08-08)
 
 Inspired by @Mayz1169 on X: create a multi-view character sheet, then use it as Seedance's visual anchor for consistent character across all animation scenes.
 
-**🔴 Model: Use GPT Image 2 for character sheets.** Vanito's explicit directive (2026-08-08): *"I want you to use gpt image 2 only."* For character reference sheets/bibles with text labels, turnarounds, detail panels, and color palettes, use `openai/gpt-image-2` via `clawrouter_image_generate`. GPT handles typography and structured layout better than Seedream. Seedream 5.0 Pro remains preferred for standalone character portraits without text.
+**🔴 Model: Use GPT Image 2 for character sheets.** <family-member>'s explicit directive (2026-08-08): *"I want you to use gpt image 2 only."* For character reference sheets/bibles with text labels, turnarounds, detail panels, and color palettes, use `openai/gpt-image-2` via `clawrouter_image_generate`. GPT handles typography and structured layout better than Seedream. Seedream 5.0 Pro remains preferred for standalone character portraits without text.
 
 **Tool:** `clawrouter_image_generate` with `model: "openai/gpt-image-2"` (not listed in tool description, but it works). Sizes: 1024x1024, 1536x1024, 1024x1536. Cost: ~$0.065-0.13/image.
 
@@ -517,15 +517,15 @@ Clean white background, gothic visual kei digital painting, NOT cartoon NOT phot
 
 **Save and push:**
 ```
-git add music/vanito/kage-character-sheet.png
-git commit -m "Vanito: KAGE official character sheet - [details]"
+git add music/<family-member>/kage-character-sheet.png
+git commit -m "<family-member>: KAGE official character sheet - [details]"
 git pull --rebase origin main
 git push origin main
 ```
 
 **Use as Seedance seed:** Feed the GitHub raw URL or BlockRun CDN URL as the Seedance seed image to anchor character consistency across all animation clips.
 - **Default:** Seedance 2.0 generates synced audio automatically when `generate_audio: true`. This works well for standalone clips.
-- **Custom audio overlay (confirmed working 2026-07-17):** When Vanito provides his own song track to sync with the animation:
+- **Custom audio overlay (confirmed working 2026-07-17):** When <family-member> provides his own song track to sync with the animation:
   ```bash
   ffmpeg -y -i animation.mp4 -i song.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest output.mp4
   ```
@@ -565,7 +565,7 @@ Quick reference:
 
 | Tool | Purpose | Cost |
 |------|---------|------|
-| **bytedance/seedream-5-pro** | 🎨 **PREFERRED IMAGE MODEL** (Vanito: "I don't want GPT, I want C-dream") | ~$0.018-0.021/image |
+| **bytedance/seedream-5-pro** | 🎨 **PREFERRED IMAGE MODEL** (<family-member>: "I don't want GPT, I want C-dream") | ~$0.018-0.021/image |
 | **bytedance/seedance-2.0** | Animate poster images with exact style preservation | ~$2.55/8s, ~$3.19/10s, ~$1.60/5s |
 | **bytedance/seedance-2.0-fast** | Faster variant, slightly cheaper. Poster->GIF pipeline in references/poster-to-gif-pipeline.md | ~$2.38/10s text, ~$1.40/10s img2v, **~$1.28/5s img2v (observed)** |
 | **xAI grok-imagine-video** | Quick previews, background-only shots | ~$0.26-0.79/clip |
@@ -577,16 +577,16 @@ Quick reference:
 
 ## 🔴 CRITICAL: Pre-Flight Cost Confirmation Protocol (2026-07-13)
 
-Vanito explicitly requires this BEFORE every paid generation. This is his #1 frustration point.
+<family-member> explicitly requires this BEFORE every paid generation. This is his #1 frustration point.
 
-**THE RULE:** Never run a paid generation without FIRST telling Vanito:
+**THE RULE:** Never run a paid generation without FIRST telling <family-member>:
 1. **What** the generation is
 2. **How much it costs (as an estimate, never a flat number)**
 3. **The current balance**
 4. **Ask for explicit OK** before proceeding
 
 **CRITICAL: Always quote costs as ESTIMATES, not fixed prices.**
-Tool description rates are base prices — upstream providers set the final settlement amount, and actual charges can be 50-75% higher than listed. Vanito will call you out if you say "$1.83" and the charge comes through at $3.19. Use "~$X" or "estimated ~$X-$X" language every time.
+Tool description rates are base prices — upstream providers set the final settlement amount, and actual charges can be 50-75% higher than listed. <family-member> will call you out if you say "$1.83" and the charge comes through at $3.19. Use "~$X" or "estimated ~$X-$X" language every time.
 
 **Example format:**
 ```
@@ -596,11 +596,11 @@ Balance: $7.28
 Your call — run it?
 ```
 
-**Why this matters:** Seedance 2.0 is the most expensive tool ($1.60-$3.19/clip estimated). Running multiple clips without per-clip confirmation adds up fast. Vanito tracks the ~$38 initial wallet funding and will notice if spending doesn't add up.
+**Why this matters:** Seedance 2.0 is the most expensive tool ($1.60-$3.19/clip estimated). Running multiple clips without per-clip confirmation adds up fast. <family-member> tracks the ~$38 initial wallet funding and will notice if spending doesn't add up.
 
 ### Cost Tracking — Track Every Dollar (2026-07-20)
 
-Vanito noticed a ~$9 discrepancy between expected balance and actual balance. This erodes trust. To prevent this:
+<family-member> noticed a ~$9 discrepancy between expected balance and actual balance. This erodes trust. To prevent this:
 
 **Before each session:**
 - Check wallet balance with `blockrun_wallet(action=status)` and note the starting balance
@@ -634,11 +634,11 @@ Individual tool costs (image gen $0.07, video gen $2.55, etc.) are BASE costs on
 
 **Pitfall:** The wallet status tool may show a different balance than expected due to unconfirmed transactions, gas fees, or charges that settled after the tool reported. Always verify on-chain when the user questions the balance. Use `blockrun_rpc(network="base", method="eth_call", params=[{"data": "0x70a08231000000000000000000000000<wallet_address>", "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"}, "latest"])` to read the USDC balance directly from the contract — this is the definitive number.
 
-## Vanito's Song Identity Reference
+## <family-member>'s Song Identity Reference
 
 **In the Darkness We Rise** (in-the-darkness-we-rise.mp3) = KAGE's original song, also referred to as "Yami no Naka De." Already recorded on the **Kakego album** (spelled K-A-K-E-G-O, not "Cock-a-Go"). Cover art at `kage-yami-no-naka-de.png`.
 
-**Existing discography** (on Vanito's hub):
+**Existing discography** (on <family-member>'s hub):
 1. In the Darkness We Rise — KAGE's origin track
 2. Kono Sora no Shita — Their duet (how they met)
 3. Mamoritai — HIKARI solo
@@ -650,15 +650,15 @@ Individual tool costs (image gen $0.07, video gen $2.55, etc.) are BASE costs on
 9. **I Heard Your Voice / Kimi no Koe** — The scream that crossed the darkness. KAGE hears HIKARI's voice, finds her lyrics, writes a melody back. Cover art: hunched KAGE under spotlight, HIKARI in doorway. [Added 2026-07-15]
 10. **Where the Moon Feels Warm / 月が温かい場所** — Rooftop duet. KAGE's moon confession, HIKARI's warmth. Lyrics written, awaiting recording. [Concept added 2026-07-15]
 
-**Song creation workflow:** New song concepts come from story gaps in the KAGEKŌ narrative (rooftop moments, first meetings, arguments, shared studio). Vanito picks a direction → I write lyrics → format with Donna AI tags `[MALE]/[FEMALE]/[DUET][SECTION]` plus parenthetical tone cues → add `[SCREAM]` tag for KAGE's aggressive sections → Vanito records or sends the audio → I push to hub with cover art, story section, discography updates, and lyrics file. Never skip the concept step — Vanito decides which story gap to fill next.
+**Song creation workflow:** New song concepts come from story gaps in the KAGEKŌ narrative (rooftop moments, first meetings, arguments, shared studio). <family-member> picks a direction → I write lyrics → format with Donna AI tags `[MALE]/[FEMALE]/[DUET][SECTION]` plus parenthetical tone cues → add `[SCREAM]` tag for KAGE's aggressive sections → <family-member> records or sends the audio → I push to hub with cover art, story section, discography updates, and lyrics file. Never skip the concept step — <family-member> decides which story gap to fill next.
 
 ## Donna App Limitation (Observed 2026-07-20)
-Vanito tested the Donna app for music video generation. Key limitation: **Donna only generates ONE character per video.** It cannot do duets or switch between characters mid-song. When Vanito fed it the GENTECH song (which has both KAGE and HIKARI parts), Donna generated only HIKARI singing the entire track — including KAGE's spoken and screamed sections. The result was a 50-second video of HIKARI alone, with no KAGE visible in any frame.
+<family-member> tested the Donna app for music video generation. Key limitation: **Donna only generates ONE character per video.** It cannot do duets or switch between characters mid-song. When <family-member> fed it the GENTECH song (which has both KAGE and HIKARI parts), Donna generated only HIKARI singing the entire track — including KAGE's spoken and screamed sections. The result was a 50-second video of HIKARI alone, with no KAGE visible in any frame.
 
 **What this means for our workflow:**
 - Seedance 2.0 with RealFace is the only viable path for multi-character scenes (GenTech at terminal + KAGÉ portrait + cat)
 - Donna is useful for solo character videos only
-- If Vanito asks about Donna for a duet song, warn him upfront: "Donna only does one character — HIKARI will sing everything including KAGE's parts"
+- If <family-member> asks about Donna for a duet song, warn him upfront: "Donna only does one character — HIKARI will sing everything including KAGE's parts"
 
 ## Complex Multi-Element Prompt Pattern (Observed 2026-07-20)
 For scenes with multiple simultaneous actions (GenTech at terminal + cat + environment + text readability), use this prompt structure:
@@ -715,7 +715,7 @@ Between every scene section, add a **transition/flow frame** — a small in-betw
 
 ### Production Cards
 - **Opening:** "GEN TECH LABS presents" on dark textured background with cherry blossom petal
-- **Closing:** "A film by Vanito" + song title + "© 2026 GenTech Labs"
+- **Closing:** "A film by <family-member>" + song title + "© 2026 GenTech Labs"
 
 ### Young HIKARI Character Consistency (CRITICAL)
 When young HIKARI (age 8) appears in any frame:
@@ -724,8 +724,8 @@ When young HIKARI (age 8) appears in any frame:
 - **Papa Tanaka:** Early 40s, salt-and-pepper hair, kind eyes, white ramen shop apron
 - **Memory containment:** Silhouettes of Papa + young HIKARI in the golden doorway must stay FULLY INSIDE the door frame — the door frame is the hard boundary between memory and reality. No part of their silhouettes (hair, pigtails, arms, clothing) may extend past the door frame edge into the dark room.
 
-### Per-Scene Approval Workflow (Vanito's Rule)
-Do NOT generate all Seedance clips at once. Generate ONE clip, show it to Vanito, get approval or fix instructions, then move to the next. This prevents burning budget on mass failures.
+### Per-Scene Approval Workflow (<family-member>'s Rule)
+Do NOT generate all Seedance clips at once. Generate ONE clip, show it to <family-member>, get approval or fix instructions, then move to the next. This prevents burning budget on mass failures.
 
 ### Cloudflare Cache-Busting
 When replacing a file on the VPS: `?v=2` cache-busting on URLs works for browsers but Cloudflare edge still serves its cached 404 for the old filename. **Fix:** Save the new file with a completely new filename (e.g., `s3-bridge-v2.png` instead of overwriting `sakura-scene3-bridge.png`) and update the HTML. Fresh filename = fresh Cloudflare fetch.
@@ -733,7 +733,7 @@ When replacing a file on the VPS: `?v=2` cache-busting on URLs works for browser
 ### VPS Permissions Trap
 Every file written to the VPS (via write_file or scp as root) defaults to `600` permissions (root-only), causing HTTP 403/404. Always run after every deployment:
 ```bash
-ssh root@2.24.195.196 "chmod 644 /var/www/gentechlabs/*.html /var/www/gentechlabs/characters/*.png /var/www/gentechlabs/videos/*.mp4"
+ssh root@<your-host> "chmod 644 /var/www/gentechlabs/*.html /var/www/gentechlabs/characters/*.png /var/www/gentechlabs/videos/*.mp4"
 ```
 
 ### Hair Color Turns Purple Under Cool Lighting
@@ -741,11 +741,11 @@ When generating HIKARI scenes with cool blue/rainy window lighting, the red hair
 
 ## Pitfalls
 
-### CRITICAL: Ask for Vanito's reference image before generating character images
+### CRITICAL: Ask for <family-member>'s reference image before generating character images
 Do not guess from memory or from vault descriptions. KAGE's design has changed multiple times (currently on Look 3 as of 2026-07-17, with Look 4 as an alt). Generating from text description alone produces the wrong character and wastes money. Pattern: say "Send me your reference pic so I get the look right" then generate from that image.
 
 ### Cost Estimation: Always say "estimate" never a flat number
-When quoting generation costs, use "~$X" or "estimated ~$X-$X" — never "$1.83" as a flat price. Tool description rates are base prices; upstream providers set the final settlement. Actual charges can be 50-75% higher than listed rates. Vanito explicitly called this out (2026-07-17): quoted $1.83, charged $3.19. He said "Next time say an estimate not how much it will cost."
+When quoting generation costs, use "~$X" or "estimated ~$X-$X" — never "$1.83" as a flat price. Tool description rates are base prices; upstream providers set the final settlement. Actual charges can be 50-75% higher than listed rates. <family-member> explicitly called this out (2026-07-17): quoted $1.83, charged $3.19. He said "Next time say an estimate not how much it will cost."
 
 ### VPS file permissions: scp as root = `600`, nginx needs `644`
 Files uploaded to `/var/www/gentechlabs/` via `scp` as `root` default to `-rw-------` (600). Nginx cannot serve them — user sees 403/404. Always run `chmod 644 path/to/file` after every upload, or batch-fix after a session: `ssh host "chmod 644 /var/www/gentechlabs/characters/*.png /var/www/gentechlabs/*.html"`
@@ -756,7 +756,7 @@ When replacing a file on the VPS: `?v=2` cache-busting on URLs works for the bro
 ### Hair color turns purple under cool lighting
 When generating HIKARI scenes with cool blue/rainy window lighting, the red hair tips can appear purple. Fix: explicitly state "deep crimson red tips, NOT purple, warm crimson, not cool-toned" in prompts and add a warm fill light source. Always verify via vision_analyze before showing the user.
 
-### If Vanito says stop, stop immediately
+### If <family-member> says stop, stop immediately
 When he says things like "Stop making pictures please lol", he means it. Do not continue iterating. Accept the feedback, reset to what he has told you, and move forward. This applies to all creative work. One more iteration after stop erodes trust.
 
 ### Seedance frame_images API Error (Observed 2026-07-12/13)
@@ -805,7 +805,7 @@ Enroll the image as a Virtual Portrait via blockrun_realface action=portrait, th
 When Seedance rejects an image AND RealFace enrollment fails, switch to xai/grok-imagine-video. It has NO real-person filter and accepts the same image without issue. Cost: ~$0.53/10s.
 
 **CRITICAL WARNING - xAI changes character appearance:**
-xAI grok-imagine-video adds photorealistic/shimmer texture to digital painted art. Characters faces, clothes, and style WILL drift from the source image. Vanito explicitly rejected xAI output for character scenes (2026-07-20): "You just sent me literally changed the characters and I am disappointed." Only use xAI when:
+xAI grok-imagine-video adds photorealistic/shimmer texture to digital painted art. Characters faces, clothes, and style WILL drift from the source image. <family-member> explicitly rejected xAI output for character scenes (2026-07-20): "You just sent me literally changed the characters and I am disappointed." Only use xAI when:
 - The user explicitly approves using a different model
 - The scene has no character faces (background-only, abstract)
 - You have warned the user upfront that characters will change
@@ -835,10 +835,10 @@ Video generation tools require a publicly accessible URL for the seed image. Not
 When asked "what song should I work on next," reference the existing discography above. The user may already have recorded the song you're about to suggest.
 
 ### Do NOT cascade img edits — each fix drifts the image
-When fixing images via gpt-image-2 edit mode, every additional pass reinterprets ALL elements, not just the target. Characters' hair colors shift, outfit details change, and composition drifts. Observed problem pattern (2026-07-15): three guitar fixes caused HIKARI's hair to change from black-with-red-highlights to solid red. Vanito's original observation that the guitar "probably don't need to be fixed" should have been respected. Solution: If Vanito says something "probably doesn't need fixing," trust his judgment. If multiple fixes are genuinely needed, go back to the user's original approved version and apply all fixes in ONE edit with extremely detailed "do NOT change X, Y, Z" constraints.
+When fixing images via gpt-image-2 edit mode, every additional pass reinterprets ALL elements, not just the target. Characters' hair colors shift, outfit details change, and composition drifts. Observed problem pattern (2026-07-15): three guitar fixes caused HIKARI's hair to change from black-with-red-highlights to solid red. <family-member>'s original observation that the guitar "probably don't need to be fixed" should have been respected. Solution: If <family-member> says something "probably doesn't need fixing," trust his judgment. If multiple fixes are genuinely needed, go back to the user's original approved version and apply all fixes in ONE edit with extremely detailed "do NOT change X, Y, Z" constraints.
 
 ### Edit from the original image, not from a previous edit
-When Vanito requests a new version that combines elements from two images (e.g., "keep the pose of image A but the clothes of image B"), always use the ORIGINAL source image (image A) as the base for the edit — never an already-edited version. Edits accumulate drift: every generation reinterprets the entire scene. Starting fresh from the original preserves the composition, text, and layout that Vanito already approved. Confirmed 2026-07-17: editing the original Blood on the Strings cover (not the back-turned edit) produced a much cleaner result.
+When <family-member> requests a new version that combines elements from two images (e.g., "keep the pose of image A but the clothes of image B"), always use the ORIGINAL source image (image A) as the base for the edit — never an already-edited version. Edits accumulate drift: every generation reinterprets the entire scene. Starting fresh from the original preserves the composition, text, and layout that <family-member> already approved. Confirmed 2026-07-17: editing the original Blood on the Strings cover (not the back-turned edit) produced a much cleaner result.
 
 ### Character Transformation-Specific Pitfalls
 3. **Camera perspective is critical** — for stage/concert shots from behind, explicitly say "Same camera angle behind them the whole time. They never turn around." The model WILL rotate the view if you don't lock it
@@ -848,7 +848,7 @@ When Vanito requests a new version that combines elements from two images (e.g.,
    git pull --rebase origin main  # CRITICAL: do this before EVERY push
    git push origin main
    ```
-4. The hub repo path is nested under the vault: `github/gentechlabs.github.io/` — the files end up at `music/vanito/scenes/<file>` on the hub, but the raw URL path includes the vault nesting: `.../main/github/gentechlabs.github.io/music/vanito/scenes/<file>`
+4. The hub repo path is nested under the vault: `github/gentechlabs.github.io/` — the files end up at `music/<family-member>/scenes/<file>` on the hub, but the raw URL path includes the vault nesting: `.../main/github/gentechlabs.github.io/music/<family-member>/scenes/<file>`
 5. Always verify files pushed correctly by checking the raw URL returns HTTP 200
 6. **Poster dimensions issue:** The poster is 1288x853 which is ODD height. libx264 requires even dimensions. Always scale/pad to 1280x720 before encoding with h264
 
@@ -868,20 +868,20 @@ When Vanito requests a new version that combines elements from two images (e.g.,
 
 ### Character Transformation-Specific Pitfalls
 
-8. **KAGE vs HIKARI vocal roles in static imagery**: KAGE is the screamer (raw, anguished, powerful). HIKARI is the melodic vocalist. In cover art / promotional images, KAGE gets the screaming poses (arms raised, head back, intense expression). HIKARI gets emotive/singing poses. Swapping these will be caught by Vanito — always verify who is in what role before generating.
+8. **KAGE vs HIKARI vocal roles in static imagery**: KAGE is the screamer (raw, anguished, powerful). HIKARI is the melodic vocalist. In cover art / promotional images, KAGE gets the screaming poses (arms raised, head back, intense expression). HIKARI gets emotive/singing poses. Swapping these will be caught by <family-member> — always verify who is in what role before generating.
 
-9. **Guitar model varies per song**: The default spec says Dean ML / Flying V, but the confirmed Yami no Naka De guitar is a **gloss black Les Paul double-cutaway** with red blood splatters. Always check which song's reference art the image belongs to before specifying the guitar in prompts. When in doubt, ask Vanito.
+9. **Guitar model varies per song**: The default spec says Dean ML / Flying V, but the confirmed Yami no Naka De guitar is a **gloss black Les Paul double-cutaway** with red blood splatters. Always check which song's reference art the image belongs to before specifying the guitar in prompts. When in doubt, ask <family-member>.
 
 10. **Objects in shadow must not draw focus**: The spotlight is the scene's light source. Background props (guitar in corner, furniture, decor) that sit in shadow should be dark and subtle. Over-lighting them or making them too detailed pulls the eye from the main subject. Verify with vision_analyze before delivery.
 
 11. **Check for unnatural borders/artifacts on foreground objects**: The model occasionally creates hard edge lines, glow borders, or chain artifacts around foreground objects (papers, notebooks, props). These make them look stickered on. Always check foreground elements blend naturally with soft shadows and no visible cutout lines. If spotted, re-edit with explicit "remove any visible border, chain line, or unnatural edge" instructions.
 
-12. **Do NOT cascade edits — each fix drifts the image**: When gpt-image-2 edits an image, every additional pass reinterpretes ALL elements, not just the target. Characters' hair colors shift, outfit details change, and composition drifts. Observed problem pattern (2026-07-15): three guitar fixes caused HIKARI's hair to change from black-with-red-highlights to solid red. Vanito's original observation that the guitar "probably don't need to be fixed" should have been respected. **Solution:** If Vanito says something "probably doesn't need fixing," trust his judgment and leave it. If multiple fixes are genuinely needed, go back to the user's original approved version and apply all fixes in ONE edit with extremely detailed "do NOT change X, Y, Z" constraints, then verify with vision_analyze before delivering.
+12. **Do NOT cascade edits — each fix drifts the image**: When gpt-image-2 edits an image, every additional pass reinterpretes ALL elements, not just the target. Characters' hair colors shift, outfit details change, and composition drifts. Observed problem pattern (2026-07-15): three guitar fixes caused HIKARI's hair to change from black-with-red-highlights to solid red. <family-member>'s original observation that the guitar "probably don't need to be fixed" should have been respected. **Solution:** If <family-member> says something "probably doesn't need fixing," trust his judgment and leave it. If multiple fixes are genuinely needed, go back to the user's original approved version and apply all fixes in ONE edit with extremely detailed "do NOT change X, Y, Z" constraints, then verify with vision_analyze before delivering.
 
 ## Related Skills & References
 
 **Supporting references in this skill:**
-- `references/vanito-character-specs.md` — All KAGE/HIKARI looks and hub assets
+- `references/<family-member>-character-specs.md` — All KAGE/HIKARI looks and hub assets
 - `references/blockrun-mcp-model-patching.md` — Adding new image models to the BlockRun MCP server when the tool schema hasn't caught up
 - `references/character-transformation-prompts.md` — Detailed prompt patterns for character edits
 - `references/multi-scene-film-production.md` — Multi-chapter film production: scene templates (intro/combat), sound design timings, concat commands, and cost breakdowns for 15s chapters

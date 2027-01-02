@@ -44,6 +44,51 @@ Any change that alters how the system behaves, not just what it contains:
 - enabling a new automated job that can act (not merely report)
 - anything that touches more than one seat
 
+---
+
+## The fleet gate — run it on every seat before it IS the standard (<the user>, 2026-12-11)
+
+> *"Anytime we make some type of infrastructure change, let's let that be the standard to test it and make
+> sure it works before we just let it be our new standard."*
+
+**A change becomes the standard the moment it is deployed, so the test has to happen before that — and
+"it ran on my seat" is not a test.** Three checks, all cheap, none optional:
+
+1. **It runs for EVERY seat it reports on, not just the author's.** Run the per-seat path for each one and
+   count the exit codes. A report that crashes on one seat is worse than one that never ran, because the
+   failure is silent inside a weekly digest.
+2. **Every sentence it asserts about the world is checked against the world, once.** A count, a balance, a
+   queue state — open the source and compare. (This is the check that catches a number that was true when
+   it was typed.)
+3. **A deliberately-wrong input must make it go RED.** If no input can make the check fail, it cannot pass
+   either. Feed it an impossible threshold, a malformed identifier, an empty fixture — and require the
+   failure. **Expect this check to find a real bug in YOUR code most times you run it.**
+
+**Measured 2026-12-11, the CEO walk — the case this rule exists for.** Four seats, **three different
+implementations**: HQ's 1,587-line copy, a 501-line copy on Arthur and Proto J, a 646-line copy on
+Treasury. Only HQ's had been maintained. Consequences:
+
+- Treasury had fixed a **static `WHERE ARE WE GOING NEXT`** string on their own seat — the defect was still
+  live on **two other seats**, printing the same paragraph every week.
+- `blocking` was a **hand-typed boolean**, so Treasury's §4 said *"not blocking"* while the same run's §3
+  printed its deposit wallet at **0.0000 SOL · 0.00 USDC, short 100 USDC**.
+- Fixing HQ alone would have fixed **one seat of four**. Unifying to one implementation later surfaced that
+  Arthur's settle wallet holds **1.00 USDC and 0.0000 SOL** — funded for the purchase, short the fee.
+
+**And check 3 earned its place immediately:** the new wallet verifier passed its own happy path, then a
+malformed address returned "0.0000 SOL · 0.00 USDC" — **a JSON-RPC `error` payload rendered as a measured
+empty balance**, because `.get("result", {}).get("value", 0)` invented the zero. One wrong input, one real
+bug, found before deployment. **A green run proves nothing until a red one is possible.**
+
+**Two corollaries worth carrying:**
+
+- **A shared tool copied per seat is not a shared tool.** Before changing one, count the copies
+  (`md5sum profiles/*/scripts/<tool>`), and if the hashes differ, treat it as N tools and reconcile first.
+  A single fix applied to one copy is a fix to one seat wearing the name of a fleet change.
+- **Label the provenance of anything hand-written.** A verdict, a flag, a "standing record" must say so in
+  its own output — and when a measurement contradicts it, the output must print the contradiction rather
+  than silently preferring the record.
+
 **If you are unsure whether it qualifies: it qualifies.** The cost is one command and five minutes; the cost
 of skipping it is a behavioural regression nobody can see.
 
@@ -52,7 +97,7 @@ of skipping it is a behavioural regression nobody can see.
 ## Step 1 — Snapshot BEFORE
 
 ```bash
-python3 /opt/data/profiles/gentech/scripts/system-snapshot.py --label before-<change>   <!-- ✅ BUILT 2026-11-17, falsified both ways (silent when unchanged, loud when changed) -->
+python3 ~/.hermes/profiles/gentech/scripts/system-snapshot.py --label before-<change>   <!-- ✅ BUILT 2026-11-17, falsified both ways (silent when unchanged, loud when changed) -->
 ```
 
 Captures, per seat: skill inventory with content hashes, SOUL.md rules, provider names, cron list, memory
@@ -79,7 +124,7 @@ Write down, in the impact note:
 
 ```bash
 python3 .../system-snapshot.py --label after-<change>
-python3 .../system-snapshot.py --diff /opt/data/backups/snapshots/<taken>Z-before-<change>.json
+python3 .../system-snapshot.py --diff <agent-home>/backups/snapshots/<taken>Z-before-<change>.json
 #    ^ --diff takes ONE stored snapshot and compares it to the state NOW. It does not take two paths.
 ```
 
@@ -139,6 +184,6 @@ that feel like improvements.** Jev was beneficial. That is exactly why nobody wa
 - `00-HQ/absorption-doctrine.md` (vault) — the full absorption procedure and tested roster
 - `00-HQ/propagation-broken-false-green-2026-09-20.md` (vault) — why the fleet didn't receive the corrections
 - `system-snapshot.py` — the tool for steps 1 and 3. **It records `env` as KEY NAMES ONLY, never values, so a
-  snapshot is safe to keep in the vault** (`/opt/data/backups/snapshots/`). **If `ss` cannot read the container's
+  snapshot is safe to keep in the vault** (`<agent-home>/backups/snapshots/`). **If `ss` cannot read the container's
   socket table it falls back to `/proc/net/tcp`, and if both fail it writes `UNMEASURED` rather than an empty list
   — an empty port list means "nothing listening", which is the most dangerous possible baseline.**

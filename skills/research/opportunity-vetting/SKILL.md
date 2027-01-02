@@ -28,6 +28,10 @@ is. Four always-on rules, then the procedure.
 - An old build is being **revived** for a programme that once accepted contributions — then the question is
   whether that programme still exists and still pays, not whether the code compiles.
 
+- <the user> asks whether an existing GenTech product or build can become a **sellable API** — the
+  five-measurement vetting checklist (manifest, live surface, manifest-vs-served diff, schema,
+  source ownership) lives in `references/product-to-api-vetting.md`.
+
 **Not for:** extracting a link's contents (that is `link-research-summary`) or drafting and submitting the
 application once the decision is made (that is `career-application-execution`).
 
@@ -162,6 +166,59 @@ Each carries the measurement behind it and **revisit gates that are all checkabl
 published points→token conversion · a documented payment per deployment, usage or accepted contribution).
 ARCHIVE is a complete outcome: the artifact becomes courseware, not a debt.
 
+### 6 · Credit and perk programmes — read the tier table, not the headline
+
+A thread listing "$350k in credits" is a link roundup, not an opportunity. Every one of these has a tier table,
+and **the only useful output is: which tier we qualify for, what it can actually buy, and the criterion we fail.**
+
+- **A subscription seat is not API credit, and this is the mistake that wastes the whole pass.** A programme
+granting six months of a vendor's **consumer/app plan** gives a human a seat; it gives an agent fleet **nothing**,
+because the fleet spends per-call. Say which of the two the offer is before recommending it — "free frontier
+model" and "free frontier model *for our four agents*" are different questions.
+- **Check the CLOSED status before the benefits.** The best-fitting programme is often shut ("closed to new
+  applicants since <date>") while third-party listicles still advertise it as open. Fetch the vendor's own
+  program page or its terms, not the aggregator.
+- **State the criterion we FAIL in the same sentence as the recommendation.** *"Files cleanly, no funding
+  minimum"* beside *"$350k tier requires Pre-Seed/Seed funding we do not have"* is a recommendation. A list of
+  programmes with no disqualifiers reads as five invitations and gets acted on as five.
+- **Never file where we fail.** A founder's name on an application they were never eligible for is not a
+  free lottery ticket, it is a reputation cost at the exact companies we may later want.
+- **Distinguish the guaranteed figure from the stretch figure.** "Up to $5,000" with *"start with $1,000; select
+  participants may qualify for more"* is a $1,000 programme. Plan against the floor.
+- **A credit restricted to first-party services is not free money for a third-party stack.** Read the covered
+  list: compute and storage credits do not pay model inference; model credits tied to one vendor's models do not
+  pay the models we run. **A credit you must rebuild the architecture to spend is a cost, not a grant.**
+- **A free membership with no equity is worth one form** — hardware pricing, SDK access, training — name which
+  seat benefits from it (a desktop GPU lane is a different consumer from the VPS).
+- **Land it in the human's queue, ranked, with the failing criterion and the link** — and say which ones you are
+  deliberately NOT recommending, with the reason, so the list is not re-litigated next week.
+
+### 7. The lane filter — grants and paid work outrank hackathons (standing directive)
+
+<the user>'s standing direction: the effort goes to **grant applications, paid development work and IT/AWS
+study**, not to hackathons and buildathons. When a new hackathon or buildathon surfaces, the deliverable
+is a one-line routing decision — enter or skip, and what grant it competes with for the same hours —
+not a pipeline entry. Do not register accounts, scope builds or quote timelines for one without his
+explicit go. An event he was excited about earlier is not standing permission either; the lane re-opens
+only when he says so.
+
+**When he opens the lane for a named event, the deliverable flips from routing to ELIGIBILITY** — four
+checks, cheapest first:
+1. **Every figure comes from the organiser's own page, never the post that listed it.** A roundup post is
+   a snapshot that outlives its accuracy — one quoted $25K where the organiser's own page showed $50K.
+2. **The rules page decides eligibility, and the track structure is the fit question.** Continuity tracks
+   ("bring what you've built", existing code welcomed) answer the reason the lane was retired —
+   time-to-finish, not money — so name the track, not just the pool.
+3. **Read the SPONSOR prize list, not just the headline pool.** A sponsor whose product is our product
+   (402 payments, agent infrastructure, agent identity) is the highest-fit target at any pool size — the
+   fit argument lives there, not in the total.
+4. **An eligibility question the organiser's own FAQ leaves open (jurisdiction access, wallet signing) is
+   a blocker to VERIFY — never a disqualifier to assume in either direction.**
+
+**Pre-verify the repo-history gate before recommending.** Rules that require version control can be checked
+against the actual repos in one API pass — the platform facts and the check live in
+`references/hackathon-eligibility.md`.
+
 ## The procedure
 
 1. **Read at source, not from the announcement.** Fetch the actual page. If the source is a platform that
@@ -199,6 +256,14 @@ ARCHIVE is a complete outcome: the artifact becomes courseware, not a debt.
 - **A pre-launch network has no customers.** Deploying to a testnet or pre-mainnet chain is a **demo of someone
   else's protocol**, never a revenue line. Say which one it is before scoping a build, and never let "we
   deployed" stand in for "we can earn".
+- **Quote no build budget before spiking the FULL runtime path on the actual seat.** "The compiler installs and
+  the language is familiar" is the happy path, not the platform: proof generation, devnets and test harnesses
+  commonly need a container runtime — **check for the Docker socket before promising a container-dependent
+  step** (an absent socket is structural, not a permissions fix), and install toolchains user-local when
+  global paths are root-owned. **Take current toolchain/network versions from dated release notes, never a
+  repo's version matrix** — a matrix can name a toolchain several months stale while the release notes name
+  the one every live network runs. The spike's deliverable is go/no-go with the missing dependency named;
+  "the compiler runs" is not a verdict.
 
 ## Related
 

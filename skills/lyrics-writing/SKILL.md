@@ -20,7 +20,7 @@ Write compelling song lyrics with proper structure, choruses, and genre-specific
 3. **Iterative refinement**: User often wants chorus changed multiple times
 4. **Lyrical vs. repetitive**: Balance between meaningful lyrics and catchy repetition
 
-## Structure Template (Vanito-Accepted Format)
+## Structure Template (<family-member>-Accepted Format)
 
 ```
 **[VERSE 1 — Vocal tone description]**
@@ -59,7 +59,7 @@ Write compelling song lyrics with proper structure, choruses, and genre-specific
 
 Key format rules:
 - Section headers use `**[Brackets — Vocal tone]**` — bold, bold brackets, dash, vocal description
-- Japanese romaji is bare text (no asterisks): `Asu e no michi` NOT `*Asu e no michi*`. Vanito explicitly corrected this — DO NOT wrap romaji in asterisks.
+- Japanese romaji is bare text (no asterisks): `Asu e no michi` NOT `*Asu e no michi*`. <family-member> explicitly corrected this — DO NOT wrap romaji in asterisks.
 - Duet vocals use per-line `[MALE]` / `[FEMALE]` / `[BOTH]` labels on their own line(s) BEFORE the lyrics they label. NOT at the end of a line. NOT as a general section header only.
 - All caps on chorus punchlines for emphasis
 - Final chorus alternates: `[MALE - screamed] ... [FEMALE - belt] ...` per line
@@ -262,7 +262,7 @@ This is what it looks like when you pay the cost
 - **A reload before the second drop.** The rewind is authentic to the genre and announces that the best part is coming back.
 - **Leave space.** Silence and sub-bass carry the section. If a line neither sets up a drop nor sits inside one, cut it.
 - **Half-time feel** at the intro and break — note it in the bracket.
-- Put genre and tempo in the header (`Jordan · Dubstep · 140 BPM`).
+- Put genre and tempo in the header (`<the user> · Dubstep · 140 BPM`).
 
 **The fingerprint survives the conversion.** A genre switch changes the *arrangement density* only — the character's pronoun habit, signature construction and fillers are what make the vocal theirs (see `references/real-person-voice.md`). A real-life line dropped into the break is the strongest available character moment, but it is also the only non-drop device in the track: offer to cut it for a leaner read rather than deciding silently.
 
@@ -270,8 +270,8 @@ This is what it looks like when you pay the cost
 
 ### Post-Hardcore / Screaming J-Rock
 
-**JP/EN Mix Ratio — Vanito's stated preference (Jul 2026):**
-Vanito wants **mostly English with just a light Japanese sprinkle**. NOT a heavy 50/50 mix. The ideal ratio is roughly:
+**JP/EN Mix Ratio — <family-member>'s stated preference (Jul 2026):**
+<family-member> wants **mostly English with just a light Japanese sprinkle**. NOT a heavy 50/50 mix. The ideal ratio is roughly:
 - ~85% English lyrics
 - ~15% Japanese — single words, short phrases, or one JP line per section at most
 - Japanese should feel like seasoning, not half the meal
@@ -280,7 +280,7 @@ Vanito wants **mostly English with just a light Japanese sprinkle**. NOT a heavy
 - KEY PHRASE THAT SIGNALS THIS PREFERENCE: "just a pinch of Japanese" or "mostly English with just a little bit of Japanese"
 
 **Critical — KAGE's default vocal profile (Jul 2026 update):**
-- Use `[Scream]` as a section-level tag for aggressive KAGE sections. NOT `[ScreamSing]` — that tag DOES NOT WORK in Donna (Vanito confirmed).
+- Use `[Scream]` as a section-level tag for aggressive KAGE sections. NOT `[ScreamSing]` — that tag DOES NOT WORK in Donna (<family-member> confirmed).
 - Scream style = ZillaKami / City Morgue — aggressive, loud, but still carries rhythm and melody. NOT pure screaming.
 - Default emotion is cocky and aggressive — NOT sad or broken. KAGE is untouchable.
 - See `donna-ai-lyrics` skill for the full [Scream] tag syntax, clean tags format, and tag-stacking rules.
@@ -311,7 +311,7 @@ For KAGE solo scream tracks (no HIKARI, no ballad, pure rage), use these vocal d
 [OUTRO — FRIED VOCALS, FADING]
 ```
 
-This format was used for "Blood on the Strings / 弦の血" (Jul 17, 2026) and Vanito approved it with "Niceeee". It's the standard for KAGE-only heavy tracks.
+This format was used for "Blood on the Strings / 弦の血" (Jul 17, 2026) and <family-member> approved it with "Niceeee". It's the standard for KAGE-only heavy tracks.
 
 **Structure:**
 
@@ -364,13 +364,13 @@ Tamashii ga sakebu — MY SOUL TAKES FLIGHT
 Kono hate made — UNTIL THE FINAL ROUND
 ```
 
-**Character lore — KAGE is NOT a soldier:** Vanito explicitly corrected the "Story of a Soldier" reference. KAGE's backstory is a street kid from the alleys of Shinjuku — he found a broken guitar at 16 in a dumpster, taught himself to scream in an empty live house, washed dishes to survive. DO NOT use "soldier" metaphors for his lyrics. Use "street kid", "alley kid", "lost boy", "shadow", "broken kid" instead. This applies to all KAGE/KAGEKŌ lyrics.
+**Character lore — KAGE is NOT a soldier:** <family-member> explicitly corrected the "Story of a Soldier" reference. KAGE's backstory is a street kid from the alleys of Shinjuku — he found a broken guitar at 16 in a dumpster, taught himself to scream in an empty live house, washed dishes to survive. DO NOT use "soldier" metaphors for his lyrics. Use "street kid", "alley kid", "lost boy", "shadow", "broken kid" instead. This applies to all KAGE/KAGEKŌ lyrics.
 
 **Detection:** User requests "screaming music", "J-Rock with screams", "screaming type", "post-hardcore", or "metalcore style."
 
-### Donna AI Vocal Syntax (for Vanito)
+### Donna AI Vocal Syntax (for <family-member>)
 
-When formatting lyrics for **Donna AI** vocal generation (Vanito's preferred tool):
+When formatting lyrics for **Donna AI** vocal generation (<family-member>'s preferred tool):
 
 **Bracketed tone prompts go DIRECTLY next to lyrics** — inside the same line, NOT on separate lines:
 
@@ -425,7 +425,7 @@ Lyrics here...
 [CHORUS — full voice]
 ```
 
-**KAGE × HIKARI Duet dynamic (Vanito's canon rule):**
+**KAGE × HIKARI Duet dynamic (<family-member>'s canon rule):**
 - KAGE enters for **exactly ONE verse** (usually Verse 2)
 - He delivers his verse, hits a [scream] or [yell] on the punchline, **then exits**
 - HIKARI takes over and finishes the song alone
@@ -444,7 +444,7 @@ Lyrics here...
 ...
 ```
 
-**Tone vocabulary palette (Vanito-approved emotions):**
+**Tone vocabulary palette (<family-member>-approved emotions):**
 - `soft, gentle hum, warm and distant`
 - `quiet, fragile, voice trembling like holding back tears`
 - `soft but rising, voice starting to crack, fighting to stay composed`
@@ -674,7 +674,7 @@ Every movement, captured too
 
 ## Character Count Constraints — EXACT Precision Required
 
-When Vanito specifies a character count (e.g. "2400", "2500", "2100"), he means **exactly that number** — within ±1 character. This is non-negotiable. See `donna-ai-lyrics` for the exact counting method (Python one-liner) and adjustment strategy.
+When <family-member> specifies a character count (e.g. "2400", "2500", "2100"), he means **exactly that number** — within ±1 character. This is non-negotiable. See `donna-ai-lyrics` for the exact counting method (Python one-liner) and adjustment strategy.
 
 **Important context:** Count ONLY the actual lyric text — exclude section headers (`[Male][Cocky][Verse]`), tag lines, `---` dividers, song title, and style metadata from the character total. The user wants the SONG WORDS to meet the count.
 
@@ -753,14 +753,14 @@ Watch for these requests and adjust:
 
 HIKARI has TWO vocal modes depending on the song's energy:
 
-**0. Evanescence Gothic Rock — NEW DEFAULT (Aug 2026, Vanito):** "make Hikari lyrics for now on like Evanescence — most her songs sound like it." HIKARI's default register going forward is Amy Lee / Evanescence-style dark gothic rock. Keep the stacked-bracket format + light JP sprinkle, but darken the whole palette:
+**0. Evanescence Gothic Rock — NEW DEFAULT (Aug 2026, <family-member>):** "make Hikari lyrics for now on like Evanescence — most her songs sound like it." HIKARI's default register going forward is Amy Lee / Evanescence-style dark gothic rock. Keep the stacked-bracket format + light JP sprinkle, but darken the whole palette:
 - Piano-driven, gothic rock/metal weight; dramatic build to a soaring chorus
 - Operatic, powerful female belt — `[Powerful][Operatic Belt]` on choruses, `[Full Operatic Belt]` on the final chorus
 - Dark imagery bank: graves, ghosts, drowning, falling, cold silence, cathedrals built from scars, flames, inner torment, loss, light vs. dark
 - Haunting, raw emotional verses (`[Melodic][Haunted]`, `[Melodic][Trembling]`); a `[Soft → Building][Raw]` bridge that peaks before the final belt
 - References to channel: "My Immortal," "Lithium," "Bring Me to Life," "Tourniquet"
 - Chorus structure: a powerful repeated hook + a belted all-caps punchline (e.g. "WAKE ME FROM THE GRAVE OF YOUR GOODBYE" / "BUT I'M ALONE INSIDE THE FLAME")
-- This supersedes the softer melodic default for HIKARI solo tracks unless Vanito asks for ballad/soft mode
+- This supersedes the softer melodic default for HIKARI solo tracks unless <family-member> asks for ballad/soft mode
 
 **1. Melodic (older default) — `[Melodic]`**
 - Clean, emotional singing voice
@@ -775,7 +775,7 @@ HIKARI has TWO vocal modes depending on the song's energy:
 - Section flow: `[Soft → Build]` → `[Intense][Crescendo]` → `[Scream][Emotional][Melodic]` → `[Soft][Trembling]` → `[Scream][Climax]` → `[Fading][Whisper]`
 - Heavier JP/EN mix (~30-40% JP) compared to melodic mode
 - HIKARI's soft screaming can blend KAGE-style scream tags with her melodic tags in the same section: `[Scream][Emotional][Melodic]` means soft-scream delivery with melodic undertones
-- When Vanito says "soft screaming vibe" or "soft type of screaming," activate this mode
+- When <family-member> says "soft screaming vibe" or "soft type of screaming," activate this mode
 - Reference example: `references/kimi-no-koe-lyrics-example.md` (the 2nd rewrite version demonstrates this mode)
 
 **Distinction from KAGE's screaming:**
@@ -787,17 +787,17 @@ HIKARI has TWO vocal modes depending on the song's energy:
 - User says "hype but keep her flow" → HIKARI soft scream mode
 - User says "make it soft screaming vibe" → HIKARI soft scream mode
 
-### Character Nicknames (Vanito-specific)
+### Character Nicknames (<family-member>-specific)
 
-Vanito uses casual nicknames for his characters interchangeably with their canonical names:
+<family-member> uses casual nicknames for his characters interchangeably with their canonical names:
 
 | Nickname | Canonical Name | Context |
 |----------|---------------|---------|
-| Hickory | HIKARI | When Vanito says "that's for Hickory" or references "Hickory," immediately map it to HIKARI. He uses this nickname freely. |
+| Hickory | HIKARI | When <family-member> says "that's for Hickory" or references "Hickory," immediately map it to HIKARI. He uses this nickname freely. |
 
 ### Section Vocal Tags — Stacked Bracket Format
 
-For Donna AI clean tags, Vanito now prefers **stacked bracket vocal tags** instead of the older `[Section -- Tone]` dash format:
+For Donna AI clean tags, <family-member> now prefers **stacked bracket vocal tags** instead of the older `[Section -- Tone]` dash format:
 
 **Correct stacked format:**
 ```
@@ -843,7 +843,7 @@ Lyrics...
 Lyrics...
 ```
 
-**Legacy note:** The older `[Section -- Vocal tone]` format with dash separator still works, but the stacked bracket format is Vanito's current preferred style for Donna AI.
+**Legacy note:** The older `[Section -- Vocal tone]` format with dash separator still works, but the stacked bracket format is <family-member>'s current preferred style for Donna AI.
 
 ## Common Chorus Evolution Pattern
 
@@ -865,7 +865,7 @@ Stay patient and offer variations quickly without over-explaining.
 - **Over-justifying changes**: Don't explain why you changed it - just give the new version
 - **Generic choruses**: "KNOCK EM OUT" / "SHUT EM DOWN" / "BREAK EM DOWN" often feel same - try different angles like "TAKE EM ALL"
 - **Section header format**: Use `**[Section — Vocal tone]**` pattern (bold, bold brackets, dash, vocal description). Example: `**[Verse 1 — Screaming, guttural, raw]**`. NOT plain `[Verse 1]`.
-- **NO asterisks around Japanese phrases**: Vanito explicitly rejected `*romaji*` styling on Japanese lines. Write Japanese as bare text only — `Kono yami no naka de` NOT `*Kono yami no naka de*`. Dashes still fine: `Asu e no michi — I'm not afraid`
+- **NO asterisks around Japanese phrases**: <family-member> explicitly rejected `*romaji*` styling on Japanese lines. Write Japanese as bare text only — `Kono yami no naka de` NOT `*Kono yami no naka de*`. Dashes still fine: `Asu e no michi — I'm not afraid`
 - **Vocal tone in section header**: Vocal direction goes in the section header itself via the `**[Section — Tone]**` format, NOT as a standalone bracketed line inside the section.
 - **Duet vocals need per-line labels**: For duets, label EACH LINE with `[MALE]`, `[FEMALE]`, or `[BOTH]` on its own line above the lyrics, NOT just a general section header.
 - **Saving without permission**: Do NOT save song lyrics to files, hub JSON, or GitHub until user explicitly says to. Keep songs in chat only. Premature saves break the iterative workflow and frustrate the user.
@@ -913,7 +913,7 @@ Stay patient and offer variations quickly without over-explaining.
    - Save transcribed lyrics to vault at `Travels/music/<person>-<kebabed-title>.txt`
    - Add the mp3 to GitHub (`music/<person>/`) — watch for `.gitignore` blocking `**/*.mp3`, add `!music/<person>/*.mp3` exception to .gitignore if needed
    - Update hub data JSON with the EXACT title from MP3 metadata (not your inferred title), commit + push
-9. **Save to user's music collection** — after the song is accepted and user says to save, update the relevant hub JSON (`hub-vanito-data.json` or similar) with song title, style, and date, then commit + push to GitHub
+9. **Save to user's music collection** — after the song is accepted and user says to save, update the relevant hub JSON (`hub-<family-member>-data.json` or similar) with song title, style, and date, then commit + push to GitHub
 
 ## Examples
 
@@ -939,12 +939,12 @@ After finalizing lyrics:
 
 ## References
 
-- `references/vanito-canonical-songs.md` — Full approved lyrics for BLOOD MOON (post-hardcore solo) and RISING SUN (duet) as format templates
+- `references/<family-member>-canonical-songs.md` — Full approved lyrics for BLOOD MOON (post-hardcore solo) and RISING SUN (duet) as format templates
 - `references/kimi-no-koe-lyrics-example.md` — HIKARI's Kimi no Koe lyrics demonstrating stacked bracket vocal tags and HIKARI POV format (added Jul 2026)
 
 ## Character / Artist Artwork Integration
 
-When Vanito sends character artwork alongside song lyrics (album covers, character portraits with text overlays):
+When <family-member> sends character artwork alongside song lyrics (album covers, character portraits with text overlays):
 
 ### CRITICAL LIMITATION — AI image-to-image is NOT surgical editing
 
@@ -973,24 +973,24 @@ AI image generators (FLUX 2, gpt-image-2, Seedance) **reinterpret the entire ima
 
 **Pitfall — image_generate needs a PUBLIC source URL, not a local path (confirmed Aug 2026).** The FAL backend rejects local file paths with `file_download_error` ("Failed to download the file. Please check if the URL is accessible"). When the user sends an image to edit, you MUST host it at a public URL first. On this account GitHub Pages raw is NOT usable (private repo → 404), so use the VPS:
 ```bash
-scp /path/to/source.jpg root@2.24.195.196:/var/www/gentechlabs/characters/<name>.jpg
-ssh root@2.24.195.196 "chmod 644 /var/www/gentechlabs/characters/<name>.jpg"
-curl -s -o /dev/null -w "%{http_code}" https://vanito.gentechlabs.net/characters/<name>.jpg   # expect 200
+scp /path/to/source.jpg root@<your-host>:/var/www/gentechlabs/characters/<name>.jpg
+ssh root@<your-host> "chmod 644 /var/www/gentechlabs/characters/<name>.jpg"
+curl -s -o /dev/null -w "%{http_code}" https://<family-member>.gentechlabs.net/characters/<name>.jpg   # expect 200
 ```
-Then pass that `https://vanito.gentechlabs.net/...` URL as `image_url`. Verify the 200 BEFORE calling image_generate. (The `characters/` dir already exists on the VPS and serves the storyboard images.)
+Then pass that `https://<family-member>.gentechlabs.net/...` URL as `image_url`. Verify the 200 BEFORE calling image_generate. (The `characters/` dir already exists on the VPS and serves the storyboard images.)
 
-**Pitfall — Cloudflare caches freshly-uploaded VPS files (confirmed Aug 2026).** A file you just `scp`'d to the VPS can return **404 publicly while serving 200 locally** (`curl http://127.0.0.1/...` on the server works, but `https://vanito.gentechlabs.net/...` 404s). This is Cloudflare's edge cache not yet having the fresh file, NOT a permissions/ownership problem. Verify with a cache-buster: `curl -s -o /dev/null -w '%{http_code}' 'https://vanito.gentechlabs.net/characters/<name>.png?v=2'` → expect 200. If the cache-busted URL works, the file is fine — pass the `?v=N` URL to the image tool. Don't waste time re-uploading or chasing nginx config.
+**Pitfall — Cloudflare caches freshly-uploaded VPS files (confirmed Aug 2026).** A file you just `scp`'d to the VPS can return **404 publicly while serving 200 locally** (`curl http://127.0.0.1/...` on the server works, but `https://<family-member>.gentechlabs.net/...` 404s). This is Cloudflare's edge cache not yet having the fresh file, NOT a permissions/ownership problem. Verify with a cache-buster: `curl -s -o /dev/null -w '%{http_code}' 'https://<family-member>.gentechlabs.net/characters/<name>.png?v=2'` → expect 200. If the cache-busted URL works, the file is fine — pass the `?v=N` URL to the image tool. Don't waste time re-uploading or chasing nginx config.
 
 **Pitfall — FAL edit model may be rejected; fall back to BlockRun GPT Image 2 (confirmed Aug 2026).** When `image_generate` with `image_url` (img2img edit) fails with a 409 like `model 'fal-ai/flux-2/klein/9b/edit' ... may not yet be enabled on the Nous Portal's FAL proxy`, do NOT treat image editing as broken. The working path is the BlockRun GPT Image 2 img2img edit (the same one used for film keyframes): write a small `.mjs` script using `ImageClient.edit(prompt, srcUri, { model: 'openai/gpt-image-2', size: '1024x1024' })` with the source image as a base64 data URI and the character sheet as a second data URI reference. Cost ~$0.06-0.12. This is the reliable route for character-into-scene edits (e.g. putting KAGE into an album cover).
 
 **Pitfall — pose regresses between img2img generations (confirmed Aug 2026).** When editing a character into an existing scene, the **pose drifts on every generation** even when you don't ask for a pose change. A dramatic asymmetric pose (one arm reaching back and down, the other bent at the waist) repeatedly regressed to "both arms flung out to the sides" — the user called this "she grew the arms." This is the same reinterpretation problem as faces/clothes. **Rule:** state the EXACT pose in EVERY generation prompt, even on "only change X" passes — describe which arm reaches back and down, which is bent at the elbow, hand/finger positions, spine arch, head angle. Then **verify with `vision_analyze` before showing the user**, asking specifically "are the arms asymmetric (one back-and-down, one bent at waist) or both out to the sides?" and re-run if it regressed. Do not show a regressed pose.
 
 **Pitfall — the character sheet is the authoritative reference, not the current scene.** For established characters (KAGE, HIKARI), the canonical look lives in the character sheet + visual bible, NOT in whatever the scene happens to show. When the user says "make sure to use our character sheet" or "match the art style," pull the sheet and pass it as a `reference_image_urls` entry. For HIKARI the locked references are:
-- `https://vanito.gentechlabs.net/characters/hikari-sakura-outfit-sheet.png` (outfit)
-- `https://vanito.gentechlabs.net/characters/hikari-hairstyle-reference.png` (hair)
+- `https://<family-member>.gentechlabs.net/characters/hikari-sakura-outfit-sheet.png` (outfit)
+- `https://<family-member>.gentechlabs.net/characters/hikari-hairstyle-reference.png` (hair)
 - The full KAGE × HIKARI character sheet (semi-realistic anime / painterly style: glowing ruby-red eyes, porcelain skin, layered raven hair with crimson undertones, dramatic red rim lighting)
 
-**KAGE's canonical Desert Eagles (character sheet — Vanito rejects edits where guns don't match, confirmed Aug 2026):** matte GUNMETAL-BLACK slide and frame, polished SILVER/CHROME ring at the barrel tip, dark reddish-brown WOOD grips, a RED PHOENIX etched on the slide, and a small silver razor-blade icon in the grip. When editing KAGE into a scene (album cover, poster), state these exact gun details in the prompt — a generic "silver pistol" or "chrome Desert Eagle" will be rejected ("The gun don't look the same as the character sheet"). The sheet is at `music/vanito/kage-character-sheet.png` (repo) / `https://vanito.gentechlabs.net/characters/kage-character-sheet.png` (VPS, add `?v=N` cache-buster after fresh upload).
+**KAGE's canonical Desert Eagles (character sheet — <family-member> rejects edits where guns don't match, confirmed Aug 2026):** matte GUNMETAL-BLACK slide and frame, polished SILVER/CHROME ring at the barrel tip, dark reddish-brown WOOD grips, a RED PHOENIX etched on the slide, and a small silver razor-blade icon in the grip. When editing KAGE into a scene (album cover, poster), state these exact gun details in the prompt — a generic "silver pistol" or "chrome Desert Eagle" will be rejected ("The gun don't look the same as the character sheet"). The sheet is at `music/<family-member>/kage-character-sheet.png` (repo) / `https://<family-member>.gentechlabs.net/characters/kage-character-sheet.png` (VPS, add `?v=N` cache-buster after fresh upload).
 
 HIKARI's canonical **concert/stage outfit** (what "use the concert outfit version" means): strapless black corset with red crisscross lacing, tattered layered black skirt with red underlayer, fishnet arm sleeves + stockings, platform combat boots, choker. Her hair: long black straight with deep crimson red tips, bangs swept to the side partially covering the left eye. This is distinct from her casual look (black tee with 桜 kanji, dark blue ripped skinny jeans).
 
@@ -1005,7 +1005,7 @@ HIKARI's canonical **concert/stage outfit** (what "use the concert outfit versio
 
 ### Pre-Verification Workflow — Verify Before Showing
 
-When Vanito says "don't send the picture back until it looks right" — or for ANY character-focused image generation:
+When <family-member> says "don't send the picture back until it looks right" — or for ANY character-focused image generation:
 
 1. **Generate** the image using the paid method (BlockRun) with reference images for character consistency
 2. **Silently pre-verify** with `vision_analyze` — check:
@@ -1021,15 +1021,15 @@ When Vanito says "don't send the picture back until it looks right" — or for A
 5. **MAX 2 ITERATIONS before asking for user reference.** After 2 failed generations where character likeness is wrong (hair, face, clothing details), do NOT attempt a 3rd blind generation. Instead, ask the user to send their own reference image of the character. Continuing blind risks user frustration ("stop making pictures please lol" — actual user feedback from Jul 2026). Once they send a reference, use it as the primary image source for the next generation.
 6. Once verified, download to the hub repo, push to GitHub, then present it
 
-**This is the standard workflow for ALL song/album cover art with characters.** Vanito's trust depends on you not showing him flawed outputs.
+**This is the standard workflow for ALL song/album cover art with characters.** <family-member>'s trust depends on you not showing him flawed outputs.
 
 ### Image-to-Video Animation (Seedance 2.0) with Custom Audio Overlay
 
-When Vanito wants to animate a static image (KAGE album art, character portrait, etc.) into a moving video synced to a song:
+When <family-member> wants to animate a static image (KAGE album art, character portrait, etc.) into a moving video synced to a song:
 
 **Workflow:**
 1. **Get the source image** — user may send it in chat. Save locally and host on GitHub Pages for URL access.
-2. **Host the image** — copy to `music/vanito/<descriptive-name>.jpg`, commit + push to GitHub repo
+2. **Host the image** — copy to `music/<family-member>/<descriptive-name>.jpg`, commit + push to GitHub repo
 3. **Run Seedance 2.0** via `blockrun_video` with the hosted image URL
 4. **Cost quoting (CRITICAL — user corrected Jul 2026):**
    - Seedance 2.0 image-to-video: listed at ~$0.183/sec but upstream can exceed — actual 10s cost was $3.19
@@ -1073,17 +1073,17 @@ blockrun_image(action="edit", image="<local-path>",
 - Download result: `curl -s -o <target-path> <result-url>`
 - Verify text removal with vision_analyze: ask "Is there any text remaining on this image?"
 - If residual text remains (e.g., city neon signs, background labels), assess whether it's ambient (part of the scene) vs legible text that should have been removed — only re-run if the remaining text is clearly a title/label that detracts
-- Update `.gitignore` exceptions for new file formats — add `!music/vanito/*.png` if saving PNGs
-- Save to `music/vanito/` directory in hub repo with descriptive kebab-case names
+- Update `.gitignore` exceptions for new file formats — add `!music/<family-member>/*.png` if saving PNGs
+- Save to `music/<family-member>/` directory in hub repo with descriptive kebab-case names
 - Update hub HTML image references to point to the new cleaned file (both JPG→PNG path changes and filename changes)
 
 **Pitfall:** gpt-image-2 may leave residual text from background elements (building signs, graffiti). These are often passable as ambient scene detail. Only re-run if main title text or character-naming text survives.
 **Pitfall:** The cost is ~$0.06-0.12 per edit depending on size/resolution.
-**Pitfall:** `.gitignore` blocks most image/audio formats — always verify with `git add` and add `!music/vanito/*.png` exceptions.
+**Pitfall:** `.gitignore` blocks most image/audio formats — always verify with `git add` and add `!music/<family-member>/*.png` exceptions.
 
 ### Character Bio Cards
 
-When Vanito asks to add character biographies to the hub, use the format in `gentech-hub` skill's `references/vanito-hub-customizations.md`:   <!-- ⚠️ not installed (checked 2026-11-17): no skill named `gentech-hub` exists on this seat --> *(reference not shipped with this release — the body was consolidated and the file was not carried across; treat the guidance above as complete)*
+When <family-member> asks to add character biographies to the hub, use the format in `gentech-hub` skill's `references/<family-member>-hub-customizations.md`:   <!-- ⚠️ not installed (checked 2026-11-17): no skill named `gentech-hub` exists on this seat --> *(reference not shipped with this release — the body was consolidated and the file was not carried across; treat the guidance above as complete)*
 - Origin story, defining moment, personality, voice style
 - Accompanying artwork (text-free versions)
 - Style/genre tags with colored badges (.char-tag classes)
@@ -1098,7 +1098,7 @@ Use native HTML5 `<audio controls>` elements — these work in Telegram's in-app
 
 ```html
 <audio controls preload="none" style="width:100%; height:36px; border-radius:4px;">
-  <source src="music/vanito/fight-forever-never-quit.mp3" type="audio/mpeg">
+  <source src="music/<family-member>/fight-forever-never-quit.mp3" type="audio/mpeg">
 </audio>
 ```
 
@@ -1131,7 +1131,7 @@ When creating album cover art with character names:
 
 ## Audio Production: Song Ending Echo Effect
 
-When Vanito asks to add a hallway/echo fade to the end of a song (e.g., "make the end of a song echo like to end a song" or "make the last note echo out for 4 extra seconds"):
+When <family-member> asks to add a hallway/echo fade to the end of a song (e.g., "make the end of a song echo like to end a song" or "make the last note echo out for 4 extra seconds"):
 
 **ffmpeg method — clean concat (DO NOT use acrossfade):**
 
@@ -1157,7 +1157,7 @@ ffmpeg -y -i input.mp3 \
 - Adjust `atrim=start=288.5` to the point where the last vocal word ends
 - `areverb` filter is NOT available in most ffmpeg builds — use aecho with long delays instead
 
-**Vanito's preferred timing:**
+**<family-member>'s preferred timing:**
 - Echo should hit only the VERY LAST word/note (last 1.5-3 seconds of the song)
 - It should ring out naturally like a hallway or arena — "word... word...... word............"
 - NOT the instrumental tail — the actual sung word
@@ -1171,4 +1171,4 @@ ffmpeg -y -i input.mp3 \
 
 The following paths are cited above but are not shipped with this release. They were written on our own seat and belong to work that was never published. The guidance in this skill stands without them.
 
-- `references/vanito-hub-customizations.md`
+- `references/<family-member>-hub-customizations.md`

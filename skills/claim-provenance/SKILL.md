@@ -479,19 +479,6 @@ alarming "we are billing for a dead backend" finding dissolved when the exact pa
 - **Re-run a number you inherited before building on it.** A figure passed to you was not verified
   by you; carrying it forward into a third party's report propagates someone else's error with your
   authority attached.
-- **AN ASK CARRIES A PREMISE, AND EACH HALF NEEDS ITS OWN INSTRUMENT — answer the premise, not just the yes/no.**
-  An ask of the form *"X unblocked Y — confirm Z happened as planned"* is a compound claim: X
-  (did the unblocker land?), the link (did X actually gate Z — or is the conditional someone's
-  summary?), and Z (did Z happen?). Answering only "yes/no on Z" lets a false half ride through
-  inside the answer, and the questioner keeps the wrong model of what moved. Split it, check each
-  half against the record (the completions file, the queue, the artifact itself), and report which
-  halves are true — **"the premise moved" is an answer, not an evasion**.
-- **FOR "DID THE SEND EVER HAPPEN": THE ACCOUNT NONCE IS THE CHEAP INSTRUMENT, AND ZERO IS THE
-  ANSWER.** A zero balance cannot distinguish "arrived and was spent/reverted" from "nothing was
-  ever sent"; the outbound transaction count can. Measured live: `eth_getBalance` = 0 AND
-  `eth_getTransactionCount` = 0 proves **no transaction has ever been signed from either address** —
-  the deployment was never planned into an executor, which is a different correction from "it is
-  late". One read, and it decides whether your answer is "delayed" or "never scheduled".
 - **A PENDING ROW IS INHERITED TESTIMONY — re-verify a blocked item before repeating it.** A task list
   entry of the form *"blocked on the user providing X"* is a claim from the moment someone first believed
   it, and it is repeated nightly because lists are copied, not re-measured. Measured: an item was listed

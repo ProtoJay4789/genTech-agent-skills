@@ -358,7 +358,7 @@ else, and paths from old notes rot silently when a host is rebuilt.
 
 ```bash
 # inside the container
-hostname > /opt/data/DISK-MARKER-$(hostname).txt
+hostname > <agent-home>/DISK-MARKER-$(hostname).txt
 ```
 
 ```bash

@@ -113,9 +113,9 @@ done
 
 - Gateway processes: `ps aux | grep hermes`
 - Agent logs: `${PROFILES_DIR}/<agent>/logs/{errors.log,agent.log,gateway.log}`
-- Cron jobs file: `/opt/data/profiles/gentech/cron/jobs.json`
-- Cron output: `/opt/data/profiles/gentech/cron/output/`
-- Config: `/opt/data/profiles/gentech/config.yaml`
+- Cron jobs file: `~/.hermes/profiles/gentech/cron/jobs.json`
+- Cron output: `~/.hermes/profiles/gentech/cron/output/`
+- Config: `~/.hermes/profiles/gentech/config.yaml`
 - Cron health snapshot: `/tmp/cron_health.txt` (if collected)
 
 ### Full Diagnostic Sweep
@@ -262,7 +262,7 @@ This technique avoids the common pitfall of chasing per-job fixes when the actua
 | Signature | Typical Cause | Fast Fix |
 |-----------|---------------|----------|
 | **Corrupted `jobs.json` (bare `[]`)** | Manual edit mishap | Restructure to `{\"jobs\": [...]}`; restart gateways |
-| **Cron registry file MISSING entirely (`cron.json` not found)** | Dispatch pipeline broken / gateway cache desync / systemd service failure cascade | 1) Check main `/opt/data/profiles/gentech/cron/jobs.json` for job definitions; 2) Recreate per-agent `cron.json` from global registry: `hermes cron sync --profile <agent>`; 3) Restart gateways; 4) If jobs defined globally but not synced, verify gateway started with `--cron` flag |
+| **Cron registry file MISSING entirely (`cron.json` not found)** | Dispatch pipeline broken / gateway cache desync / systemd service failure cascade | 1) Check main `~/.hermes/profiles/gentech/cron/jobs.json` for job definitions; 2) Recreate per-agent `cron.json` from global registry: `hermes cron sync --profile <agent>`; 3) Restart gateways; 4) If jobs defined globally but not synced, verify gateway started with `--cron` flag |
 | Config YAML parse error | Indent/colon mistake | Validate with `python3 -c \"import yaml; yaml.safe_load(open(...))\"`; fix line |
 | Stale `next_run_at` | Scheduler/gateway zombie | Restart gateway: `hermes gateway run --profile <p> --replace` |
 | Gateway zombie (process alive, scheduler dead) | Scheduler thread crash | Same as above |
@@ -275,7 +275,7 @@ This technique avoids the common pitfall of chasing per-job fixes when the actua
 | Execution loop | Job triggering itself/webhook loop | `hermes cron pause <id>`; inspect prompt |
 | Job auto-removed | Repeated failures | Fix root cause; recreate job |
 | Script missing/path drift | Filesystem move | Restore script or patch job config |
-| **Job defined in `jobs.json` but NOT loaded into active daemon** | Cron daemon cache corruption / missing `\"profile\"` binding / gateway started without `--cron` flag | 1) `hermes cron status` to verify daemon; 2) Check `jobs.json` has `\"profile\"` field; 3) Restart ALL gateways with `--replace`; 4) If persists, inspect cron daemon logs at `/opt/data/profiles/gentech/logs/cron.log` |
+| **Job defined in `jobs.json` but NOT loaded into active daemon** | Cron daemon cache corruption / missing `\"profile\"` binding / gateway started without `--cron` flag | 1) `hermes cron status` to verify daemon; 2) Check `jobs.json` has `\"profile\"` field; 3) Restart ALL gateways with `--replace`; 4) If persists, inspect cron daemon logs at `~/.hermes/profiles/gentech/logs/cron.log` |
 | **Fleet-wide TTS failure (all agents 401 from ElevenLabs)** | Invalid/expired API key across all profiles | Rotate `ELEVENLABS_API_KEY` in each agent's `.env` independently; credentials are NOT shared |
 | **Cron job orphaning (profile: null/empty)** | Jobs defined without explicit `\"profile\"` binding → never loaded into active registry | Add `\"profile\": \"<agent>\"` to each job in `jobs.json`; restart gateways; verify jobs appear in `hermes cron list` |
 | **Master gateway service failing (exit 203/EXEC)** | Systemd unit `ExecStart` path points to non-existent Python venv | Correct path to actual venv (`${INSTALL_DIR}/venv/bin/python`); `systemctl --user daemon-reload`; restart service |
@@ -364,7 +364,7 @@ Correlation: `SessionDB` ("database or disk is full") warnings often precede `.p
 
 ### 3b. Cron Jobs Not Firing (Never Executed)
 
-Symptoms: `last_run_at: null` (never executed), `hermes cron status` says gateway running, but no output in `/opt/data/profiles/gentech/cron/output/`.
+Symptoms: `last_run_at: null` (never executed), `hermes cron status` says gateway running, but no output in `~/.hermes/profiles/gentech/cron/output/`.
 
 **Detection:**
 ```bash
@@ -384,7 +384,7 @@ hermes cron list --json | python3 -c "import json,sys; data=json.load(sys.stdin)
 - Run `hermes cron tick` to force execution check
 - Verify each profile's jobs.json includes `"profile": "<agent>"` binding
 - Restart gateway with `--replace` to refresh cron daemon
-- Check `/opt/data/profiles/gentech/logs/cron.log` for parsing errors
+- Check `~/.hermes/profiles/gentech/logs/cron.log` for parsing errors
 
 ---
 
@@ -570,7 +570,7 @@ curl -s http://localhost:<port>/ | head -1  # confirm responding
 - `systemctl --user status hermes-gateway.service` shows `Active: failed (Result: exit-code)` with exit code `203/EXEC`
 - All cron jobs across ALL agents show `last_run_at: null` (never executed)
 - `hermes cron status` reports daemon not running despite gateway processes alive
-- No cron output files in `/opt/data/profiles/gentech/cron/output/`
+- No cron output files in `~/.hermes/profiles/gentech/cron/output/`
 
 **Diagnostic sequence**:
 ```bash
@@ -696,7 +696,7 @@ All should show `< 5 min` after restart.
 
 ### 3l. Cron Job Orphaning (Null Profile Binding)
 
-**Symptom**: Jobs appear in `/opt/data/profiles/gentech/cron/jobs.json` but NEVER execute (`last_run_at: null`). `hermes cron list` shows `profile: unknown` or empty.
+**Symptom**: Jobs appear in `~/.hermes/profiles/gentech/cron/jobs.json` but NEVER execute (`last_run_at: null`). `hermes cron list` shows `profile: unknown` or empty.
 
 **Root cause**: Job definition missing required `"profile": "<agent>"` field. The cron dispatcher requires explicit profile binding to route execution; jobs without it are parsed but never loaded into any agent's active daemon.
 
@@ -704,7 +704,7 @@ All should show `< 5 min` after restart.
 ```bash
 python3 -c "
 import json
-with open('/opt/data/profiles/gentech/cron/jobs.json') as f:
+with open('~/.hermes/profiles/gentech/cron/jobs.json') as f:
     data = json.load(f)
 for job in data.get('jobs', []):
     if not job.get('profile'):
@@ -713,7 +713,7 @@ for job in data.get('jobs', []):
 ```
 
 **Fix workflow**:
-1. Edit `/opt/data/profiles/gentech/cron/jobs.json`
+1. Edit `~/.hermes/profiles/gentech/cron/jobs.json`
 2. Add `"profile": "<agent>"` to each job based on naming convention:
    - `YoYo — *` → `"profile": "yoyo"`
    - `DMOB — *` → `"profile": "dmob"`
@@ -768,7 +768,7 @@ df -h /dev/sda1 | awk '/dev\/sda1/ {if ($5+0 > 80) print "ALERT: Disk usage", $5
 
 #### Step 1: Overview
 ```bash
-df -h / && echo "---" && du -sh /opt/data/profiles/gentech/ /opt/data/.obsidian-vault/ /tmp/ 2>/dev/null
+df -h / && echo "---" && du -sh ~/.hermes/profiles/gentech/ <your-vault>/ /tmp/ 2>/dev/null
 ```
 
 #### Step 2: Find offenders
@@ -780,7 +780,7 @@ du -sh ${PROFILES_DIR}/gentech/* 2>/dev/null | sort -rh | head -20
 du -sh /tmp/*/ 2>/dev/null | sort -rh | head -10
 
 # State snapshots
-du -sh /opt/data/backups/snapshots/ && ls /opt/data/backups/snapshots/ | wc -l   # real snapshots live here (system-snapshot.py)
+du -sh <agent-home>/backups/snapshots/ && ls <agent-home>/backups/snapshots/ | wc -l   # real snapshots live here (system-snapshot.py)
 ```
 
 #### Step 3: Safe cleanup targets (no data loss)
@@ -789,7 +789,7 @@ du -sh /opt/data/backups/snapshots/ && ls /opt/data/backups/snapshots/ | wc -l  
 |--------|-------------|---------|-------|
 | `/tmp/cargo-install*` | 2-4GB each | `rm -rf /tmp/cargo-install*` | ✅ Rebuilt on next install |
 | `/tmp/portfolio-site`, `/tmp/ampersend-*`, `/tmp/camoufox-*` | 500MB-1GB each | `rm -rf /tmp/<dir>` | ✅ Old build dirs |
-| `state-snapshots/` (all but latest) | 100-300MB each | `cd /opt/data/backups/snapshots && ls -dt *.json | tail -n +2 | xargs rm -f` | ✅ Keep latest only |
+| `state-snapshots/` (all but latest) | 100-300MB each | `cd <agent-home>/backups/snapshots && ls -dt *.json | tail -n +2 | xargs rm -f` | ✅ Keep latest only |
 | `audio_cache/` (>7 days) | Varies | `find ${PROFILES_DIR}/gentech/audio_cache/ -type f -mtime +7 -delete` | ✅ Old generated audio |
 | Old sessions (>14 days) | ~1GB per 2K sessions | `hermes sessions prune --older-than 14 --yes` | ✅ DB history only |
 
@@ -800,7 +800,7 @@ du -sh /opt/data/backups/snapshots/ && ls /opt/data/backups/snapshots/ | wc -l  
 hermes sessions prune --older-than 7 --yes
 
 # VACUUM the session DB (requires no active gateways)
-sqlite3 /opt/data/profiles/gentech/state.db "VACUUM;"
+sqlite3 ~/.hermes/profiles/gentech/state.db "VACUUM;"
 # NOTE: VACUUM may fail if gateways are running (WAL lock). If so, it'll
 # compact on next restart — don't force it.
 ```
@@ -808,7 +808,7 @@ sqlite3 /opt/data/profiles/gentech/state.db "VACUUM;"
 #### Step 5: Verify
 ```bash
 df -h / | tail -1
-du -sh /opt/data/profiles/gentech/ /tmp/
+du -sh ~/.hermes/profiles/gentech/ /tmp/
 ```
 
 #### What NOT to clean
@@ -816,7 +816,7 @@ du -sh /opt/data/profiles/gentech/ /tmp/
 - `state.db` — main database (only VACUUM to reclaim dead space)
 - `sessions/` files directly — use `hermes sessions prune` to stay consistent with DB
 - `skills/`, `plugins/`, `cron/` — active Hermes config
-- Anything under `/opt/data/.obsidian-vault/` — user data
+- Anything under `<your-vault>/` — user data
 
 #### Pitfalls
 - **`hermes sessions prune` only deletes from the DB** — the `/sessions/` directory files may linger. The prune command handles DB consistency; leftover files are harmless.
@@ -1160,7 +1160,7 @@ Expected: `"ok": true` with bot `id`, `username`, `first_name`. If false, token 
 **Step 3: Verify each configured channel is accessible**
 ```
 TOKEN=$(grep TELEGRAM_BOT_TOKEN ~/.hermes/profiles/<agent>/.env | cut -d= -f2-)
-for chat in "<telegram-group-id>" "<telegram-group-id>" "<telegram-group-id>" "<telegram-group-id>"; do
+for chat in "<your-hq-group-id>" "<your-edu-group-id>" "<your-strategies-group-id>" "<your-group-id>"; do
   result=$(curl -s "https://api.telegram.org/bot${TOKEN}/getChat?chat_id=$chat" | python3 -c "import sys,json; d=json.load(sys.stdin); print(f'OK: {d[\"result\"].get(\"title\",\"?\")} ({d[\"result\"][\"type\"]})' if d.get('ok') else f'ERR: {d.get(\"description\",\"unknown\")}')")
   echo "$chat → $result"
 done
@@ -1259,7 +1259,7 @@ The `sessions` table has these key columns for auditing:
 import sqlite3
 from datetime import datetime
 
-conn = sqlite3.connect('/opt/data/profiles/gentech/state.db')
+conn = sqlite3.connect('~/.hermes/profiles/gentech/state.db')
 cursor = conn.cursor()
 
 # Define week boundaries (Monday 00:00 UTC)
@@ -1397,7 +1397,7 @@ ssh -o ConnectTimeout=10 root@VPS_IP "echo connected"
 
 **Pitfall:** Don't create an SSH config with `IdentityFile` pointing to the Hermes HOME path — it works but creates a fragile dependency on the profile path. Copying to `/root/.ssh/` is the stable fix.
 
-**Verified:** Jun 4, 2026 — SSH into VPS (<mesh-ip>) for Multica cleanup. Key generated in Hermes HOME, copied to `/root/.ssh/`, SSH worked immediately.
+**Verified:** Jun 4, 2026 — SSH into VPS (<your-mesh-ip>) for Multica cleanup. Key generated in Hermes HOME, copied to `/root/.ssh/`, SSH worked immediately.
 
 ---
 
@@ -1445,7 +1445,7 @@ See also: `hermes-agent` skill for cron job configuration, gateway lifecycle, an
 
 **Detection**:
 ```bash
-grep extract_backend /opt/data/profiles/gentech/config.yaml
+grep extract_backend ~/.hermes/profiles/gentech/config.yaml
 # If empty string or missing: extract_backend is not configured
 ```
 

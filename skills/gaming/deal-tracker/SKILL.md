@@ -153,8 +153,8 @@ def check_steam_prices(watchlist_games):
 - `deal_runner.py` — CLI runner: check, search, hot, trend, add, remove, list, sync-steam
 - `price_history.py` — snapshots to vault for trend analysis
 - `test_deal_tracker.py` — 12/12 tests against live API
-- `watchlist.json` — tracked games with target prices (default/Jordan)
-- `watchlist-{steam_id}.json` — per-user watchlists (Vanito, etc.)
+- `watchlist.json` — tracked games with target prices (default/<the user>)
+- `watchlist-{steam_id}.json` — per-user watchlists (<family-member>, etc.)
 - **Weekly report pattern when `weekly_report.py` times out**: Use ad-hoc Python script to:
   1. Load watchlist JSON (items or games key)
   2. Use `CheapSharkClient.search_deals(title)` + filter by `steam_appid`
@@ -269,10 +269,10 @@ Steam Wishlist → ITAD Price Check → Compare 70+ Stores
 - `10-Labs/deal-tracker/weekly_sweep.py` — Standalone weekly sweep script (rebuilt Jul 2026, uses batch all-deals approach)
 - `10-Labs/deal-tracker/release_intel.py` — Game Release Intelligence (news + release dates + Early Access detection, stateful)
 - `10-Labs/deal-tracker/price_history.py` — price snapshots
-- `10-Labs/deal-tracker/watchlist.json` — Jordan's games (default watchlist)
+- `10-Labs/deal-tracker/watchlist.json` — <the user>'s games (default watchlist)
 - `10-Labs/deal-tracker/watchlist-{steam_id}.json` — Per-user watchlists
 - `10-Labs/deal-tracker/.patch-notes-state/` — Per-game release intel state (seen news IDs, release dates)
-- `/root/get_wishlist_names.py` — Jordan's full Steam appid list (86 games, hardcoded array, useful fallback when watchlist.json is missing)
+- `/root/get_wishlist_names.py` — <the user>'s full Steam appid list (86 games, hardcoded array, useful fallback when watchlist.json is missing)
 - `10-Labs/deal-tracker-api/api/server.py` — FastAPI paid API
 - `10-Labs/deal-tracker-api/api/patch_notes.py` — Patch Notes API module (news + release endpoints)
 - `10-Labs/deal-tracker-api/api/movie_client.py` — TMDB client (movies)
@@ -344,19 +344,19 @@ Add sale period context to reports when active:
 ```
 ## Identity / Multi-user (CRITICAL — fixed Aug 2026)
 
-**Every user must have their OWN watchlist file, and every script/cron job must reference ONE file by identity.** The old design had ALL scripts (jordan_sweep*, vanito_sweep*, weekly_sweep) read the same single `watchlist.json` — so "Jordan's" weekly report was actually Vanito's games (or vice versa) depending on which job ran. That is exactly the "you didn't know who was who" bug.
+**Every user must have their OWN watchlist file, and every script/cron job must reference ONE file by identity.** The old design had ALL scripts (<the user>_sweep*, <family-member>_sweep*, weekly_sweep) read the same single `watchlist.json` — so "<the user>'s" weekly report was actually <family-member>'s games (or vice versa) depending on which job ran. That is exactly the "you didn't know who was who" bug.
 
 **Canonical files (deal-tracker dir):**
-- `watchlist-vanito.json` — Vanito's 86 games (was `watchlist.json`)
-- `watchlist-jordan.json` — Jordan's list (CURRENTLY EMPTY; needs Jordan's Steam ID to sync)
+- `watchlist-<family-member>.json` — <family-member>'s 86 games (was `watchlist.json`)
+- `watchlist-<the user>.json` — <the user>'s list (CURRENTLY EMPTY; needs <the user>'s Steam ID to sync)
 - `user_sweep.py <watchlist_path> "<User Label>"` — the ONE identity-aware sweep. Reads only its own file, tags output with the user label, CheapShark-batch by AppID → Steam API fallback on 429.
 
 **Cron jobs wired to identity:**
-- `[Vanito] Weekly Sales Sweep` (1c25463fc281) → `user_sweep.py watchlist-vanito.json "Vanito"`
-- `[Jordan] Weekly Sales Sweep` (80fd54684d86) → `user_sweep.py watchlist-jordan.json "Jordan"`
-- `[Jordan] Game Release Intelligence` (41f8e6d0e24b) → reads `watchlist-jordan.json` only
+- `[<family-member>] Weekly Sales Sweep` (1c25463fc281) → `user_sweep.py watchlist-<family-member>.json "<family-member>"`
+- `[<the user>] Weekly Sales Sweep` (80fd54684d86) → `user_sweep.py watchlist-<the user>.json "<the user>"`
+- `[<the user>] Game Release Intelligence` (41f8e6d0e24b) → reads `watchlist-<the user>.json` only
 
-**Jordan's Steam identity:** vanity `ProtoJay4789` resolves to steamID64 `76561198068413360`. `OJAY4789` does NOT resolve. Wishlist API (`store.steampowered.com/wishlist/profiles/{id}/wishlistdata/`) requires a PUBLIC profile — if it returns a 1MB HTML "sign in" page, the profile is private and you cannot auto-sync. Get the Steam ID from the user instead.
+**<the user>'s Steam identity:** vanity `ProtoJay4789` resolves to steamID64 `76561198068413360`. `OJAY4789` does NOT resolve. Wishlist API (`store.steampowered.com/wishlist/profiles/{id}/wishlistdata/`) requires a PUBLIC profile — if it returns a 1MB HTML "sign in" page, the profile is private and you cannot auto-sync. Get the Steam ID from the user instead.
 
 **Pitfalls**
 
@@ -371,7 +371,7 @@ Add sale period context to reports when active:
 - **Steam AppID cross-referencing pattern** — `get_cheapest_price(game_id, title, steam_appid)` now uses a two-strategy approach: (1) If Steam AppID available, search by title then filter by `steamAppID` field in CheapShark results; (2) Only fall back to strict title matching if no AppID. Single-word titles require exact word match; multi-word require 70%+ overlap and deal title not drastically longer.
 - **Early Access detection** — Steam API doesn't have a native `early_access` flag. Detect from `detailed_description` containing "early access" text. Early Access games: (1) show `coming_soon: false` but are still in EA, (2) cannot have release dates or pre-orders, (3) often increase price at 1.0 launch. Track `is_early_access` in results and show `[Early Access]` tag + price warning in reports.
 - **Currency parameter for Steam API** — `appdetails` endpoint returns regional pricing. Use `cc=us` (or `cc=uk`, `cc=eu`, etc.) to get USD pricing. Default: `us`. Override with `--currency` flag in release_intel.py.
-- **Multi-user watchlist support** — `deal_runner.py sync-steam [steam_id_or_vanity]` accepts any Steam ID or vanity URL. Per-user watchlists stored as `watchlist-{steam_id}.json`. Jordan's default uses `watchlist.json`. Weekly report and release intel auto-detect all watchlist files via glob.
+- **Multi-user watchlist support** — `deal_runner.py sync-steam [steam_id_or_vanity]` accepts any Steam ID or vanity URL. Per-user watchlists stored as `watchlist-{steam_id}.json`. <the user>'s default uses `watchlist.json`. Weekly report and release intel auto-detect all watchlist files via glob.
 - **Feature flags for multi-user** — Each watchlist has a `features` dict: `{"patch_notes": true, "deal_tracker": true}`. Toggle via `deal_runner.py toggle <steam_id> <feature> <on|off>`. Both default ON for new users. Scripts check flags and skip disabled users.
 - **Steam vanity URL resolution** — Use `ISteamUser/ResolveVanityURL/v0001/?vanityurl={name}` to convert custom URLs to numeric IDs. Returns `{"response": {"success": 1, "steamid": "..."}}` on success.
 - **Steam profile must be public** — Wishlist API (`IWishlistService/GetWishlist/v1/`) requires public profile. If "No items found", profile is private. User must set Game Details to Public in Steam Privacy Settings.

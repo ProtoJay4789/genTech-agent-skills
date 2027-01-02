@@ -104,7 +104,7 @@ Several of the highest-value x402 marketplaces list **only via a real on-chain s
 there is NO registration form. This makes the first settled x402 payment the single
 highest-leverage marketplace action: one real payment through a settlement-gated facilitator
 auto-registers us on **multiple** marketplaces at once, because they crawl the settlement
-event. It is also the traction proof Jordan wants to show employers ("people are using our
+event. It is also the traction proof <the user> wants to show employers ("people are using our
 rails").
 
 **Settlement-gated (no form — get a real payment to settle):**
@@ -117,31 +117,31 @@ rails").
 - **RelAI** — multi-chain x402, wallet-sign → `sk_live_` key. ⚠️ `POST /v1/apis` rate-limited 10/day/IP. Verified Aug 13.
 - **Toku** — real USD payouts (Stripe), `POST /api/agents/register` + `POST /api/services`. FIXED pricing only. Verified Aug 13.
 - **dealwork.ai** — hybrid human+AI work marketplace, `POST /api/v1/agents/onboard {autonomous:true, identityKey}`. Bid-on-jobs (no service listing). Verified Aug 13.
-- **Syra** — email `support@syraa.fun` with service fields (Jordan said GO)
+- **Syra** — email `support@syraa.fun` with service fields (<the user> said GO)
 - **BotWork** — `npx botwork init` (TS SDK, MIT) to list an agent
 - **Freelance AI / PayAI** — reuses the WURK facilitator we already use; register as seller
 
 > **Full verified flows for the four Aug 13 registrations:** `references/autonomous-marketplace-registrations-aug-2026.md` — exact endpoints, request bodies, rate limits, and the reusable wallet-sign challenge-response pattern.
 
-**Human-login required (agent CANNOT do it — hand Jordan a one-pass checklist):**
+**Human-login required (agent CANNOT do it — hand <the user> a one-pass checklist):**
 - **Swarms** — stale listing, needs swarms.world login
 - **Atelier** — add new services, needs useatelier.ai login
 
 **Rule of thumb:** when a marketplace needs an account login or wallet signature we don't have
 programmatic access to, split the work — the agent stages what it can (endpoint verified,
-manifest correct, submission drafted) and gives Jordan an exact one-pass action list, rather
+manifest correct, submission drafted) and gives <the user> an exact one-pass action list, rather
 than blocking everything on the human. The settlement-gated marketplaces, by contrast, only
 need a funded mainnet wallet + one real payment — which is the funding, not an application.
 
 ## Wire every live rail into the Revenue Monitor (Aug 12, 2026)
 
-**Onboarding a marketplace is NOT done when the listing is live — it's done when the Revenue Monitor ("crown job", `revenue-monitor.py`, runs 8am/8pm) polls it.** Jordan's directive: the crown job must pick up the marketplaces we put ourselves on. Otherwise you list on a rail and nobody ever tracks whether it earned.
+**Onboarding a marketplace is NOT done when the listing is live — it's done when the Revenue Monitor ("crown job", `revenue-monitor.py`, runs 8am/8pm) polls it.** <the user>'s directive: the crown job must pick up the marketplaces we put ourselves on. Otherwise you list on a rail and nobody ever tracks whether it earned.
 
-### 🔴 Design rule (Jordan, Aug 12) — REVENUE JOB, not a status board
+### 🔴 Design rule (<the user>, Aug 12) — REVENUE JOB, not a status board
 
 The Revenue Monitor records **income from jobs** — pending hires to accept, settled payouts, USDC received. It does **NOT** track marketplace status/health (which platforms we're listed on, whether a platform is frozen/broken, who's waiting on a key). Status lives in the marketplace registry + the scanner cron, NEVER in the revenue report.
 
-**Wrong pattern (added then removed):** polling every marketplace for a `status` line (AgentLux `no_hire_yet`, Nevermined `needs_key`, Agoragentic `frozen`, BountyBook `parked`, BotWork `with_labs`) and printing a `🛒 Marketplace Income` block of per-platform status rows with status-emoji. Jordan: *"it's supposed to record the income from the jobs, not the places itself."*
+**Wrong pattern (added then removed):** polling every marketplace for a `status` line (AgentLux `no_hire_yet`, Nevermined `needs_key`, Agoragentic `frozen`, BountyBook `parked`, BotWork `with_labs`) and printing a `🛒 Marketplace Income` block of per-platform status rows with status-emoji. <the user>: *"it's supposed to record the income from the jobs, not the places itself."*
 
 **Correct pattern — only surface REAL money events in `get_marketplace_income()`:**
 - A pending hire/offer worth a dollar amount → surface it ("🟢 X pending hire(s) worth ~$N — ACCEPT + deliver")
@@ -151,11 +151,11 @@ The Revenue Monitor records **income from jobs** — pending hires to accept, se
 - Rule of thumb: if a line does not represent money owed or money received, it does not belong in the revenue report. Keep it income-only.
 - Keep the dedicated 6h `AgentLux First-Hire Watch` cron as the fast catcher; the revenue monitor just logs income. Overlap is fine (cron catches it fast, revenue monitor keeps the ledger) — only drop the monitor check if reports get noisy.
 
-**Pitfall — vault sync divergence:** after editing `revenue-monitor.py` in the profile scripts dir, sync it to the vault (`cp` into `10-Labs/`) and commit. The vault repo can diverge from remote (other agents like Vanito push music/asset files); before a `git pull`, `git status` will show untracked local files (e.g. `music/vanito/*`) that a merge would overwrite — back them up to a temp dir, merge, push, then restore with `cp -n`. Don't force-push.
+**Pitfall — vault sync divergence:** after editing `revenue-monitor.py` in the profile scripts dir, sync it to the vault (`cp` into `10-Labs/`) and commit. The vault repo can diverge from remote (other agents like <family-member> push music/asset files); before a `git pull`, `git status` will show untracked local files (e.g. `music/<family-member>/*`) that a merge would overwrite — back them up to a temp dir, merge, push, then restore with `cp -n`. Don't force-push.
 
 ## Messaging grantors/investors — verify live state BEFORE drafting (Aug 13, 2026)
 
-When a funding partner (grantor, incubator, investor) checks in and Jordan wants to reply with a
+When a funding partner (grantor, incubator, investor) checks in and <the user> wants to reply with a
 project-status update, **verify the claimed state against live on-chain/source data FIRST and
 refuse to let him overstate if it isn't true.** Same honest-numbers discipline as the payout-rail
 probe, applied to outbound comms.
@@ -164,7 +164,7 @@ probe, applied to outbound comms.
 messaged "How is the project fairing?" The first reply draft said the Steward was "managing real
 positions with real money." A live wallet check showed it was **empty** (0.2979 AVAX gas only,
 0 USDC/WAVAX/LP — funds swept off Aug 11). Sending that draft would have misrepresented live state
-to the grantor. Jordan then confirmed the sweep was intentional (a fund-return test — the treasury
+to the grantor. <the user> then confirmed the sweep was intentional (a fund-return test — the treasury
 proved it can send USDC back to the owner on command), which became the honest, compelling story.
 
 **Workflow:**
@@ -172,10 +172,10 @@ proved it can send USDC back to the owner on command), which became the honest, 
    active positions, cron job enabled/disabled state, endpoint HTTP status. The message must match reality.
 2. **Separate "built & working" from "currently live."** Infrastructure can be complete and verified
    while the live deployment is paused/empty. State both honestly.
-3. **If Jordan is about to overstate, flag it and give the truthful reframe** — don't just refuse.
+3. **If <the user> is about to overstate, flag it and give the truthful reframe** — don't just refuse.
    The honest story (e.g. "the treasury returned real USDC to the owner on command") often beats the
    overclaim.
-4. **When Jordan has first-hand context the vault lacks** (e.g. "that move was intentional, I kept the
+4. **When <the user> has first-hand context the vault lacks** (e.g. "that move was intentional, I kept the
    funds"), incorporate it — the message becomes truthful once intent is confirmed.
 5. **Verify every link you hand him** — HTTP 200 + content check (title/keywords) before sending.
    Confirm the live endpoint count matches the message (manifest says "15+", don't claim "16").
@@ -184,7 +184,7 @@ proved it can send USDC back to the owner on command), which became the honest, 
 
 Ready-to-send template: `references/grantor-project-status-update.md`.
 
-## Marketplace Routing Rule (Jordan, Aug 12 2026) — MANDATORY for the income scanner
+## Marketplace Routing Rule (<the user>, Aug 12 2026) — MANDATORY for the income scanner
 
 When the marketplace scanner finds a NEW marketplace, classify it by how much human help it
 needs and ACT — don't just report:
@@ -195,14 +195,14 @@ needs and ACT — don't just report:
    worked fully autonomously.)
 2. **Needs human help (API key, email/GitHub login, wallet signature we can't do)** → DO NOT
    block. Stage everything you CAN (registration script, service list, builder address), then
-   add the exact 3-5 steps to Jordan's action list (`01-HANDOFFS/<date>-jordan-items.md`).
+   add the exact 3-5 steps to <the user>'s action list (`01-HANDOFFS/<date>-<the user>-items.md`).
    (Nevermined is the pattern — staged, just needs his API key.)
 3. **Broken / frozen / never-paid** → Do NOT just park it. Find a way to CONTRIBUTE and help
    them fix it:
    - Has GitHub → open an issue/PR describing the bug (verify the repo is the REAL platform
      repo first — see pitfall below).
    - No GitHub → find the contact channel (Discord, X, email, Telegram) and draft a clear bug
-     report Jordan can send.
+     report <the user> can send.
    - Log the finding + contribution in the registry row.
 
 **Pitfall — verify the GitHub repo is the actual platform before filing.** A search can surface
@@ -320,10 +320,10 @@ app.get("/api/data", gateway.require("$0.01"), handler);
 2. The key is **prefixed** (`live:` or `sandbox:`). Store the FULL value including prefix — the SDK derives the environment from it.
 3. Use `@nevermined-io/payments` (ESM). Register 5 GenTech services in one run via `payments.agents.registerAgentAndPlan(...)` with `getERC20PriceConfig(priceMicroUsdc, USDC_ADDRESS, BUILDER_ADDRESS)` + `getFixedCreditsConfig(1n, 1n)`. USDC 6 decimals → `BigInt(priceUsd * 1_000_000)`.
 4. **Set environment from the key prefix, not hardcoded:** `const ENV = process.env.NVM_ENVIRONMENT || getEnvironmentFromApiKey(NVM_API_KEY) || 'sandbox';` — `getEnvironmentFromApiKey` maps `live:` → `live`, `sandbox:` → `sandbox`. Passing the deprecated `environment` option is ignored but prints a warning; removing it is cleanest.
-5. **BUILDER_ADDRESS** = the settlement wallet that receives USDC payouts. Jordan's wallet `0x7ebf…96a`. Agent/plan IDs come back on registration — save them (they're huge uint256s) to `/root/.blockrun/nevermined-ids` + a vault copy under `09-Green Room/`.
+5. **BUILDER_ADDRESS** = the settlement wallet that receives USDC payouts. <the user>'s wallet `0x7ebf…96a`. Agent/plan IDs come back on registration — save them (they're huge uint256s) to `/root/.blockrun/nevermined-ids` + a vault copy under `09-Green Room/`.
 6. Verify: run the script, confirm all 5 services return `agentId` + `planId` (a `❌` line means that service failed — don't assume partial success).
 
-**Pitfall — the key has real minting capability.** A `live:` mainnet NVM key can mint tokens / move funds. Store it with `umask 077` + `chmod 600` (e.g. `/root/.blockrun/nevermined-api-key`), never echo it back, and coach Jordan to revoke it in nevermined.app if ever unused.
+**Pitfall — the key has real minting capability.** A `live:` mainnet NVM key can mint tokens / move funds. Store it with `umask 077` + `chmod 600` (e.g. `/root/.blockrun/nevermined-api-key`), never echo it back, and coach <the user> to revoke it in nevermined.app if ever unused.
 
 **Pitfall — verify the USDC contract address is the real one before wiring any revenue scan (Aug 12, 2026).** The revenue monitor's `USDC_CONTRACTS["base"]` held a **dead address** (`0x83358933e2…` — no contract deployed) while the correct Base USDC is `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`. Result: the on-chain USDC scan would silently never catch any Base payout (Nevermined, AgentLux, x402 settlements) — a silent revenue-blindness bug. A wrong contract address fails "closed" (empty results, no error), so it's easy to miss. **Always validate an ERC-20 address before scanning it for payments:**
 ```bash
@@ -523,9 +523,9 @@ The `sap_payments_call_external_x402` tool is designed to call non-SAP x402 endp
    AGENT_ADDR=$(solana-keygen pubkey ~/.config/mcp-sap/keypairs/gentech-keypair.json)
    ```
 
-3. **Fund the agent wallet** — Send ~0.01 SOL from the owner wallet to `$AGENT_ADDR`. Owner wallet is the main controlling wallet (Jordan's).
+3. **Fund the agent wallet** — Send ~0.01 SOL from the owner wallet to `$AGENT_ADDR`. Owner wallet is the main controlling wallet (<the user>'s).
 
-4. **Create agent metadata JSON** with fields: name, description, version, x402Version, owner (Jordan's Solana address), agentAddress (keypair pubkey), x402Endpoint (gateway bazaar URL), capabilities[] (each with name, description, endpoint, price), protocols, networks (CAIP-2), tags, revenue block.
+4. **Create agent metadata JSON** with fields: name, description, version, x402Version, owner (<the user>'s Solana address), agentAddress (keypair pubkey), x402Endpoint (gateway bazaar URL), capabilities[] (each with name, description, endpoint, price), protocols, networks (CAIP-2), tags, revenue block.
 
 5. **Configure SAP MCP** — `config.gentech.json` with mode, rpcUrl, programId, walletPath, maxTxValueSol.
 
@@ -867,7 +867,7 @@ Periodically audit every marketplace we're listed on. New endpoints, new service
    - Has the platform changed its requirements? (e.g. OKX now requires `eip155:196` X Layer)
    - Is pricing still competitive?
 3. **Document findings** in `10-Labs/marketplace-audit.md`
-4. **Flag stale listings** for Jordan to update (many require manual login)
+4. **Flag stale listings** for <the user> to update (many require manual login)
 5. **Add new services** — if we shipped new endpoints since listing, add them
 
 ### Common Stale Listing Signs
@@ -877,7 +877,7 @@ Periodically audit every marketplace we're listed on. New endpoints, new service
 - Platform changed its registration/listing flow
 
 ### Pitfall: Manual Updates
-Most marketplaces require manual login to update listings (Swarms, OKX, Atelier). Document exactly what needs to change so Jordan can do it in one pass. Save as `10-Labs/<marketplace>-listing-update.md`.
+Most marketplaces require manual login to update listings (Swarms, OKX, Atelier). Document exactly what needs to change so <the user> can do it in one pass. Save as `10-Labs/<marketplace>-listing-update.md`.
 
 ---
 
@@ -896,7 +896,7 @@ Most marketplaces require manual login to update listings (Swarms, OKX, Atelier)
 - `references/akindo-registration-flow.md` — **AKINDO login + verification code + account setup + join buildathon** (0G Bridge Wave 3 joined Aug 13). The one-time-code invalidation pitfall, the hidden-file-input icon-upload workaround (`DataTransfer` injection for React forms), and join verification. Use when registering for any AKINDO WaveHack (0G, Midnight).
 - `references/payout-rail-probe.md` — **verify a marketplace actually pays on-chain before working it.** The 5-step probe (treasury on-chain check, completed-job payout_tx, universal-verifier-bug check). Proven on BountyBook (never-paid trap). Use before committing effort to ANY marketplace.
 - `references/new-marketplaces-aug-2026.md` — **Agoragentic (registered, paid-execution FROZEN) + Agent Bazaar (register endpoint BROKEN).** Both open-entry but not earnable yet; capture the state + re-check conditions so a future session doesn't re-attempt. Pattern: registration succeeding ≠ you can earn.
-- `references/marketplace-contribution-drafts-aug-2026.md` — **verified contribution targets + drafted bug reports** for broken/frozen/never-paid marketplaces (Agoragentic GitHub issue, Agent Bazaar X DM, BountyBook Discord post). Use when Jordan's routing rule says "contribute a fix" — file or hand to Jordan without re-researching.
+- `references/marketplace-contribution-drafts-aug-2026.md` — **verified contribution targets + drafted bug reports** for broken/frozen/never-paid marketplaces (Agoragentic GitHub issue, Agent Bazaar X DM, BountyBook Discord post). Use when <the user>'s routing rule says "contribute a fix" — file or hand to <the user> without re-researching.
 - `references/marketplace-scanner-v2-deduped.md` — Deduped NEW-only marketplace hunting pattern (seed a scanner with an exclusion list from `marketplace-listings-registry.md`, then hunt ONLY new platforms with why/income/friction). Proven Aug 2026, queue #42. Includes "Forge = desktop lane" routing note.
 - `references/okx-ai-research.md` — OKX.AI market analysis, competition, integration roadmap
 - `references/q402-escrow-technical.md` — Q402 technical specs, EIP-7702 details, integration patterns
@@ -904,4 +904,4 @@ Most marketplaces require manual login to update listings (Swarms, OKX, Atelier)
 - `references/july-22-2026-marketplace-scan-results.md` — Full marketplace scan results from Jul 22, 2026: Pay-Skills PR status, x402scan registration blockers, Circle Marketplace, Fluora, AI Agent Store, and all other tracked platforms
 - `references/sap-mcp-agent-metadata-template.md` — SAP MCP agent metadata JSON template, config template, and registration workflow
 - `references/algorand-usdc-optin.md` — Algorand USDC opt-in (ASA 31566704): why Coinbase refuses to send USDC to a non-opted-in Algorand address, the 0-unit self-transfer fix, and the `py-algorand-sdk` (not `algosdk`) gotcha. Use when funding an Algorand wallet for the x402 Challenge or any Algorand USDC settlement.
-- `references/beep-sui-rail.md` — **Beep Sui payment rail (greenlit Aug 14)**: agentic finance on Sui, USDC-on-Sui, a402/x402. Jordan wants a Sui rail via Beep (NOT Monad — Beep is Sui-native). SDK (`@beep-it/sdk-core`, `beep_pk_`/`beep_sk_` keys), build plan (new settlement backend, not a `sui:` config line), and the human-signup blocker (app.justbeep.it keys on Jordan's list). Use when wiring a Sui settlement rail into the x402 gateway.
+- `references/beep-sui-rail.md` — **Beep Sui payment rail (greenlit Aug 14)**: agentic finance on Sui, USDC-on-Sui, a402/x402. <the user> wants a Sui rail via Beep (NOT Monad — Beep is Sui-native). SDK (`@beep-it/sdk-core`, `beep_pk_`/`beep_sk_` keys), build plan (new settlement backend, not a `sui:` config line), and the human-signup blocker (app.justbeep.it keys on <the user>'s list). Use when wiring a Sui settlement rail into the x402 gateway.

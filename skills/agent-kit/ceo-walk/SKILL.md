@@ -24,7 +24,7 @@ whether it shipped anything. **Not** for the infrastructure question "are our cr
 say where it stands.
 
 ```
-python3 /opt/data/profiles/<seat>/scripts/ceo-walk.py --seat <seat>
+python3 ~/.hermes/profiles/<seat>/scripts/ceo-walk.py --seat <seat>
 ```
 
 ## Why it is not the self-reflection job
@@ -47,26 +47,7 @@ nothing about whether the department is doing its job.
 the delegation layer; EDU's is curriculum; Strategies' is capital; Social's is which channel carries us.**
 A single generic reflection would give all four the same answer, which is the defect this replaced.
 
-**To add a department (measured, do not fork the script):**
-
-- Add one `DEPARTMENTS` entry and one `ALIASES` entry — seats derive from the dict, so a new key makes
-  `--seat <new>` a real seat with no other code change.
-- **Adopt the walk question from the seat's own note when it has written one.** A lane that has never been
-  walked cannot be walked from HQ's imagination; the seat's phrasing names the artifacts its lane actually
-  holds. Where the lane is a two-ended queue, add a **blocked/stuck count beside the volume counts** —
-  idle and stuck both read as zero, and only a named count separates them.
-- **Check the shared loops by RUNNING them before editing them** — a loop script may already list the new
-  seat, and a duplicate entry double-counts its answers.
-- **Retire the lane from any `parked:` list the day it gains a reader.** A parked entry with a reader now
-  reports a debt nobody can pay, and the walk flags an orphan that is not one.
-- **HQ runs the walk for a desktop seat; the seat does not get the script.** The script resolves
-  `/opt/data/profiles/…`, which does not exist on a desktop — copying it there yields a blind walk. The seat
-  answers in its own handoff lane instead; the round-1 note carries the question.
-- **The weekly CEO loop prompt must gain the new seat too** — its walk path, the seat list in the ruling
-  sentence, and the seat count in the prose. A loop that rules on four of five silently skips the new lane's
-  findings while reporting a normal close.
-- **Deploy to every seat that owns a copy by md5, then run each seat's OWN sections self-test.** `--seat X`
-  run against one shared file measures the file, not the seat.
+**To add a department:** add one `DEPARTMENTS` entry and one `ALIASES` entry. Do not fork the script.
 
 ## Two rules that keep it honest
 
@@ -84,11 +65,6 @@ successful measurement, not a crash — and keeps exit 3 loud, because a walk th
 as a quiet week. **Create the job with an explicit `telegram:<chat_id>` target, never `origin`, and never a
 bare chat id** (`cron-delivery-audit`); where a group id is unverified, deliver `local` and say so rather than
 shipping a rail that will fail silently.
-
-**Convert an evening request to UTC before agreeing to a schedule.** A requested 8:30pm ET slot is 01:30 UTC
-— inside the 01:00–11:59 UTC quiet-hours ban, and the weekly audit will flag a job scheduled at the boss's
-word. Offer 7:00pm ET (= 00:00 UTC, in-window) or write a named exception into the quiet-hours standard; a
-one-off manual run is exempt — the rule governs cron, not people.
 
 ## Reading the output
 

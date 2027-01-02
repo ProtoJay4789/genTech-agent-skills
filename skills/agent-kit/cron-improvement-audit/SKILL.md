@@ -8,7 +8,7 @@ related_skills:
   - ../cron-truth-layer/SKILL.md           # is the job's DATA true?
   - ../../devops/cron-delivery-audit/SKILL.md
   - ../../model-configuration-management/  # cost per job
-version: 1.0.0
+version: 1.1.0
 author: Gentech
 ---
 
@@ -63,9 +63,44 @@ conversations list). Prove it by perturbing one row: the header must say 1 **and
 count of the steady rows (`23 unchanged — not repeated below`) so the reader knows coverage was not reduced.
 **A header count that disagrees with the row count is the defect; the delta itself is fine.**
 
----
+**③ "Is a green digest reporting a signal, or repeating a snapshot?"** — a number-plus-"next up" digest
+can be green, on time, and change-blind. Necessity here is measured, not felt. Two checks before
+proposing keep or kill:
 
-## The axis after YIELD: CONFORMANCE — does the job fail HONESTLY?
+- **Grep the whole seat for consumers of the job's output path.** If no script, job or register reads
+  it, the daily chat message is the *only* consumer — and a message that repeats is a diary (axis 1).
+- **Diff the displayed rows against the source's live state.** If the "next up" items sit unchanged in
+  the source while the job prints them daily, the job announces nothing the source does not already
+  say — it repeats a snapshot, and the cadence axis (3) or a change-gate (4) is the fix, not deletion.
+- **Name the canary role before retiring a change-blind digest.** A parse failure of the source file
+  is often loudest *through* that job — the one place the file is opened and counted every day. State
+  what else fails loudly if the source breaks; if the answer is nothing, either keep the job as the
+  the canary at a slower cadence (e.g. weekly beside the report it complements) or wire the parse check
+    into a job that already runs.
+
+  ### Cadence is an attention budget — measure what a human RECEIVES
+
+  The CADENCE axis is per-job; the fleet-level question is how much of a person's attention the rings spend
+  daily, and whether every one of those messages bought something. Two rules; the measured recipe, the
+  three-bucket doctrine, the approval gate and the APPLIED recipe (stagger the batch one minute apart, check
+  the target slot for collisions, verify every edit in jobs.json + a cron run's artifact file) live in
+  `references/cadence-attention-audit.md`:
+
+  - **Count what the reader receives, not what the schedule fires.** Attention load = chat-delivered jobs
+    joined with the executions ledger (`delivered` vs `suppressed` per day) — a seat that looks quiet by job
+    count can still deliver ~75 messages a day through sub-hourly plumbing jobs, and an hour-list expression
+    (`0 12,15,19 * * *`) is a 3-run daily job, not one.
+  - **The cadence doctrine is three buckets**: keep daily where a day late is the damage · move to weekly the
+    same-state watchers whose daily repeat prints the same line · one **weekly sweeper** that goes looking for
+    dropped work (stale queue rows, undecided proposals, unanswered handoffs) and reports standup-style by
+    department. The sweeper is the safety net that makes the weekly moves safe.
+  - **Approval gate: never move a chat-speaking job from daily to weekly without the owner's explicit pick.**
+    Each is a message the reader gets today and would stop getting — propose the buckets with job names, mark
+    which you would not apply blind, and wait. A reschedule is one reversible `cron edit`; delete nothing.
+
+  ---
+
+  ## The axis after YIELD: CONFORMANCE — does the job fail HONESTLY?
 
 **A job can be necessary, cheap, silent and yield-producing and still be a liar** — because when its source
 refuses it, it reports a finding instead of an unknown. **"0 dead links" and "GitHub throttled me" print the same
@@ -289,6 +324,50 @@ see.** The auditor looks for:
 - **Mode deserts** — a whole ring using none of the cheap modes.
 - **Capability gaps** — the fleet declared a capability (a standard, a tool) and no ring uses it.
   *Check this against the standard's own recorded baseline, not against memory.*
+- **A blind spot at the money** — a ring can watch an ecosystem from every angle (issues, releases,
+  SDK drift, liveness, presence, stuck developers) and never report the one thing it earns. When
+  asked "what should this job become for the business?", **inventory the ring's sources before
+  proposing a filter fix**: name what each job watches, then the business question none of them
+  answers. The strongest improvement is usually **converting the weakest watcher into the missing
+  question** (settled income, distinct payers, week-over-week delta) — a new job watches more; a
+  repurposed one finally answers something.
+
+### Proving an OVERLAP finding — run both, read both, then pause and prove coverage
+
+**Shared data source is not shared purpose.** Two jobs reading the same repo, URL or ledger can
+answer different questions — one classifies while the other lists raw; "is the service answering"
+vs "are we listed where people look". Grouping merge candidates by shared source is the
+keyword-as-fact error: measured, three of four proposals built that way dissolved on a side-by-side
+run.
+
+- **Run both scripts and state each one's QUESTION in one sentence before proposing a merge.** Two
+different sentences → not duplicates, whatever the sources say. Cannot produce two → they are,
+and one retires.
+- **A producer/consumer pair is a pipeline, not a merge candidate.** If one job writes a dump the
+other globs (`backups/<job>-latest.json` is the convention), merging severs the consumer's input —
+grep the consumer for the dump path before proposing. (If a merge is ever justified anyway, the
+survivor must own the data step — `silence-gated-monitors` §5.)
+- **Apply an approved consolidation as PAUSE, then prove coverage.** Pause (reversible), verify
+`enabled: false` in `jobs.json` itself — not the CLI reply — then run the survivor and confirm it
+still finds what the retired job found.
+- **Name the retired job's unique inputs as a stated loss.** A source only the retired job read is
+now unwired; say so in the same report instead of discovering the gap by absence later.
+
+### A keyword "signal" job is a firehose until three fixes land
+
+Measured on a repo-watching job: its header read `sources read 3/3` while one source returned
+**0 items** — fetch success reported as coverage; 14 of 20 matches were the fleet's own repo's
+docs PRs; and the class of announcement the job existed to catch was structurally invisible to
+every source it read.
+
+- **Count items returned, not sources touched.** `read N/N` may only print when every source
+  returned >0 items; an always-empty source is dead weight and prints as such, never folds into a
+  healthy count.
+- **Exclude our own housekeeping.** The fleet's own repo's PRs, releases and list-churn are not
+  ecosystem signal — a keyword matcher over the repo feed guarantees daily noise with zero reach.
+- **Cap and rank the output.** Deliver the few ranked items that matter plus a withheld count of
+  the rest — a raw match dump trains the reader to skim, and a skimmed reader misses the one real
+  item the job exists for.
 
 ---
 

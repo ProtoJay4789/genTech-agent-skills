@@ -134,6 +134,20 @@ unchanged for four days after the ledger had gained a resolved entry — it stil
   the producer's own stamp for the real age** — see the next bullet, because mtime alone under-reports.
 - **Put the writer in the header:** *"Generated <timestamp> from <source> by <script>. Do not hand-edit — it is
   rewritten every run."* A timestamp in the file turns staleness into arithmetic instead of an argument.
+- **A block that SAYS "generated; do not hand-edit" and has no generator is folklore — and it will be stale by
+  the time you read it.** Measured: a table inside a live note carried a `<!-- GENERATED -->` marker plus a
+  sentence promising *"this is rendered from the queue, so it cannot drift"*, and no script in the fleet rendered
+  it. It had been hand-written once and still named a workstream as blocked long after the queue row it described
+  had been superseded. **The fix is to write the generator, not to hand-edit the table again** — and the generator
+  must derive the row set from the source's STATUS FIELD, so a decision recorded in the source propagates with no
+  second edit. Prove it by changing one source row to a dead status and re-running: the row must disappear.
+- **A generated block needs BOTH markers, and adding a generator to a legacy block is where it breaks.** A block
+  with a begin marker and no end marker is not "absent": a generator that only matches `BEGIN … END` finds no
+  match, appends its own copy at the end, and the file now holds two "generated" tables — the new one and the
+  stale one, both plausible. **Replace an unterminated legacy block by finding the end of its table, and give
+  every generated block a closing marker on the first write.** Then make the tool idempotent: run it twice and
+  diff (second run must print "already in sync"), plus a `--check` mode that exits non-zero when the artifact
+  disagrees with its source, so a cron can gate on it.
 - **Write every derived file from the SAME run that derives the values.** Splitting them (one script emits the
   report, another "maintains" the summary) is how two artefacts come to disagree with one source.
 
@@ -196,6 +210,29 @@ reporting on one of three truths, and every reader assumes it is the only one.
   them produces a number nobody can act on. But an item absent *and not on the list* is the genuine finding.
 - **Publishing to a shared/public surface is the owner's call, not the generator's.** A tool may prepare the
   copy and prove it byte-identical; the human decides which remote the world sees.
+- **A discovery document is a DERIVED artifact, and the one that drifts worst.** Every published door
+  (`openapi.json`, agent card, manifest, bazaar listing, `llms.txt`) describes the same catalogue, and each is
+  maintained by hand until it isn't. Measured on our own gateway: OpenAPI advertised **13 priced operations**
+  while the agent card listed **9 skills / 5 endpoints**, pointed at a *different hostname* than the one being
+  probed, and declared `preferredTransport: JSONRPC` with **no payment block at all** — so an agent that found us
+  by the card learned neither the paths nor that we take USDC.
+  * **Generate the card from the catalogue, not beside it**, and assert COUNT PARITY in the same test — cards and
+    operations, skills and paid paths. Two documents that are each internally valid can still describe different
+    businesses.
+  * **Probe every hostname the card names.** A card pointing at `api.<domain>` while you test `<domain>` is a
+    door nobody has opened; resolve and fetch both before calling the surface live.
+  * **Declare the payment rail in the card.** A transport field is not an offer — an agent that reads only the
+    card must be able to tell that a call costs money and in what asset.
+  * **The card usually ships from the same container as the API**, so a card fix is a restart item: stage it,
+    name the container, and re-read the SERVED document after, never the file on disk.
+  * **A COUNT TYPED INTO A PUBLIC LISTING IS A DERIVED ARTIFACT TOO — and it has no generator.** The same
+    catalogue gets restated in PR titles, directory entries, registry rows and README badges, each with a
+    hand-typed number ("16 endpoints", "9 paid services", "5 rails"). Measured: four open PRs against
+    third-party repos each stated a different, obsolete count for one gateway, and two of them were
+    *corrections* of the others. Nobody reads a merge request as a data source, so nothing ever refreshed
+    them. **Either state no number in a public listing, or generate it from the spec in the same pass that
+    opens the listing** — and when a catalogue changes, sweep the published listings that name a count
+    before announcing the change.
 
 ## Pitfalls
 

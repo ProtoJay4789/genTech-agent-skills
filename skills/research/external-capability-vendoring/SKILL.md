@@ -50,6 +50,52 @@ python3 scripts/verify-repos.py owner/repo owner/other-repo
 at **our real material**, not a toy string. A candidate that finds a real defect in our own data on the first
 run has earned its place; one you can only *describe* is documentation, not tooling.
 
+#### Judge the FAILURE contract in the same pass as the success — an exit 0 with an empty body is a silent empty
+
+**A candidate's usefulness is half its output and half what it does when it cannot produce one.** Run it on the
+pages that work, then on one that should not: a tool that exits `0` and returns a near-empty body has converted a
+failure into a success, and a caller that trusts the status records "extracted" and passes the emptiness
+downstream. Measured on an extraction CLI: three pages succeeded with 2.6–5.4 KB of markdown, and a fourth — the
+vendor's own docs page — returned **`rc=0` with 45 bytes and zero words**.
+
+```bash
+out=$(<tool> <target>); rc=$?          # capture separately: a pipe reports the LAST stage's status
+[ "$rc" -eq 0 ] && [ "${#out}" -lt 200 ] && echo "SILENT EMPTY — treat as failure"
+```
+
+#### A tool whose product is TRUST is only proven in the direction of REFUSAL
+
+An extractor's failure mode is an empty answer; a **verifier's** failure mode is an **accepted forgery** —
+and the positive case cannot tell the two apart. Measured: a third-party checker whose headline is "an
+auditor can re-verify the proof" was run against **the vendor's own fixtures** — the honest derivation
+returned `ok:true, exit 0`, a shipped forged one returned `ok:false, exit 1` with the offending rule named.
+Both directions in under a second, from a 5 MB static binary, with no install.
+
+- **Run the vendor's own positive AND negative fixture before recommending any checker, validator or
+  auditor.** If they ship only pass cases, **forge one yourself** (flip a conclusion, corrupt a line) and
+  require exit 1. A verifier that has never refused is a formatter, not a verifier.
+- **Match the fixture to the right binary.** A repo with several checkers ships several fixture dialects;
+  an `unknown rule` error means you paired the wrong two, not that the tool is broken. Read the fixture's
+  own columns before choosing the runner.
+- **Weight self-disclosed limits as a credibility signal.** The same binary printed its own sha256 with the
+  note *"it does not make this binary honest: a hostile one can print any block it likes"* — a vendor that
+  states what its tool CANNOT prove is likelier to be honest about what it can. A README with only victories
+  deserves the forged-fixture test even more.
+
+- **Assert the body against something the target is known to contain** (its title, a heading, ≥N words) before
+  an output is used or compared. A byte count alone passes on a cookie banner.
+- **Compare candidates on the axis the work actually needs, not on total bytes.** Two extractors on the same
+  three URLs: ours returned more text and more headings, the candidate returned **fewer bytes but kept 14 anchor
+  targets where ours kept 0** — so on a task that needs followable citations it wins, and on a task that needs
+  structure it loses. Print both axes per page and say which one the task depends on.
+- **A candidate that wins one axis is a fallback, not a replacement.** Wiring it in as the primary because it
+  looked cleaner on two pages trades a known contract for an unknown one; call it when the incumbent fails or
+  returns a body with no links, and keep the incumbent as the path.
+- **Price an npm/CLI dependency at install time, with the prefix you own.** A global install into a
+  root-owned tool prefix fails with a permissions error that says nothing about the tool; install into the
+  writable prefix the estate already uses (the same one an existing CLI lives in) and record that prefix, or the
+  next session repeats the failure.
+
 #### If the candidate WRAPS another engine, test the ENGINE first — the wrapper's value IS that engine
 
 A downloader, scraper, transcriber or converter is usually a front-end over a core tool it bundles or invokes.
@@ -120,6 +166,38 @@ grader as the thing under evaluation, not the thing doing the evaluating.
   vault that is the wrong trade at any price. Pin the commit, link the source, vendor only our own adaptation
   notes plus upstream's licence — and if you keep the gradable subset locally, **re-run the grader from the
   pruned copy** to prove it is self-contained (`329 MB → 3.1 MB`, same 5/5 stages passing).
+
+#### If the candidate is a SKILLS-ONLY "connector", the ANNOUNCEMENT is not the artifact — inventory it
+
+A vendor headline like *"official connectors for every agent"* reads like infrastructure. Read the manifest before
+believing it, because a large share of these packages are **instructions only** — no code, no MCP server, no hooks,
+no transport. The platform answers this in one command, before anything is enabled:
+
+```bash
+hermes plugins info <name>     # Tools / Hooks / Middleware / Env vars — all "(none)" means instructions only
+```
+
+**If those four are empty, nothing in our stack gets replaced.** Our crons, wrappers and verified scripts keep
+running exactly as they are; what we bought is a set of instructions that may be better or worse than the ones we
+wrote. Say that plainly instead of implying an integration landed.
+
+- **Grade every bundled skill against what we ALREADY run, and count the inert ones.** Measured on one such pack:
+  two skills required a **running desktop app** (inert on a headless server), two targeted file formats the estate
+  does not use at all (zero files of that kind on disk — check with a glob, not an impression), one was a template
+  system we do not operate. Of seven, exactly one was genuinely new.
+- **Compare sizes honestly, because size here is measured failure.** Our hand-rolled equivalent was ~10x the
+  vendor's file, and the extra text was the failure modes theirs did not warn about: an exit code that means
+  success whether or not work happened, a known concurrency case that looks like an outage, a stale log that makes
+  verification read a dead file. **The bigger file is the evidence the incumbent stays.**
+- **Install, do not enable.** These packages usually land disabled; leaving them disabled costs nothing and keeps
+  the option open. Enabling loads their instructions into every session on that seat — a real context cost for
+  advice you may not follow.
+- **The cheap test is one seat, one skill, one week** — the piece whose job we do worst, measured against our own
+  output. Adopting a pack wholesale because a vendor shipped it is the same error as adopting a library because a
+  README said it was fast.
+- **A vendor announcement can be worth more as a second opinion than as a dependency.** When an official package
+  describes the architecture we already run (own the data, edit files directly, let the agent be swapped), the
+  correct finding is *"our stack needed confirmation, not replacement"* — and that is a result, not a non-result.
 
 ### 4. Apply the gates (a decline is a result, not a failure)
 

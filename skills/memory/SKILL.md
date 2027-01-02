@@ -14,7 +14,8 @@ measures the four context files, proposes cuts, and hands off to whatever relief
 
 | File | Limit | What actually acts on it |
 |------|-------|--------------------------|
-| MEMORY.md | **3,200 chars** | `memory-relieve.py`, at **90%** of cap — moves ONE longest reference-shaped entry into the dated archive, verbatim and ledgered. Refuses when every entry is load-bearing (the correct answer for a seat whose facts are all operating facts). |
+| MEMORY.md | **3,200 chars** | `memory-relieve.py` — **starts at its `TRIGGER`** and **moves until under its `FLOOR`** (read both constants
+from source — they get retuned, and prose copies rot), capped at 8 moves per run; each move is the longest remaining reference-shaped entry, archived verbatim and ledgered. Two endings, both printed: `✅ under the floor after N moves`, or `⚠️ still at X% — out of safe candidates`. An "every entry is load-bearing" refusal is the correct answer for a seat whose facts are all operating facts — that seat is DENSE, not bloated; more frequent runs cannot shrink it, and saying so beats manufacturing a cut. |
 | USER.md | **1,800 chars** | **Nothing automatic.** Facts about the user are not a size decision; a regex cannot merge them. Needs the consolidation pipeline below, or a hand. |
 
 **Caps are CHARACTERS, not lines or bytes, and they are read from `config.yaml` where a seat overrides
@@ -27,14 +28,37 @@ sitting at 86–89% therefore produces a warning that **nothing will ever act on
 Measured: three of four seats were parked inside that dead band while the warning repeated. **When a gauge
 warns and nothing changes, compare the two thresholds before concluding the hand is missing.**
 
-**Installation:** canonical logic at `/opt/data/scripts/memory-dietician.py` (`--check`), invoked through a
+**The equilibrium rule — the FLOOR decides whether the cliff recurs, not the cadence.** A relief pass stops at
+`FLOOR`, so the space between FLOOR and TRIGGER is the band every seat lives in. Measured with TRIGGER 0.90 /
+FLOOR 0.78 on a 3,200-char cap: a drained seat landed **384 chars under the trigger — about one paragraph** —
+and was back past 90% within a day. A drain that buys one paragraph of headroom guarantees the next cliff, and
+**running it more often just relocates the same equilibrium.** Tune the FLOOR to leave roughly a session's
+growth of headroom below the TRIGGER (sanctioned direction: 0.82 / 0.72), then re-read both constants from
+source — a tuning nobody re-measured is a tuning you are guessing about.
+
+**The dividing line an automatic hand applies, one sentence:** *a line stays in the block only if a session
+could take a WRONG ACTION without it.* Not "is it useful" — rules, red lines, addresses and rails stay;
+examples, inventories and recovery-by-path detail move. **Report the trend, never the bare percentage:**
+nobody can act on "84%" differently to "88%" — both mean write nothing new; the actionable line names the
+growth and the cut ("grew 340 chars, 300 of it inventory → move these"). And **measure BOTH files at every
+check** — caps are per-file and the files fill independently: a seat can be critical on USER (nothing
+automatic acts on it, so it fills first, silently) while its MEMORY reads healthy.
+
+**Installation:** canonical logic at `<agent-home>/scripts/memory-dietician.py` (`--check`), invoked through a
 thin per-seat wrapper (`profiles/<seat>/scripts/memory-dietician.sh`) that also runs the dream pass and the
 relief pass. Scheduling is per-seat; do not assume a time — read the job.
 
-> **STATUS — the original was lost in a wipe and replaced with a reporting dietician.** Measured:
-> `memory-dietician.py` absent and no dietician cron registered, so nothing enforced the caps. The rebuild is
-> deliberately *safer than the original*: it measures, archives a dated copy, and alerts; **it never rewrites
-> memory by position**, which is a destructive write of durable memory dressed as maintenance.
+**Cadence follows churn, not the fleet average.** The job is `no_agent`, so tightening it costs nothing but a
+cron edit — check the churn before deciding which seats deserve it: seat at 71% with little memory writing →
+twice daily is plenty; seats in the 80s–90s with daily writes → every 4 hours. **Offset the minute per seat**
+(`15 */4`, `25 */4`, `45 */4`) so the four seats never all run at once, and read every edited `jobs.json` back
+after writing — a schedule change that was not re-read is a schedule change you are guessing about.
+
+> **STATUS — enforcement is automated, and the safety boundary is the point.** The acting half lives in
+> `memory-relieve.py` (`<agent-home>/scripts/`), invoked from every seat's dietician wrapper: it moves whole
+> reference-shaped entries verbatim to a dated archive, ledgers before/after, never touches USER.md, and
+> refuses when every entry is load-bearing (a DENSE seat — that refusal is the correct result, not a failure).
+> Read `TRIGGER` and `FLOOR` from its source before trusting any number in a note — including the ones here.
 
 ## USER.md was unreachable — a model proposes, a DETERMINISTIC SCRIPT writes
 
@@ -44,7 +68,7 @@ from writing.
 
 - **A model reads the file and returns a COVERAGE MAP, never new file content:**
   `{"target": "<path>", "entries": [{"from": [1,2], "text": "merged"}, {"from": [3], "text": "kept"}]}`.
-- **A deterministic applier verifies and writes** (`/opt/data/scripts/memory-merge-apply.py`): every input
+- **A deterministic applier verifies and writes** (`<agent-home>/scripts/memory-merge-apply.py`): every input
   entry index must appear in **exactly one** output entry. A gap refuses (`indices [3] appear in NO output
   entry`); a duplicate refuses (`index 1 appears in entry 0 AND entry 1`). **A silent deletion cannot pass,
   because the arithmetic stops closing before anything is written** — this is what makes an LLM safe on a

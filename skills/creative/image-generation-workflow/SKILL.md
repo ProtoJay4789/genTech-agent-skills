@@ -19,7 +19,7 @@ triggers:
 
 `0xebc8c71970EEb6973bd87F1FF146B3Ec4a5972f8` (F8) is **RETIRED** — key lost in the Oct 12 wipe; its 0.4868 USDC is unspendable.
 **Do not fund it; do not expect it to work.** Current BlockRun wallet:
-`0xc0A1f229a0CE65F576DC2fd885109cB3eEAf64a0` — one shared key file at `/opt/data/.blockrun/.session`, symlinked into every seat.
+`0xc0A1f229a0CE65F576DC2fd885109cB3eEAf64a0` — one shared key file at `<agent-home>/.blockrun/.session`, symlinked into every seat.
 It holds a small USDC balance and **0.000000 ETH** on Base — and **zero ETH does NOT block a call**: BlockRun
 settles the x402 payment server-side from the signed authorization, so the payer needs no gas. **Fund USDC, not
 ETH.** The balance moves with every render, so read it (`scripts/blockrun-balance.mjs`) instead of trusting any
@@ -38,7 +38,7 @@ Detail: `gentech-wallet-management` → WALLET STATUS.
 
 - **The same rule applies to `image_url` (image-to-image edits / transformations)** — FAL fetches that image remotely too. Passing a local absolute path to `image_url` fails with the identical `file_download_error`. Host it the same way before editing.
 
-- ❌ **Local absolute paths** (`/opt/data/profiles/gentech/.../image_cache/x.jpg`) → `file_download_error`. FAL is remote; it cannot read the VPS filesystem.
+- ❌ **Local absolute paths** (`~/.hermes/profiles/gentech/.../image_cache/x.jpg`) → `file_download_error`. FAL is remote; it cannot read the VPS filesystem.
 - ❌ **catbox.moe uploads** → `file_download_error` even though the URL returns 200 locally. FAL cannot reach that host.
 - ❌ **tmpfiles.org direct URLs** → `image_load_error`. The direct URL serves an HTML viewer page (200 text/html), not raw bytes; the `/dl/` variant 302s back to the same HTML. FAL downloaded HTML and couldn't decode it.
 - ✅ **VPS public nginx root** → `https://demo.gentechlabs.net/refs/<file>.jpg` (root `/var/www/gentechlabs`, site `demo.gentechlabs.net`). Verified working.
@@ -125,7 +125,7 @@ Why it is the default, measured rather than assumed:
   (`127.0.0.1:8402`) and is closed from inside the container — verified on loopback, the docker
   bridge addresses, and `host.docker.internal`. BlockRun is a plain HTTPS endpoint, so a media job
   runs without a host command at all.
-- **One wallet, one auth path.** `/opt/data/.blockrun/.session`, passed explicitly to the client.
+- **One wallet, one auth path.** `<agent-home>/.blockrun/.session`, passed explicitly to the client.
 - **It carries both modalities on the same rail** — images (`/v1/images/models`) and video
   (`/v1/video/models`, Seedance 2.0 family), so a still and the clip made from it can share a
   model family and stay stylistically consistent.
@@ -143,7 +143,7 @@ rule above) → Forge (local GPU / compositing). Do not quietly regress to FLUX/
 The **BlockRun MCP `blockrun_image` tool** remains the second way in when the tool isn't in the
 session toolset: It provides GPT Image 2 (and other models) paid via USDC on Base/Solana, **no API keys needed**. Verified working 2026-08-07.
 
-- **Tool:** `blockrun_image` (registered in the BlockRun MCP server at `/opt/data/tools/blockrun/node_modules/@blockrun/mcp/dist/index.js`)
+- **Tool:** `blockrun_image` (registered in the BlockRun MCP server at `<agent-home>/tools/blockrun/node_modules/@blockrun/mcp/dist/index.js`)
 - **Default model:** `openai/gpt-image-2` ($0.06–0.12/image) — flagship, best on-image text + character consistency
 - **Other models:** `google/nano-banana-pro` ($0.10, up to 4K photorealism), `zai/cogview-4` ($0.015, cheapest), `xai/grok-imagine-image` ($0.02), `openai/gpt-image-1` ($0.02–0.04), `bytedance/seedream-5-pro` ($0.045)
 - **Model list and prices are live — read them, do not trust this table:** `GET https://blockrun.ai/api/v1/images/models` returns every image model with `billing_mode` and per-size pricing. (`/v1/image/models` singular 404s; the plural is correct.)
@@ -154,7 +154,7 @@ session toolset: It provides GPT Image 2 (and other models) paid via USDC on Bas
 - **Source images for edit** accept a base64 data URI, http(s) URL, or **local file path (auto-encoded)** — no public hosting needed, unlike FAL.
 
 **Invoking when the tool isn't in the session toolset:** `blockrun_image` may not be loaded as a first-class tool in every session. Two reliable ways to reach GPT Image 2 directly:
-1. **Standalone `.mjs` script — PREFERRED (verified working Aug 7 2026).** Import `ImageClient, getOrCreateWallet` from `/opt/data/tools/blockrun/node_modules/@blockrun/llm/dist/index.js`, then `client.edit(prompt, sheetUri, { model:'openai/gpt-image-2', size:'1024x1024' })`. No MCP handshake, no toolset dependency — just `cd /opt/data/tools/blockrun && node job.mjs`. Copy the ready-to-edit template from `templates/blockrun-gpt-image2-edit.mjs`.
+1. **Standalone `.mjs` script — PREFERRED (verified working Aug 7 2026).** Import `ImageClient, getOrCreateWallet` from `<agent-home>/tools/blockrun/node_modules/@blockrun/llm/dist/index.js`, then `client.edit(prompt, sheetUri, { model:'openai/gpt-image-2', size:'1024x1024' })`. No MCP handshake, no toolset dependency — just `cd <agent-home>/tools/blockrun && node job.mjs`. Copy the ready-to-edit template from `templates/blockrun-gpt-image2-edit.mjs`.
 2. Via the MCP protocol with a node spawn + JSON-RPC (see `references/blockrun-image-mcp.md`).
 
 **User preference (Aug 7 2026): GPT Image 2 > FAL/FLUX Klein 9B for CHARACTER-CONSISTENT art.** When the user asks for character art (KAGE/HIKARI/<family-member> cast) and wants GPT Image 2 quality, use the BlockRun path proactively — don't burn FAL generations on character work. GPT Image 2 edits the character sheet into the scene so hair/face/accessories stay locked, and it reliably honors **Dutch angle** and **low camera** phrasing that the FAL/FLUX Klein 9B backend misses (it defaults to straight-on).
@@ -162,7 +162,7 @@ session toolset: It provides GPT Image 2 (and other models) paid via USDC on Bas
 **BlockRun quirks (Aug 7 2026):**
 - `client.getBalance()` is broken (`not a function`) in the installed build. Read the on-chain USDC balance directly instead — see `scripts/blockrun-balance.mjs`.
 - BlockRun CDN URLs can 502 transiently through the vision proxy. Download locally first (`curl -sL -o <name>.png <url>`), then vision-verify the local path.
-- **Funded wallet: `/opt/data/.blockrun/.session`** (`0xc0A1f229…4a0`, USDC on Base), passed explicitly as `new ImageClient({ privateKey })`. GPT Image 2 img2img edit ≈ $0.064/image (measured, and charged even when the call is refused).
+- **Funded wallet: `<agent-home>/.blockrun/.session`** (`0xc0A1f229…4a0`, USDC on Base), passed explicitly as `new ImageClient({ privateKey })`. GPT Image 2 img2img edit ≈ $0.064/image (measured, and charged even when the call is refused).
   ⚠️ **`0xebc8c719…72f8 (RETIRED)` is the OLD skill address and is stranded (~0.49 left) — never fund or target it.** And the MCP's own `profiles/<seat>/home/.blockrun/.session` is a different, EMPTY account: a funded path in one is not a funded path in the other.
 
 **Cost check:** a 1024×1024 gpt-image-2 render is **$0.064** (measured; the API returns

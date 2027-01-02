@@ -78,7 +78,7 @@ direction fidelity.
 No matplotlib/numpy here (measured). This emits SVG directly.
 
 ```python
-import sys; sys.path.insert(0, "/opt/data/.obsidian-vault/EDU/visuals")
+import sys; sys.path.insert(0, "<your-vault>/EDU/visuals")
 from chart import Chart
 c = Chart("Scanner level split", y_label="roles", sub="175 of 7,684 roles · 30 boards")
 c.bar("junior", 7, "#2E7D4F"); c.bar("mid-band", 98); c.bar("never measured", None)

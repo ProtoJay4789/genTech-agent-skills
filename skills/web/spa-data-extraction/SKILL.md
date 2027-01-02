@@ -100,6 +100,10 @@ reports the export is unavailable, the honest answer is "then the page is a part
 the list from names instead" — measured: two place-name lookups out of three failed against open geo data,
 so say plainly how much a name-only approach can deliver before the user spends an evening typing names.
 
+**Before rung 2, read the page's own traffic — the data API is usually already in it.** A live SPA records every request it made: `performance.getEntriesByType('resource')` filtered on `api|graphql|/public/` names the exact endpoints the UI calls, no trace capture needed. Fetch that endpoint directly (plain `urllib`/`curl` — most public data APIs need no session) and paginate until a page returns empty. Two disciplines: **never guess endpoint URL patterns** — a guessed path 404s and costs a round-trip per guess, while the resource list gives the real one for free; and **read the first response's actual JSON shape before writing the loop** — the collection key varies (`items`, `data`, `results`) and assuming one yields an empty run or a crash on the very first call. Drive pagination off "page returned empty", not the response's own `meta` — count metadata can be wrong or stubbed.
+
+Worked instance — AKINDO WaveHack buildathons (endpoint, response shape, open/closed test, account-state page): `references/akindo-wavehacks-api.md`.
+
 ## Pitfalls
 
 1. **Form-driving is the trap.** If a browser attempt fails, the fix is a different *URL*, not a
@@ -114,6 +118,10 @@ so say plainly how much a name-only approach can deliver before the user spends 
    site's own read, it is what the user will see, and it settles buy-now-vs-wait better than inference.
 5. **Do not fabricate a reading to fill a gap.** If every rung fails, report the blocker and the exact
    error — a plausible-looking number is worse than an honest gap, because it gets acted on.
+6. **Classify from structured fields, not the site's status labels.** Listing UIs show operator-side
+   states ("Pending", "Coming soon") that say nothing about whether the window is open to you — test
+   the field that IS the gate (an active id present, a deadline still in the future) and report
+   open vs not-open from that, with deadlines in the user's local timezone.
 
 ## Composing with siblings
 

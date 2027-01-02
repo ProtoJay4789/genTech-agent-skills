@@ -62,7 +62,7 @@ genuinely different layout. Never replace one hardcoded root with another.
 
 ```python
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_ENGINE_DIR = os.environ.get("<SERVICE>_DIR", "/opt/data/.obsidian-vault/10-Labs/<engine>")
+_ENGINE_DIR = os.environ.get("<SERVICE>_DIR", "<your-vault>/10-Labs/<engine>")
 ```
 
 ## 2a. A path that RESOLVES is not a path that WORKS — freshness-gate every input

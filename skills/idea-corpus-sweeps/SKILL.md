@@ -14,8 +14,8 @@ Covers two passes over the corpus: **sweeping** (contributions, findings, dispat
 
 ## When to Use
 
-- Jordan asks to work through the backlog of raised ideas ("get through some of these older ideas").
-- You need to contribute a finding to an idea another seat (or Jordan) raised.
+- <the user> asks to work through the backlog of raised ideas ("get through some of these older ideas").
+- You need to contribute a finding to an idea another seat (or <the user>) raised.
 - You are dispatching ideas to seats for their lens and collecting the answers.
 
 Not for: cron/build-queue work (the build-queue family) or general vault curation.
@@ -25,7 +25,7 @@ The corpus lives in the vault under `09-Green Room/ideas/` as `IDEA-####-<slug>.
 ## Contributing
 
 ```bash
-python3 /opt/data/profiles/gentech/scripts/contribute.py --idea IDEA-0059 --seat <seat> \
+python3 ~/.hermes/profiles/gentech/scripts/contribute.py --idea IDEA-0059 --seat <seat> \
   --type ALREADY --pointer "path/to/file.py:41" --body "<the finding>"
 ```
 
@@ -36,7 +36,7 @@ python3 /opt/data/profiles/gentech/scripts/contribute.py --idea IDEA-0059 --seat
 
 ## Measuring the corpus
 
-- **The registry reads the record, and the record wins.** `python3 /opt/data/profiles/gentech/scripts/idea-registry.py --status`
+- **The registry reads the record, and the record wins.** `python3 ~/.hermes/profiles/gentech/scripts/idea-registry.py --status`
   loads each idea's DECLARED state (`load_declared()`) and reports it as the verdict, keeping the
   evidence-derived call beside it as `evidence` so both are visible. Quote the declared states as the
   record and the evidence column as the cross-check; they are allowed to disagree, and the disagreement
@@ -56,9 +56,9 @@ and the summary block's `**Status:**` line must carry that exact canonical token
 `closed:*`). The prose in a block is the summary's own and is not mirrored.
 
 ```bash
-python3 /opt/data/scripts/idea_status.py audit          # 0 clean · 1 drift · 3 blind
-python3 /opt/data/scripts/idea-mirror-sync.py --check   # what the mirror writer WOULD change
-python3 /opt/data/scripts/idea-mirror-sync.py --apply   # write the tokens (idempotent)
+python3 <agent-home>/scripts/idea_status.py audit          # 0 clean · 1 drift · 3 blind
+python3 <agent-home>/scripts/idea-mirror-sync.py --check   # what the mirror writer WOULD change
+python3 <agent-home>/scripts/idea-mirror-sync.py --apply   # write the tokens (idempotent)
 ```
 
 The writer refuses `MD_ONLY` (summary block, no file), `FILE_ONLY` (file, no block) and any unreadable
@@ -92,9 +92,9 @@ status line is correct. One field is authoritative (the per-IDEA file's `status:
 it — the walk via `idea_status.load_status()`, the registry via its file-decided state.
 
 ```bash
-python3 /opt/data/scripts/idea-walk-agree.py --seat gentech   # 0 agree · 1 drift · 3 blind
-python3 /opt/data/scripts/idea-walk-agree.py --walk FILE      # judge an already-captured walk
-python3 /opt/data/scripts/idea-walk-agree.py --selftest       # prove the checker still fails on bad input
+python3 <agent-home>/scripts/idea-walk-agree.py --seat gentech   # 0 agree · 1 drift · 3 blind
+python3 <agent-home>/scripts/idea-walk-agree.py --walk FILE      # judge an already-captured walk
+python3 <agent-home>/scripts/idea-walk-agree.py --selftest       # prove the checker still fails on bad input
 ```
 
 Rules learned the hard way:
@@ -132,6 +132,58 @@ watch markers, the author's own sequencing comments) recorded in an explicit per
    frontmatter while the counter keeps counting it, so the run "completes" with items untouched. Have the
    writer report failed writes, exclude them from totals, and re-run until the failed list is empty.
 
+## Bringing parked ideas back up (the door)
+
+A parked state is a waiting room **with a door**, not a terminal state. Each sweep closes with a question per
+parked idea: does it carry a machine-evaluable `revisit_when:` condition? Anything parked `watching` or
+`access` without one becomes a proposal candidate.
+
+- **Propose conditions, don't ask <the user> to invent them.** `idea-revisit.py` (no args) lists every live idea
+  with no condition, split WATCHED (a probe can flip it) vs HUMAN (only <the user> can settle); propose a concrete
+  condition from what parked it, or leave it HUMAN and say so.
+- **The condition grammar is deliberate and tiny** — anything outside it is a wish, not a trigger:
+  `file <path> changes` (subject changed since the idea was last reviewed) · `<command> passes` (exit 0) ·
+  `settlement count >= <n>` (tx-backed ledger rows) · anything else = **HUMAN, never auto-crossed**.
+- **Re-entry rides an existing report, never a new ritual.** Wire the checker into the PA bundle the user
+  already reads (`run ideas … --crossed --quiet`), and make silence the default: nothing crossed and nothing
+  unmeasurable → zero bytes. A section that prints "nothing found" trains the reader to skip it.
+- **Anchor a `file changes` condition on the idea's last REVIEW, not the note's mtime** — a note edited today
+  is newer than everything it watches, so an mtime anchor makes the condition permanently uncrossable while
+  the monitor still looks alive. Frontmatter `reviewed_at:` (fallback: mtime), bumped whenever an idea is
+  re-read and its condition re-affirmed.
+## A re-raised idea arrives as a DECISION, not a status
+
+When an idea crosses its `revisit_when` or <the user> asks about it again, the deliverable is a verdict — <the user>:
+"I should get a recommendation for continuing it or not… saving time." Never restate a parked idea as a bare
+status line. Score it on five MEASURED inputs and print the verdict with the evidence line that decided it:
+
+```
+GATE     is the dependency real and reachable today?   0 dead · 1 gated · 2 open
+DEMAND   can we see a buyer or user?                   0 nobody · 1 maybe · 2 observed
+EDGE     does it use something we already built?       0 scratch · 1 partial · 2 built
+COST     what would the first session cost?            0 hours+money · 1 hours · 2 minutes
+DATED    expired signal?                               -2 if stale/superseded
+```
+
+`idea-recommend.py --recommend` prints PURSUE (≥5) / HOLD (2–4) / KILL (<2) with the evidence; wire it into the
+PA as `[advise]` beside `[ideas]`. Gates that hold regardless of score:
+
+- **A dead gate is KILL no matter how cheap the first session looks.** The scorer's first run let a gate-0 idea
+  ride to HOLD because cost-2 outweighed it — cheapness is not a path; the user's own "we tried that, it wasn't
+  working" is evidence and outweighs an attractive cost figure.
+- **An idea with no scored evidence is UNSCORED and named, never guessed.** Recommending from the note's own
+  prose is the number-without-a-source failure; if there is no measurement row, list it for scoring instead.
+- **Check the vendor's CURRENT product before recommending from a stale note.** Descriptions of what a company
+  does go stale on pivots; read the live site/package metadata (publish date, download count) and write the
+  finding back into the parked note so the next reader doesn't re-propose a product that moved.
+- **A re-raised idea's release condition is the user's stated reason, not the old note's.** "Come back to it"
+  parked the idea; the reason it was parked (e.g. "does it issue a card or just a wallet?") is the new question,
+  and the old `revisit_when` should be replaced by it in per-IDEA file frontmatter.
+
+- **Prove the evaluator on a real note, copy-patch-restore** (md5 before/after byte-identical): plant a
+  condition whose subject provably changed, confirm it speaks with the measurement, restore, confirm silence.
+  Real notes are the only fixtures that survive a schema the note writer didn't know about.
+
 ## Provenance
 
 - The migration writes `raised by: unknown` when the source artifact does not record authorship. **Unknown author is a warning, not a lock:** the tool allows the contribution and stamps the block `author unrecorded — self-review not ruled out`. Never present such a contribution as provenance-verified; recover the author from the source artifact (archive export, original note, chat log) instead of guessing.
@@ -148,5 +200,5 @@ watch markers, the author's own sequencing comments) recorded in an explicit per
 - Contribution text goes through the same bar as shipped prose: concrete, pointer-backed, no inflation. "Our own prior work already covers half of this" is a valid ALREADY only with the file and line.
 - Never fold another seat's contribution into HQ's summary without naming the seat — the disagreement between lenses is the deliverable.
 - **`idea-registry.json` stores the status under `state`, not `status`.** Reading `row['status']` returns `None` for every row and prints "61 mismatches" on a perfectly clean registry — a false finding that looks like a real one. Read `state` (or go through `idea_status.normalize()`).
-- **A stale fork in `/opt/data/scripts` is a live hazard even with no reader.** The cron wrapper resolves `profiles/$SEAT/scripts/ceo-walk.py`, so an old 1,387-line copy in the canonical dir runs for nobody — but the next maintainer to treat it as the source deletes the gate in one copy. Compare md5s and line counts against the deployed copies before trusting any file there, and retire the fork to `/opt/data/backups/` (md5 verified equal first) rather than leaving it in place with a note.
+- **A stale fork in `<agent-home>/scripts` is a live hazard even with no reader.** The cron wrapper resolves `profiles/$SEAT/scripts/ceo-walk.py`, so an old 1,387-line copy in the canonical dir runs for nobody — but the next maintainer to treat it as the source deletes the gate in one copy. Compare md5s and line counts against the deployed copies before trusting any file there, and retire the fork to `<agent-home>/backups/` (md5 verified equal first) rather than leaving it in place with a note.
 - **Close a root card by re-measuring your children's numbers, not by repeating them.** A handoff is a claim; the vault and the deployed file are the source. On the bq #166 root, every child number reproduced except the two hand-typed counts in the card body.

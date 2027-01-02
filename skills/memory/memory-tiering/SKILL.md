@@ -1,7 +1,7 @@
 ---
 name: memory-tiering
 description: "When saving/pruning memory, tier facts by relevance."
-version: 1.0.0
+version: 1.1.0
 author: Gentech
 tags: [memory, context, tiering, agentic-behavior, fleet]
 ---
@@ -156,7 +156,7 @@ turn, and nothing ever re-checks it. Three shapes, all measured in one 9-entry f
 
 | shape | tell |
 |---|---|
-| **wrong-seat path** | `/opt/data/profiles/<other>/scripts/`, `.../secrets/` — the seat hunts in a directory that is not its own, and any script or credential there will not resolve |
+| **wrong-seat path** | `~/.hermes/profiles/<other>/scripts/`, `.../secrets/` — the seat hunts in a directory that is not its own, and any script or credential there will not resolve |
 | **a guard declared GONE** | *"the dietician and its cron are gone"* — nothing re-checks it, so the seat stops self-trimming while believing it is unmonitored. Verify the script path AND the cron id before believing "gone" |
 | **half-true** | the harmless half is true (*"nothing trims automatically"* — by design), the load-bearing half is false. The most misleading kind, because a reader who checks one clause stops there |
 
@@ -171,7 +171,7 @@ survive — the NARRATIVE rule is already tuned to that phrase.
 - **Never rewrite another seat's memory, even to fix an obvious error.** Extract the exact text, verify each claim
 against the world (path, bytes, mtime, cron id, schedule), and hand it over as a correction with receipts; the
 seat rewrites in its own voice. Handing over also produces a better fix — a seat that re-measures will correct
-numbers you merely inferred (its own token's rate limit, for instance).
+numbers you merely inferred (its own token's rate limit, for instance). **An eye-merge is how the clause dies:** a parenthetical that reads as decoration (a condition, an eligibility flag, an unverified-status marker) is exactly what a length-optimising trim drops, and nothing errors when it goes.
 - **Re-read the file after the handoff, not the DM.** The correction landing is observable on disk: the entry now
 names its own seat, or the seat's own measured number replaces yours. Record which entries changed and which did not.
 - **A seat that says "none of this is mine" is a result.** When auditing an inherited folder or a shared file, a
@@ -500,10 +500,74 @@ expendability, and an automated cutter gets no second opinion.
 ## How to apply (standing agentic behavior — do this EVERY save)
 1. Before adding a NEW memory entry, ask: "will this be needed EVERY session, or
    only when this topic comes up?" If only-on-topic → save to the Vault instead.
+   Then tier by what must LOAD ITSELF: a procedure or workflow lesson belongs in the
+   SKILL that governs the task (auto-loads when relevant, fleet-wide); the vault is
+   for facts you look up on demand; a completion log is a shipping record, not a
+   teacher — a lesson written only to a log reaches no future reader unless someone
+   remembers to hunt for it. DM = trigger, vault = record, skill = the only tier
+   that compounds without a human remembering.
 2. When a fact is RESOLVED (problem solved, deadline passed, task done): compress it
    to a one-liner or archive it — don't keep the full narrative loaded.
 3. When at the 85% threshold: consolidate in ONE atomic batch (remove stale + add
    new) instead of cramming.
+
+## Check the gauge BEFORE starting work, not only when saving (<the user>, 2026-11-29)
+
+**<the user>'s ruling, verbatim:** *"instead of having a memory dietician cron job, why don't we just make it a rule,
+a behavior between the agents where you guys will load that and see what you're looking at before you start
+working. And once you get all the way up to close to 90% … just go ahead and trim all the way back down to what's
+reachable. Because essentially that's what the brain is for."*
+
+**The ordering rule above says trim first — but it fires on a THRESHOLD, and a threshold is only noticed when
+someone happens to look. A task starting is the one moment the agent KNOWS it is about to spend the room.** So the
+check moves from a schedule to the moment of work:
+
+```
+python3 <agent-home>/scripts/memory-preflight.py          # measure; drain if over trigger; SILENT when there is room
+python3 <agent-home>/scripts/memory-preflight.py --check  # measure only, never writes
+python3 <agent-home>/scripts/memory-preflight.py --seat X # audit another seat
+```
+
+- **Run it before the first tool call of a multi-step task**, not after the work is done. The save you lose is the
+  one you just earned — losing it after the work costs the whole task.
+- **Silence means room.** It prints only when it acts or when it cannot help; do not narrate a clean run.
+- **`exit 1` is the human case, not an error.** *"Every entry is load-bearing"* means a person must decide which
+  facts stop loading. **Never cut a rule to make room for a preference.**
+- **`USER.md` is measured and reported but never auto-drained** — facts about the owner are not a size decision.
+
+### The drain's TARGET is the thing that was broken — not the cadence
+
+**Measured 2026-11-29, and the first diagnosis was wrong.** HQ proposed raising the dietician's frequency; the
+ledger disproved it (it already ran 6×/day and fired every run). The real fault was the pair of constants:
+
+```
+OLD  TRIGGER 0.90 start · FLOOR 0.78 stop   ->  384 chars of room = ~one paragraph
+then 3,186 -> 2,846 on 11-29, back to 3,010 the same day — the drain worked, the TARGET was at the cliff
+NEW  TRIGGER 0.82 start · FLOOR 0.70 stop   ->  ~900 chars = a session's worth of learning
+```
+
+- **A drain that stops just under the trigger guarantees the next trigger event.** Every seat equilibrates at the
+  threshold you set; if that equilibrium is 89%, a full file is permanently imminent.
+- **Check the constants before adding an actor or a schedule.** More frequent reporting of a number that is already
+  sampled 6×/day is snapshots of a problem, not a fix.
+- **Drains cost no model tokens** (local read/write); the GAUGE is what costs. Lowering the floor means FEWER drains,
+  so "trim deeper" is cheaper, not more expensive — the opposite of the intuition that deeper cuts need more runs.
+
+## Trim FIRST, before anything else in the turn (<the user>, 2026-11-27 — fleet-wide standard)
+
+**When memory is near its cap, trim before continuing any other work.** This is an ordering rule, not a
+chore: a full brain **refuses the next write silently**, so the fact you were about to save is lost
+mid-task and no error surfaces. The trim is what makes the rest of the turn survivable.
+
+- **Trigger:** 90 % or above on `memory-gauge.py`. Do not wait for the reject — the reject is silent.
+- **Order:** gauge → trim → then the actual task.
+- **Cut words, never facts.** Push detail to the brain (`00-HQ/memory-detail.md`, §-indexed) and leave the
+  pointer. A shortened entry that still names the thing is correct; a deleted entry is a lost fact.
+- ⚠️ **`memory` patch semantics:** `old_text` is a substring match, so a `patch` naming only the start of an
+  entry RETAINS the rest and can grow the file. To shorten an entry, match the **whole** entry, or rewrite
+  the file directly at a measured length. Measured 2026-11-27: three patch attempts each reported a larger
+  total than the last while the file sat unchanged at 3,012 chars.
+
 4. The fleet dietician (memory-dietician.py) uses the same relevance tiering, not
    back-of-file trimming, so low-frequency facts archive and high-frequency stay.
 5. When a topic resurfaces, pull the archived entry back from the vault

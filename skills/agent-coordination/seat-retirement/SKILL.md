@@ -65,7 +65,7 @@ says `Profile '<name>' does not exist`.)
 A profile directory is not a seat. Measure the three things that decide whether it is one:
 
 ```bash
-P=/opt/data/profiles/<name>
+P=~/.hermes/profiles/<name>
 grep -c '^TELEGRAM_BOT_TOKEN=\|^API_SERVER_KEY=' $P/.env   # 0/0 = no room can reach it
 python3 -c "import json;d=json.load(open('$P/cron/jobs.json'));j=d if isinstance(d,list) else d.get('jobs',d);print(len(list(j.values()) if isinstance(j,dict) else j))"
 stat -c 'ticker mtime=%y' $P/cron/ticker_heartbeat
@@ -78,7 +78,7 @@ the answer looks obvious from the name.
 ### 2. SKILLS — run the fleet's own sweep, never a hand-built diff
 
 ```bash
-python3 /opt/data/.obsidian-vault/00-System/agent-profiles/fleet-skills-sync.py --check
+python3 <your-vault>/00-System/agent-profiles/fleet-skills-sync.py --check
 python3 .../fleet-skills-sync.py --promote --seat <name>     # additive: never deletes
 ```
 
@@ -88,7 +88,7 @@ python3 .../fleet-skills-sync.py --promote --seat <name>     # additive: never d
   skill both sides have — if the sweep reports drift inside such a dir, copy the file into CORE by
   hand and say so (`--sync` refuses the whole dir otherwise, by design).
 - **The sweep's CORE is the vault distribution (`10-Labs/skills-distribution`), not
-  `/opt/data/skills`.** Diffing against `/opt/data/skills` reports a large, false seat-only list,
+  `<agent-home>/skills`.** Diffing against `<agent-home>/skills` reports a large, false seat-only list,
   because that tree is itself a divergent, unmanaged generation. Compare against the CORE the tool
   names, and state which root you used.
 
@@ -98,7 +98,7 @@ python3 .../fleet-skills-sync.py --promote --seat <name>     # additive: never d
 
 ```bash
 find $P -name '*.md' -not -path '*/skills/*'          # what the PROFILE holds
-find /opt/data/.obsidian-vault -iname "*<name>*" | head
+find <agent-home>/.obsidian-vault -iname "*<name>*" | head
 md5sum $P/SOUL.md $P/memories/*.md                     # is the profile copy the vault copy?
 ```
 
@@ -115,8 +115,8 @@ export archive (step 4) is the home for those, on the host, mode 600.
 ### 4. EXPORT at full fidelity — use the app's own path
 
 ```bash
-hermes profile export <name> -o /opt/data/backups/seat-retirement/<name>-<date>.tar.gz
-sha256sum /opt/data/backups/seat-retirement/<name>-<date>.tar.gz
+hermes profile export <name> -o <agent-home>/backups/seat-retirement/<name>-<date>.tar.gz
+sha256sum <agent-home>/backups/seat-retirement/<name>-<date>.tar.gz
 tar -tzf <archive> | wc -l          # record the entry count; a 0 here means an empty archive
 ```
 
@@ -128,8 +128,8 @@ preserved by `export`, and "the archive has it" is a false receipt unless you li
 
 ```bash
 python3 -c "import tarfile,sys; n=tarfile.open(sys.argv[1]).getnames(); print(len(n)); print([x for x in n if x.endswith('.env')])" <archive>
-cp -p /opt/data/profiles/<name>/.env /opt/data/backups/seat-retirement/secrets-600/<name>.env
-chmod 600 /opt/data/backups/seat-retirement/secrets-600/<name>.env   # host-only, never the vault
+cp -p ~/.hermes/profiles/<name>/.env <agent-home>/backups/seat-retirement/secrets-600/<name>.env
+chmod 600 <agent-home>/backups/seat-retirement/secrets-600/<name>.env   # host-only, never the vault
 ```
 
 Record the key count and whether any key is unique against the surviving seats' key set — a copy of
@@ -165,9 +165,9 @@ Then, after the delete, run the same command and assert **all four**:
 
 ```bash
 hermes -p <name> -z "Health probe only. Reply with exactly: PROBE_OK" 2>&1 | tail -3   # (a) refused, non-zero
-ls -d /opt/data/profiles/<name>          # (b) NOT re-created — a wake that re-mkdirs the profile is a resurrection
+ls -d ~/.hermes/profiles/<name>          # (b) NOT re-created — a wake that re-mkdirs the profile is a resurrection
 ls -d /run/service/gateway-<name>        # (c) slot gone
-python3 -c "import sqlite3;print(sqlite3.connect('file:/opt/data/profiles/<name>/state.db?mode=ro',uri=True).execute('select count(*) from sessions').fetchone()[0])"  # (d) no new session
+python3 -c "import sqlite3;print(sqlite3.connect('file:~/.hermes/profiles/<name>/state.db?mode=ro',uri=True).execute('select count(*) from sessions').fetchone()[0])"  # (d) no new session
 ```
 
 Assert the **exact** refusal (a non-zero exit and the name in the error), not merely that something
@@ -178,14 +178,14 @@ against a LIVE seat must still answer PROBE_OK in the same batch.
 
 | check | expected observation |
 |---|---|
-| `hermes profile delete <name> --yes` | rc=0, `✓ Removed /opt/data/profiles/<name>` |
+| `hermes profile delete <name> --yes` | rc=0, `✓ Removed ~/.hermes/profiles/<name>` |
 | profile directory | absent, and **still absent after the wake probes** |
 | `/run/service/gateway-<name>` | absent (the delete path unregisters it) |
 | `hermes profile list` | name gone; **every survivor still listed** (the discriminator) |
 | local twin `hermes -p <name> -z …` | rc=1, `Error: Profile '<name>' does not exist. Create it with: hermes profile create <name>` |
 | peer rail `hermes peer dm fleet/<name>` | rc=1, `Peer 'fleet' rejected the request (HTTP 404)` |
 | live-seat control `hermes -p <live> -z …` | still answers `PROBE_OK`, rc=0 |
-| `/opt/data/profiles/.deleted/<name>` | **appears** — the 8-byte tombstone the delete writes before `rmtree` |
+| `~/.hermes/profiles/.deleted/<name>` | **appears** — the 8-byte tombstone the delete writes before `rmtree` |
 
 The control is not optional: the two failing commands and a typo'd profile name all exit non-zero,
 so without a live seat answering in the same batch you have proven only that *something* failed.
@@ -211,7 +211,7 @@ name. Removal must be proven against the name, not the path.
   one failure is indistinguishable from two.
 - **The corpus matters elsewhere too.** The same sweep that clears a retiring seat can report
   unpromoted skills in OTHER seats (measured: 3 + 3 + 1 across three live rings, and 4 skill dirs
-  present only in the unmanaged `/opt/data/skills` tree). **Do not fix another ring's drift inside a
+  present only in the unmanaged `<agent-home>/skills` tree). **Do not fix another ring's drift inside a
   retirement** — report it; ownership is what makes the fix reviewable.
 
 ## Report shape

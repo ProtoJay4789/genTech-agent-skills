@@ -74,7 +74,7 @@ it as one will report live rooms as dead.**
 through its own seat's token:
 
 ```bash
-TOK=$(grep -m1 '^TELEGRAM_BOT_TOKEN=' /opt/data/profiles/<seat>/.env | cut -d= -f2- | tr -d '"'\'' \r)
+TOK=$(grep -m1 '^TELEGRAM_BOT_TOKEN=' ~/.hermes/profiles/<seat>/.env | cut -d= -f2- | tr -d '"'\'' \r)
 curl -s "https://api.telegram.org/bot${TOK}/getChat?chat_id=${GROUP}"
 # ok:true + title  → THIS bot can see the room; now its getChatMember answers mean something
 # chat not found   → this bot is not in the room. Say NOTHING about the room.

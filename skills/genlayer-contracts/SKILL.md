@@ -34,10 +34,10 @@ category: blockchain
   `genlayerlabs/skills` `write-contract` skill, v0.3/v0.4). The retired `@allow_storage` import no longer
   exists in the stdlib — code using it fails with `cannot import name 'allow_storage'`.
 - **Report validation honestly as three separate states:** validated (stdlib-imported) / linted / deployed.
-  Deployment requires a funded wallet, which is Jordan's hand — never say "done" short of it, and never
+  Deployment requires a funded wallet, which is <the user>'s hand — never say "done" short of it, and never
   let "validation passed" be written as "it works on chain."
 - **A proven toolchain defect is a contribution, not an obstacle.** Reproduce BOTH directions, save
-  transcripts in a `proof/` dir, draft the issue — but nothing files publicly without Jordan's eye on the
+  transcripts in a `proof/` dir, draft the issue — but nothing files publicly without <the user>'s eye on the
   prose (see `pr-submission-rules` for the venue and account rules).
 - **Search the repo's open issues AND open PRs for the exact finding before filing anything.** An
   already-reported defect deserves an independent-repro comment on the existing thread (extra contract
@@ -66,16 +66,46 @@ category: blockchain
    `references/validation-recipe.md` §6.
 5. **Run `genvm-lint check <contract.py>`.** If it fails where validate passed, do NOT assume the
    contract is wrong.
+5b. **Prove the parser against live bytes (no deploy, no wallet).** If the contract embeds a pure
+   verdict function (HTTP status + body → verdict), extract the module-level helpers from the contract
+   source, exec them, and run them in `scripts/live-cases.py` against real URLs: an intent route on a
+   live 200, a paywalled route (expect 402 → UNDETERMINED), a 404 (expect NOT_SERVED), an unrelated
+   JSON body (expect UNDETERMINED), and a determinism check (same bytes twice → same verdict).
+   Determinism against live network bytes is the property that makes an Intelligent Contract
+   adjudicable at all, and it is provable before any wallet exists. Recipe in
+   `references/live-case-harness.md`.
 6. **Resolve the contradiction against the real stdlib:** grep the definition inside the linter's extracted
    stdlib (`~/.cache/genvm-linter/extracted/<manager-pkg>/py-lib-genlayer-std/…`), then build a one-line
    variant using the lint-accepted spelling and show THAT fails validation. Two transcripts, one verdict —
    that is the repro a maintainer can act on.
 7. **Stop at the wallet.** Report: validated, method count, the lint contradiction (if any), draft issue in
-   `UPSTREAM-ISSUE-DRAFT.md`, deployment = needs Jordan. Record work in the project dir
-   (`/opt/data/projects/<name>/`), NOT the vault (code boundary rule).
+   `UPSTREAM-ISSUE-DRAFT.md`, deployment = needs <the user>. Record work in the project dir
+   (`<agent-home>/projects/<name>/`), NOT the vault (code boundary rule).
+8. **Deploy (only on <the user>'s go) with the node's own fee config, then verify by the chain, not the client.**
+   Order: `w3.eth.get_transaction_count` → `estimate_fees_distribution()` from `sim_getFeeConfig` policy →
+   `deploy_contract(..., fees_distribution=...)` on the studionet chain object → poll, then prove. Prove all
+   four lanes: (1) message-tx receipt is 0x1 with a `CreatedTransaction` log; (2) the explorer API reports
+   `transaction.status = FINALIZED` with validator votes; (3) a real `client.read_contract()` call against the
+   deployed address returns a getter's value — a read answered from inside the contract is the only proof the
+   contract RUNS, a receipt only proves one happened; (4) write an artifact with hash, address, votes, fee.
+   Recipe with the exact calls and error shapes: `references/deploy-and-verify.md`.
 
 ## Pitfalls
 
+- **Estimate a fee distribution before EVERY send — the SDK default is all zeros and the node rejects it.**
+  The node's consensus policy is `enabled: true` for fee distribution, so a deploy sent without an explicit
+  `fees_distribution` fails `FeesDistributionMissing` with receipt status 0x0, gasUsed 0 and a consumed
+  nonce — a decode revert that looks like a funds problem but is not. Call `estimate_fees_distribution()`
+  (backed by the node's `sim_getFeeConfig`) and pass its result on every deploy.
+- **`deploy_contract`'s return value is a MESSAGE hash, not a contract address — treat it as a ticket, not
+  a receipt.** It returns 0x1 immediately with only a `CreatedTransaction` log while the vote is still
+  pending; `eth_getCode` at that hash says NO CODE because code will only exist at the message's `to_address`
+  after finalization. This chain's consensus ABI exposes no `getTransaction*` getter, so the SDK cannot
+  report state — read `transaction.status` (FINALIZED), validator votes, and the contract address
+  (`to_address`) from the explorer REST api: `https://explorer-studio.<net>.genlayer.com/api/transactions/<hash>`.
+- **`read_contract` requires an account even for a read.** The read is signed as a message by the caller, so
+  a client with no account raises `No account provided and no account is connected` — pass the deployer
+  (or any) `LocalAccount` into `create_client`.
 - **Never trust a lint failure over a validate pass without the two-way proof.** The linter's structure
   checker and its stubs have been behind the SDK before — matching both spellings against the real `def`
   in the stdlib is the only way to know which side is stale, and guessing "fixes" a working contract into
@@ -94,3 +124,27 @@ category: blockchain
   not a JSON OBJECT — `null`, `[]` and a bare string all parse, and `.get` on any of them raises inside the
   nondet block, killing the transaction after the leader work already happened (failure after succeeding).
   `isinstance(d, dict)` else return UNDETERMINED with an evidence string.
+- **Split contract source on the decorator line that guards the class, never on the `class` line.**
+  When extracting module-level helpers by header-split, splitting on `class X` leaves the decorator
+  stack (`@dataclass`, `@gl.storage.allow`) dangling on the truncated header — a SyntaxError the
+  contract itself does not have. Split on the decorator that PRECEDES the first storage class
+  (e.g. `\n@gl.storage.allow`), so the decorators stay attached to what they decorate and drop with it.
+- **Register an exec'd namespace as a module, or @dataclass kills it.** `dataclasses` resolves field
+  annotations through `sys.modules[cls.__module__]`, which is None for a bare exec namespace →
+  `AttributeError: 'NoneType' object has no __dict__` that looks like a contract bug. Set
+  `ns['__module__']` (ideally to the file's real name) and `sys.modules[name] = ns` before exec.
+- **When a harness dies, suspect the splitter before the contract.** Each fix in a live-cases harness
+  (dangling decorators, import stubs, namespace registration) was a test-instrument bug while the
+  contract was correct — chase the harness to green before believing any failure the measured thing
+  reported.
+- **In a verdict taxonomy, treat HTTP code classes as settled evidence.** A 402 payment challenge says
+  nothing about a past delivery and never convicts → UNDETERMINED; a 404 is evidence AGAINST delivery →
+  NOT_SERVED; a 2xx with a body that is not this intent's answer decides nothing → UNDETERMINED. A
+  judge that reads 402 as "did not deliver" pays people for being paywalled, and a judge that accepts
+  any 200 JSON accepts forged evidence.
+- **Apply the fit gate to existing scaffolds, not just new authoring.** A project folder holding only
+  dependency files after its window has passed is a promise nobody kept, and in a project list it
+  reads as work in progress. If declared work fails most of the five fit criteria (token reads, yield
+  arithmetic — reads with one right answer, no judgment, no consensus), retire the folder to an archive
+  with the failing criteria written down, and re-scope it as a normal backend service if it ever
+  returns.

@@ -8,7 +8,7 @@ tags: [gentech, hub, audit, dashboard, github-pages, html, validation]
 
 # Hub Audit — Validate GenTech Hubs
 
-**Purpose:** Audit all GenTech hubs (Jordan's and Vanito's) for data freshness, HTML integrity, and live data connectivity. Catches issues before they break pages.
+**Purpose:** Audit all GenTech hubs (<the user>'s and <family-member>'s) for data freshness, HTML integrity, and live data connectivity. Catches issues before they break pages.
 
 ## The Problem
 
@@ -40,24 +40,24 @@ ls -la /var/www/gentechlabs/hub-vanita-data.json 2>/dev/null
 
 **Expected files (VPS — deployed at `/var/www/gentechlabs/`):**
 - `/var/www/gentechlabs/hub.html` — Main landing page
-- `/var/www/gentechlabs/jordan.html` — Jordan's hub
-- `/var/www/gentechlabs/vanito.html` — Vanito's hub (served at vanito.gentechlabs.net)
+- `/var/www/gentechlabs/<the user>.html` — <the user>'s hub
+- `/var/www/gentechlabs/<family-member>.html` — <family-member>'s hub (served at <family-member>.gentechlabs.net)
 - `/var/www/gentechlabs/hub/data/` — Legacy hub system per-person JSON
-- `/var/www/gentechlabs/hub-vanito-data.json` — JS-fetched data for vanito.html music tab
+- `/var/www/gentechlabs/hub-<family-member>-data.json` — JS-fetched data for <family-member>.html music tab
 
 ### Step 2: Check Tag Balance + File Permissions
 
 ```bash
 # Check div tags (must be balanced)
-grep -c '<div' /var/www/gentechlabs/vanito.html
-grep -c '</div>' /var/www/gentechlabs/vanito.html
+grep -c '<div' /var/www/gentechlabs/<family-member>.html
+grep -c '</div>' /var/www/gentechlabs/<family-member>.html
 
 # Check script tags
-grep -c '<script' /var/www/gentechlabs/vanito.html
-grep -c '</script>' /var/www/gentechlabs/vanito.html
+grep -c '<script' /var/www/gentechlabs/<family-member>.html
+grep -c '</script>' /var/www/gentechlabs/<family-member>.html
 
 # Check fetch() calls (live data vs static)
-grep -n 'fetch(' /var/www/gentechlabs/vanito.html
+grep -n 'fetch(' /var/www/gentechlabs/<family-member>.html
 
 # ⚠️ CRITICAL: Check data file permissions
 # Files created as root default to 600 — nginx reads as www-data
@@ -74,10 +74,10 @@ done
 
 ```bash
 # Search for fetch() calls (live data)
-grep -n 'fetch(' /var/www/gentechlabs/vanito.html
+grep -n 'fetch(' /var/www/gentechlabs/<family-member>.html
 
 # Check JS for expected data JSON
-grep -n "\.json'" /var/www/gentechlabs/vanito.html
+grep -n "\.json'" /var/www/gentechlabs/<family-member>.html
 
 # ⚠️ CRITICAL: a page can have BOTH a fetch AND a frozen literal that wins
 # Match an object literal whose values are numbers — the signature of a snapshot
@@ -142,7 +142,7 @@ curl -s -H "Origin: https://gentechlabs.net" https://api.dexscreener.com/...
 ### Step 6: Check File Modifications
 
 ```bash
-ls -lh /var/www/gentechlabs/hub*.html /var/www/gentechlabs/jordan.html /var/www/gentechlabs/vanito.html
+ls -lh /var/www/gentechlabs/hub*.html /var/www/gentechlabs/<the user>.html /var/www/gentechlabs/<family-member>.html
 ```
 
 **Recent = good:** Modified within last 30 days means active maintenance.
@@ -226,7 +226,7 @@ curl -s "https://raw.githubusercontent.com/GentechLabs/gentechlabs.github.io/mai
 **Detection:**
 ```bash
 # Check if data file exists on GitHub
-curl -I "https://raw.githubusercontent.com/.../hub-vanito-data.json"
+curl -I "https://raw.githubusercontent.com/.../hub-<family-member>-data.json"
 # Output: HTTP/1.1 404 Not Found
 ```
 
@@ -234,15 +234,15 @@ curl -I "https://raw.githubusercontent.com/.../hub-vanito-data.json"
 
 **Fix:**
 1. Create placeholder JSON file with minimal structure (lastUpdated, name, avatar, tagline, status, projects[], stats{})
-2. Commit and push to GitHub: `git add hub-vanito-data.json && git commit -m "feat: Add placeholder data file" && git push origin main`
-3. Verify file is accessible: `curl -s "https://raw.githubusercontent.com/.../hub-vanito-data.json" | python3 -m json.tool`
+2. Commit and push to GitHub: `git add hub-<family-member>-data.json && git commit -m "feat: Add placeholder data file" && git push origin main`
+3. Verify file is accessible: `curl -s "https://raw.githubusercontent.com/.../hub-<family-member>-data.json" | python3 -m json.tool`
 
 **Template:**
 ```json
 {
   "lastUpdated": "2026-07-01T16:30:00.000Z",
-  "name": "Vanito",
-  "avatar": "Vanito",
+  "name": "<family-member>",
+  "avatar": "<family-member>",
   "tagline": "PoE2 Warrior",
   "steamId": "76561198132811363",
   "status": "Active",
@@ -286,10 +286,10 @@ async function loadData() {
 **Diagnosis chain:**
 ```bash
 # 1. Does the file exist on the server?
-ls -la /var/www/gentechlabs/hub-vanito-data.json
+ls -la /var/www/gentechlabs/hub-<family-member>-data.json
 
 # 2. What content-type is nginx returning?
-curl -sI "https://vanito.gentechlabs.net/hub-vanito-data.json" | grep -i content-type
+curl -sI "https://<family-member>.gentechlabs.net/hub-<family-member>-data.json" | grep -i content-type
 # text/html = 404 error page. application/json = correct.
 
 # 3. Check nginx access log for the actual HTTP status
@@ -302,15 +302,15 @@ tail -n 20 /var/log/nginx/*.access.log 2>/dev/null | grep "data.json"
 
 **Part B — Fix file permissions** — files created as root default to 600, but nginx reads as www-data:
 ```bash
-chmod 644 /var/www/gentechlabs/hub-vanito-data.json
-chown www-data:www-data /var/www/gentechlabs/hub-vanito-data.json
+chmod 644 /var/www/gentechlabs/hub-<family-member>-data.json
+chown www-data:www-data /var/www/gentechlabs/hub-<family-member>-data.json
 ```
 
 **Verification:** `curl -s "https://example.com/data.json" | python3 -m json.tool` should return valid JSON with `content-type: application/json`.
 
 **Prevention:** Any data file served by nginx must be 644 + www-data. After creating, always check content-type header before assuming the file is accessible.
 
-**Real-world case (Jul 25, 2026):** Vanito's hub music tab showed "Error loading music". The JS fetched `hub-vanito-data.json` which didn't exist on the VPS. Fixed by creating the file and setting correct permissions.
+**Real-world case (Jul 25, 2026):** <family-member>'s hub music tab showed "Error loading music". The JS fetched `hub-<family-member>-data.json` which didn't exist on the VPS. Fixed by creating the file and setting correct permissions.
 
 ### Issue 9: Unclosed HTML Tags
 
@@ -324,7 +324,7 @@ chown www-data:www-data /var/www/gentechlabs/hub-vanito-data.json
 
 **Symptom:** Sync pipeline reports success (repo commit + push all green), raw.githubusercontent.com serves fresh data, but the LIVE site (`gentechlabs.net/defi-data.json`) still serves weeks-old data.
 
-**Root cause:** `gentechlabs.net` and `vanito.gentechlabs.net` are served by **nginx on the VPS from a plain webroot** (`/var/www/gentechlabs/`) — NOT from a git checkout, NOT from GitHub Pages. Pushing to the Pages repo only updates GitHub; nothing copies the fresh JSON into the webroot. The pipeline was verifying the wrong target.
+**Root cause:** `gentechlabs.net` and `<family-member>.gentechlabs.net` are served by **nginx on the VPS from a plain webroot** (`/var/www/gentechlabs/`) — NOT from a git checkout, NOT from GitHub Pages. Pushing to the Pages repo only updates GitHub; nothing copies the fresh JSON into the webroot. The pipeline was verifying the wrong target.
 
 **Deployment topology (three targets, verify the SERVING one):**
 ```
@@ -543,9 +543,9 @@ markup-complete and the tab rendered perfectly.
 
 | Hub | File | Last Modified | Data Status | Issues |
 |-----|------|---------------|-------------|--------|
-| Landing | hub.html | $(date) | ✅ STATIC | Links to Jordan, Vanito, Portfolio |
-| Jordan | jordan.html | $(date) | ✅ STATIC | 4 tabs, no data fetches |
-| Vanito | vanito.html | $(date) | ✅ LIVE | Music data: hub-vanito-data.json |
+| Landing | hub.html | $(date) | ✅ STATIC | Links to <the user>, <family-member>, Portfolio |
+| <the user> | <the user>.html | $(date) | ✅ STATIC | 4 tabs, no data fetches |
+| <family-member> | <family-member>.html | $(date) | ✅ LIVE | Music data: hub-<family-member>-data.json |
 
 ## Deployment Verification
 
@@ -563,7 +563,7 @@ markup-complete and the tab rendered perfectly.
 
 ## Recommendations
 
-1. Deploy a student hub only when Jordan greenlights a new student
+1. Deploy a student hub only when <the user> greenlights a new student
 2. Add lastUpdated timestamps to all data files
 3. Test data URLs weekly
 ```
@@ -715,7 +715,7 @@ Standing preferences for what a hub page shows. These are about **emphasis**, no
 - **Put the picture at the top.** For a position/liquidity page the shape chart goes above the
   numeric tiles: what the money looks like first, the numbers underneath.
 - **A LOSS IS NOT A DASHBOARD FEATURE — record it in the brain, never render it on someone's hub.**
-  Jordan, on showing an unreachable position on a collaborator's page: *"it's gonna be a reminder of the
+  <the user>, on showing an unreachable position on a collaborator's page: *"it's gonna be a reminder of the
   money we lost, and my cousin is probably gonna ask me not to show that."* **A hub is a place a person
   opens; a memorial is not a hub.** This is a stronger instruction than *demote, never delete* — some
   content must leave the page entirely — and it is still **not deletion**: the record moves to the brain
@@ -778,7 +778,7 @@ Run hub audit weekly as a cron job:
 echo "Hub Audit Report - $(date)" > /tmp/hub-audit-report.md
 
 # Run all checks on VPS hub files
-for hub in hub.html jordan.html vanito.html; do
+for hub in hub.html <the user>.html <family-member>.html; do
     echo "Checking $hub" >> /tmp/hub-audit-report.md
     bash ${PROFILE_DIR}/skills/gentech-hub/hub-audit/scripts/check-hub-tags.sh "/var/www/gentechlabs/$hub" >> /tmp/hub-audit-report.md 2>/dev/null || echo "Tag check skipped" >> /tmp/hub-audit-report.md
     bash ${PROFILE_DIR}/skills/gentech-hub/hub-audit/scripts/check-hub-data.sh "/var/www/gentechlabs/$hub" >> /tmp/hub-audit-report.md 2>/dev/null || echo "Data check skipped" >> /tmp/hub-audit-report.md
@@ -806,7 +806,7 @@ mv /tmp/hub-audit-report.md ${VAULT_DIR}/11-Mess Hall/hub-audit-$(date +%Y%m%d).
 - `references/github-pages-build-errors.md` — ⚠️ *not written* (named here and in `## References` below, but absent from every seat and from git). The build-failure patterns are the numbered Issues above and the Deployment Verification checklist. *(reference not shipped with this release — the body was consolidated and the file was not carried across; treat the guidance above as complete)*
 - `references/github-merge-conflict-resolution.md` — How to fix merge conflicts in JSON data files on GitHub
 - `references/missing-hub-data-files.md` — ⚠️ *not written* (see the inline JSON template in Issue 1).
-- `references/personal-hub-link-pattern.md` — Link pattern for personal hubs (Christel, Vanito, others). Always use deployed GitHub Pages URLs, not raw GitHub markdown files.
+- `references/personal-hub-link-pattern.md` — Link pattern for personal hubs (Christel, <family-member>, others). Always use deployed GitHub Pages URLs, not raw GitHub markdown files.
 
 Use these scripts for automated audits and quick checks.
 

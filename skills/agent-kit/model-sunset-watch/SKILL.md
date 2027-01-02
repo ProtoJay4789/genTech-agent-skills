@@ -8,7 +8,7 @@ tags: [models, providers, retirement, monitoring, dependencies]
 
 # Model sunset watch — know what you lean on before it disappears
 
-**Jordan, 2026-12-22:** *"Any other models we use marked for sunsetting? Is there a way to track this?"*
+**<the user>, 2026-12-22:** *"Any other models we use marked for sunsetting? Is there a way to track this?"*
 
 **We answered the `kimi-k2.7-code` retirement by hand, after it was announced. That is a habit, not a system.**
 
@@ -49,6 +49,19 @@ State lives in `cache/model-sunset-state.json`; a first run is a baseline, not n
 2. **Replace the reference, not the feeling.** A ladder rung → next rung. A cron pin → the measured replacement.
    An aux service → a model that answers twice in a row (see the empty-reply trap below).
 3. **Re-run the watch** until the table shows zero dead.
+
+## After pruning: prove the chain still resolves
+
+A prune, a replacement, or a state-file edit is not the finish — run the end-to-end chain test it feeds:
+
+```bash
+python3 profiles/gentech/scripts/chain-test.py    # primary one-shot + every fallback rung in live order
+```
+
+It reports rungs as alive / unmeasured / **refused-policy**. ⛔ A `refused-policy` rung is not "clean from the
+watch's view" — a model the policy refuses would leak prompts under terms this fleet explicitly refused, *if the rail
+ever walked that far*. Catch it here, remove it from the chain by config edit, and re-run the test. This caught one
+live leak the state table alone called merely "present".
 
 ## The traps this file was written from
 

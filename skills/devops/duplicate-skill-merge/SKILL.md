@@ -166,7 +166,7 @@ change does not propagate. Two consequences:
 `skill_ref_audit.py` (stdlib only) checks dangling `references/` citations and the re-index trap:
 
 ```
-python3 skill_ref_audit.py --root /opt/data/skills      # exit 0 clean, 1 findings, 2 bad root
+python3 skill_ref_audit.py --root <agent-home>/skills      # exit 0 clean, 1 findings, 2 bad root
 python3 skill_ref_audit.py --root <tree> --json
 ```
 

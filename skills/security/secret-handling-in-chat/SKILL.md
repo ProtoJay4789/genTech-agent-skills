@@ -381,7 +381,7 @@ Until the DB is redacted, "capture → install → delete → confirm" is theatr
 
 ### The complete protocol — four steps, all verified
 
-1. **Install** the secret to a mode-600 file (`umask 077`; e.g. `/opt/data/.bot-tokens/<name>.token`).
+1. **Install** the secret to a mode-600 file (`umask 077`; e.g. `<agent-home>/.bot-tokens/<name>.token`).
    Then never retype it — **read it from that file**. Putting it inline in a shell command or heredoc
    writes it into `state.db` as yet another copy (this is how the cell count grows).
 2. **Delete the message** with the Bot API. Our bots are **administrators with
@@ -494,4 +494,4 @@ Hermes' export guard drops credential files by **exact filename** (`auth.json`, 
 scrubs secrets out of known **text suffixes**. A backup like **`.env.bak-managed`** matches neither, so an
 export would carry it **unscrubbed**. Found live: `profiles/gentech/.env.bak-managed` holding
 `OPENCODE_GO_API_KEY` + `TAVILY_API_KEY`. **Move credential backups out of profile trees entirely**
-(e.g. `/opt/data/backups/credential-baks/`, mode 600) — don't rename them and hope.
+(e.g. `<agent-home>/backups/credential-baks/`, mode 600) — don't rename them and hope.

@@ -126,6 +126,10 @@ misdirected. Note it, so the next person does not re-run your investigation.
 
 For non-deterministic bugs, the immediate goal is a higher reproduction rate, not perfection. Run the trigger 100x, parallelize, add stress, narrow timing windows, or inject sleeps. A 50% flake is debuggable; a 1% flake usually is not.
 
+**A value that drifts between runs of unchanged code is its own bug class:** sort function-vs-input with
+the determinism probe and input-sensitivity sweep before touching code — see
+`references/drifting-output-probes.md`.
+
 **Action:** Use the `terminal` tool to run the tight loop:
 
 ```bash

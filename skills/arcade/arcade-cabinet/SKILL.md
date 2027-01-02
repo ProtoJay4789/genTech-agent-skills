@@ -16,7 +16,7 @@ The GenTech Arcade is a collection of browser-based cabinet games served from `a
 
 - **Rendering:** Three.js r180+, WebGL2
 - **Build tool:** Vite 7+
-- **Deployment:** nginx on VPS (2.24.195.196), SSL via Let's Encrypt
+- **Deployment:** nginx on VPS (<your-host>), SSL via Let's Encrypt
 - **Mobile input:** Custom touch overlay (virtual joystick + action buttons) + Gamepad API
 - **Payment:** x402 gateway / Q402 for betting and microtransactions
 - **AI/agents:** AI-vs-AI mode where agents pilot characters, spectators watch
@@ -58,9 +58,9 @@ finished a match and wants another one.
 **IP line:** *inspired by <game>* is fine; that game's characters, names, logos and art are not. Keep the
 resemblance in genre and feel, keep every asset ours, and never put the comparison in the store copy.
 
-## Evaluating gaming repos Jordan sends
+## Evaluating gaming repos <the user> sends
 
-When Jordan sends gaming repos or repo lists, read `references/gaming-repo-evaluation.md` and follow it:
+When <the user> sends gaming repos or repo lists, read `references/gaming-repo-evaluation.md` and follow it:
 search `10-Labs/` for the gaming lane FIRST, score each repo against our organs (map pipeline · physics/collision ·
 shared space · game loop), verify licence/stars/push via the GitHub API, and hand browser tests to Forge
 as a written handoff — never score against "what makes a game studio."
@@ -146,7 +146,7 @@ export default defineConfig({
 
 ```bash
 npx vite build
-rsync -avz --delete dist/ root@2.24.195.196:/var/www/arcade/cabinet/{game-name}/
+rsync -avz --delete dist/ root@<your-host>:/var/www/arcade/cabinet/{game-name}/
 ```
 
 ### 6. nginx Route
@@ -420,8 +420,8 @@ document.addEventListener('game:start', async (e) => {
 ls (GitHub repo, not on this host: gentechlabs.github.io/)games/{game-name}/   # e.g. visual-kei-tap = single index.html
 
 # 2. Create dir + scp to arcade root (NOT /cabinet/ — that's for built Vite apps)
-ssh root@2.24.195.196 'mkdir -p /var/www/arcade/{game-name}'
-scp index.html root@2.24.195.196:/var/www/arcade/{game-name}/index.html
+ssh root@<your-host> 'mkdir -p /var/www/arcade/{game-name}'
+scp index.html root@<your-host>:/var/www/arcade/{game-name}/index.html
 
 # 3. Verify live
 curl -s -o /dev/null -w "%{http_code}\n" "https://arcade.gentechlabs.net/{game-name}/"  # 200
@@ -429,7 +429,7 @@ curl -s "https://arcade.gentechlabs.net/{game-name}/" | grep -oE "<title>[^<]*</
 ```
 The arcade nginx `try_files $uri $uri/` serves any folder under `/var/www/arcade/` automatically.
 
-**Verified example:** VISUAL KEi TAP (3-lane KAGEKŌ rhythm game, 6 Vanito tracks, single 17KB index.html) migrated from dead GitHub Pages to `https://arcade.gentechlabs.net/visual-kei-tap/` in under a minute.
+**Verified example:** VISUAL KEi TAP (3-lane KAGEKŌ rhythm game, 6 <family-member> tracks, single 17KB index.html) migrated from dead GitHub Pages to `https://arcade.gentechlabs.net/visual-kei-tap/` in under a minute.
 
 ## Verification
 

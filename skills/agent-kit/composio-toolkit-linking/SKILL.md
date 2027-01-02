@@ -84,7 +84,7 @@ linked, the other not, both reporting success.
   skill exists to prevent — an absence you did not measure is not an absence.
 
 ```bash
-KEY=$(cat /opt/data/shared-secrets/composio_api_key)
+KEY=$(cat <agent-home>/shared-secrets/composio_api_key)
 curl -s -o /dev/null -w "v1 %{http_code}\n" -H "x-api-key: $KEY" https://backend.composio.dev/api/v1/connectedAccounts
 curl -s -o /dev/null -w "v3 %{http_code}\n" -H "x-api-key: $KEY" https://backend.composio.dev/api/v3/connected_accounts
 ```
@@ -300,7 +300,7 @@ blocked, **check the host for a first-party client before asking the user to fix
 
 ```bash
 python3 -c "import googleapiclient, google.oauth2, google_auth_oauthlib; print('client libs OK')"
-find /opt/data/.obsidian-vault/10-Labs/skills-distribution -ipath '*google-workspace*' -name '*.py'
+find <your-vault>/10-Labs/skills-distribution -ipath '*google-workspace*' -name '*.py'
 ```
 
 **A bundled provider skill normally ships its own non-interactive auth flow**, and it is designed to be

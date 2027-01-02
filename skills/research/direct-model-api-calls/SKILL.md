@@ -22,10 +22,10 @@ provider first — direct calls are the fallback, not the default.
 
 ## Auth
 
-Token lives at `/opt/data/profiles/gentech/shared/nous_auth.json`:
+Token lives at `~/.hermes/profiles/gentech/shared/nous_auth.json`:
 ```python
 import json
-d = json.load(open('/opt/data/profiles/gentech/shared/nous_auth.json'))
+d = json.load(open('~/.hermes/profiles/gentech/shared/nous_auth.json'))
 TOKEN = d['access_token']
 ```
 - Check `d['expires_at']` (ISO string, UTC) against now BEFORE calling — hourly expiry is normal.

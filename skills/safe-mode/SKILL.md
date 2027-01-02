@@ -12,11 +12,11 @@ metadata:
 
 # Safe mode — state the parameters, then stop
 
-Jordan, 2026-11-22, after five US banks moved AI-agent losses onto customers: **"Safe mode."**
+<the user>, 2026-11-22, after five US banks moved AI-agent losses onto customers: **"Safe mode."**
 
 ## When to Use
 
-**Jordan's scope, 2026-11-22: *"It's mainly for interaction with funds and on ramps, we know the risk with
+**<the user>'s scope, 2026-11-22: *"It's mainly for interaction with funds and on ramps, we know the risk with
 crypto."***
 
 **IN SCOPE — the gate fires on the boundary where a third party holds or moves the money:**

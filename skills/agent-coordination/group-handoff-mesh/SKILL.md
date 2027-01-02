@@ -46,7 +46,7 @@ who sent it to whom.
   ```
 
 ## The overnight scanner
-`/opt/data/profiles/gentech/scripts/handoff-ack-check.py` reads EVERY
+`~/.hermes/profiles/gentech/scripts/handoff-ack-check.py` reads EVERY
 `<from>-to-<to>/` folder (not just `-to-gentech/`) plus every
 `<group>-completions.md`, extracts shipped `#<id>` tokens + notes, and emits
 JSON for the Nightly Build Session + Morning Digest. It also auto-creates

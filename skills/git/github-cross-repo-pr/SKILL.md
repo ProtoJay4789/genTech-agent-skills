@@ -125,6 +125,12 @@ GET /repos/<ORG>/<REPO>/pulls/<n>
 A PR opened against the wrong base, or silently non-draft, looks identical in the URL you constructed. Report
 the numbers from the GET, not from the POST.
 
+## Rule 7 — acting across OUR OWN accounts: see `references/dual-account-github-ops.md`
+
+For cross-account moves (transfers, collaborator adds, deletions) and any repo whose owner name is not
+obviously the token's account: identity check, both-direction permission probe, content-level merge
+verification, temp-file JSON, and full-thread reads before "unanswered" claims.
+
 ### Step 8: Some repos reject unsigned commits — and auto-close on a timer
 
 **A PR that opens successfully can still be unmergeable, and the bot that says so does it in a comment that

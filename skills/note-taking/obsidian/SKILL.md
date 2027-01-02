@@ -292,8 +292,8 @@ note, so they belong here too.
 ### Run the mechanical check before the note lands
 
 ```bash
-python3 /opt/data/scripts/brain-proof.py <file.md>      # one note
-python3 /opt/data/scripts/brain-proof.py --recent 3     # everything touched in 3 days
+python3 <agent-home>/scripts/brain-proof.py <file.md>      # one note
+python3 <agent-home>/scripts/brain-proof.py --recent 3     # everything touched in 3 days
 ```
 
 Catches what a hurried writer misses: broken tables, real-word typos, doubled words, a missing `# Title`,
@@ -384,6 +384,14 @@ claims a live lane the fleet does not run is a lie that the next audit inherits.
 Test to apply before filing a lane as done: **can I name the first three things that will be written
 here, and by whom?** If not, it is a folder, not a lane.
 
+### Splitting a monolithic list file into per-item notes
+
+When a single file holding many entries as blocks (idea list, backlog, registry) needs to become one
+note per item, follow `references/split-monolith-list.md`: dry-run default, rehearse into a temp dir via
+`--out` before applying, attribution by LEAD name with `unknown` printed rather than guessed, monolith
+kept with a pointer. Attribution is the pitfall that bites — a seat loop run after the source-name check
+overwrites correct attribution with whoever the text mentions.
+
 ### Repairing a folder that already went wrong
 
 Use `references/vault-consolidation.md` for the full procedure: audit → triage → back up outside the vault
@@ -393,7 +401,7 @@ newest content is not always in the canonical folder** — readers resolve a pat
 the stale copy. It also carries the rule for **renaming** a live folder: measure the contents and the
 anchored reference count first, separate "the lane moved" from "the contents are theirs", and assign
 custody by asking the claimant seats rather than reading it off the new name. Check the folder drift with
-`python3 /opt/data/scripts/audit-folders.py`.
+`python3 <agent-home>/scripts/audit-folders.py`.
 
 ## Wikilinks
 

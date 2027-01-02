@@ -31,10 +31,10 @@ Hermes cron jobs deliver through the Telegram gateway — **all groups the user 
 |--------|-------------|
 | `origin` | Default — delivers to the chat where the job was created. Safe choice for single-user. |
 | `local` | Internal maintenance only (vault sync, health checks). No Telegram delivery. |
-| `telegram:<telegram-group-id>` | HQ — coordination, decisions, status reports |
-| `telegram:<telegram-group-id>` | Social Media — games, deals, social content, <family-member> |
-| `telegram:<telegram-group-id>` | **Treasury** — finance, DeFi, portfolio, yield, market signals (renamed from "Strategies" Sep 7, 2026; chat ID unchanged) |
-| `telegram:<telegram-group-id>` | Labs — code, SDKs, technical output |
+| `telegram:<your-hq-group-id>` | HQ — coordination, decisions, status reports |
+| `telegram:<your-social-group-id>` | Social Media — games, deals, social content, <family-member> |
+| `telegram:<your-strategies-group-id>` | **Treasury** — finance, DeFi, portfolio, yield, market signals (renamed from "Strategies" Sep 7, 2026; chat ID unchanged) |
+| `telegram:<your-edu-group-id>` | Labs — code, SDKs, technical output |
 
 **All groups are reachable.** If output isn't appearing, check `last_status` first — the job may have errored before delivery.
 
@@ -86,7 +86,7 @@ ls -la /root/repos/hermes-brain/scripts/          # backup location
 
 **Common stale path patterns:**
 - `.sh` wrapper that was replaced by a Python script (prompt never updated)
-- Path references `/opt/data/profiles/gentech/scripts/` but script moved to a project directory
+- Path references `~/.hermes/profiles/gentech/scripts/` but script moved to a project directory
 - Script was renamed or deleted but prompt still references old name
 - Path was typed manually and contains a typo
 
@@ -123,7 +123,7 @@ Jobs should be self-explanatory in the group feed. Prefix with user name:
 
 **Update delivery target:**
 ```bash
-cronjob action=update job_id=<id> deliver=telegram:<telegram-group-id>
+cronjob action=update job_id=<id> deliver=telegram:<your-social-group-id>
 ```
 
 **Stagger by changing schedule:**
@@ -142,10 +142,10 @@ cronjob action=update job_id=<id> name="[<the user>] GenTech Shop — Weekly Sal
 | Job Type | Recommended | Why |
 |----------|-------------|-----|
 | Single-user content (deals, intel) | Per-topic group or `origin` | Lands where user will see it |
-| Team-wide updates (Daily Digest) | HQ (`<telegram-group-id>`) | Everyone sees it |
+| Team-wide updates (Daily Digest) | HQ (`<your-hq-group-id>`) | Everyone sees it |
 | Internal maintenance — **producer** (backup, drill, sync, metrics, staleness) | `local` | The artifact IS the product; there is nothing to say |
 | Internal maintenance — **reporter** (anything that can only speak on FAILURE) | **a real room, never `local`** | `local` means saved, not known — see the section below |
-| <family-member>-specific content | Social Media (`<telegram-group-id>`) | Kept separate from <the user>'s ops |
+| <family-member>-specific content | Social Media (`<your-social-group-id>`) | Kept separate from <the user>'s ops |
 
 ## `deliver: local` is SAVED, not KNOWN — a failure-only job must never have it
 
@@ -162,7 +162,7 @@ drill, maintenance, staleness, metrics) — `local` is correct there. A **report
   ```bash
   python3 - <<'PY'
   import json, glob
-  for p in sorted(glob.glob('/opt/data/profiles/*/cron/jobs.json')):
+  for p in sorted(glob.glob('~/.hermes/profiles/*/cron/jobs.json')):
       d = json.load(open(p)); jobs = d if isinstance(d, list) else (d.get('jobs') or list(d.values()))
       for j in jobs:
           if isinstance(j, dict) and j.get('enabled', True) and 'local' in str(j.get('deliver', '')).lower():
@@ -349,7 +349,7 @@ as unanswered, and a `+N` jump in that count reads to the user as N new unanswer
 schedules, runs, exits 0, and writes its output — then the scheduler cannot resolve a destination:
 
 ```
-WARNING cron.scheduler: no delivery target resolved for deliver=<telegram-group-id>
+WARNING cron.scheduler: no delivery target resolved for deliver=<your-strategies-group-id>
 executions.db → status=completed · delivery_outcome=failed
 ```
 
@@ -370,7 +370,7 @@ bare ids in one pass: any enabled job whose `deliver` is neither `origin`, `loca
 
 `HERMES_PROFILE` is read at config load but does **not** switch the cron resolver — `hermes cron list` keeps
 reporting the active profile and `cron edit <id>` answers `Job not found` for a job that plainly exists.
-Set **`HERMES_HOME=/opt/data/profiles/<seat>`** instead; the banner then names that profile and edits resolve.
+Set **`HERMES_HOME=~/.hermes/profiles/<seat>`** instead; the banner then names that profile and edits resolve.
 
 ## Editing a schedule does not recompute `next_run_at`
 

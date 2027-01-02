@@ -277,7 +277,7 @@ wallet the user already holds, on a page you have shown is read-only until one b
   key. Keep the credential where the browser is.
 - **The command you hand over must resolve on HIS surface, not yours.** The fleet runs containerised while
 the user is root on the host, so a path that is correct in the agent's shell can be absent in his:
-`sh: cannot open /opt/data/profiles/<seat>/scripts/x.sh: No such file` **on a host where that file plainly
+`sh: cannot open ~/.hermes/profiles/<seat>/scripts/x.sh: No such file` **on a host where that file plainly
 exists in your container** is the signature of a namespace mismatch, not a missing file. **Two fixes, in
 order of preference:** (1) **wrap it — `docker exec <container> <cmd>` needs no host path at all**, so verify
 the container name (`docker ps`) and hand that; (2) **translate the path before handing it over** (see below).
@@ -287,13 +287,13 @@ Never let the user conclude a file is gone because a path from the wrong namespa
   `grep ' /opt/data ' /proc/mountinfo` is **not reliable** for this: it reports the *device* (`/dev/sda1 … ext4`)
   rather than the host directory, so it names nothing you can hand a user. Measured: two handoffs failed in a
   row — one on a path recalled from old notes (`/root/vaults/<project>/…`, gone since a rebuild) and one on the
-  container's own `/opt/data/…` — while the file was present and correct the whole time. **The user pastes,
+  container's own `<agent-home>/…` — while the file was present and correct the whole time. **The user pastes,
 the command 404s, and the natural reading is "the work doesn't exist."**
 
   **The reliable technique — let the mark travel, then let the host find it:**
   ```bash
   # 1. AGENT side: drop a uniquely-named file where the handoff needs to land
-  echo "locate-$(hostname)" > /opt/data/HOSTPATH-MARKER-$(hostname).txt
+  echo "locate-$(hostname)" > <agent-home>/HOSTPATH-MARKER-$(hostname).txt
 
   # 2. USER side: one line, its output IS the answer
   sudo find / -name 'HOSTPATH-MARKER-<container-id>.txt' 2>/dev/null

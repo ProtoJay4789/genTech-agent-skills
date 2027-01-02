@@ -6,11 +6,37 @@ trigger: "When creating or updating any cron job that reads data files, API resp
 related_skills:
   - ../stateful-alert-monitoring/SKILL.md  # uses preflight for alert gating
   - ../dca-rebalance-handler/SKILL.md  # needs fresh price data
-version: 1.3.0
+version: 1.6.0
 author: Gentech
 ---
 
 # Cron Truth Layer — Universal Data Verification
+
+## Probe and counter false-negatives
+
+- **Name probe artifacts WITHOUT a leading dot.** Sync and scan tools skip dotfiles by convention, so a
+  `.probe` file that never arrives proves nothing about the pipeline — the tool ignored it on purpose, and
+  the false negative reads exactly like a broken sync. Probe with a visible filename and clean it up in
+  the same run.
+- **Verify a counter's INPUT POPULATION before trusting its verdict.** An idle/quiet verdict derived from
+  an empty `items` list counts a run that moved real files as silence — the parser returned nothing and the
+  counter read that as "nothing happened". Compare the counter's raw inputs against an independent signal
+  (the mover's own log lines, the destination's mtime) before declaring a system idle. An empty input list
+  is a parse failure wearing an idle verdict.
+- **Check for a SECOND INSTANCE of the same job before diagnosing the job's logic.** Two syncs racing the
+  same destination defeat each other's locks and produce symptoms (partial moves, stale counters) that
+  look like bugs in one instance.
+- **Identify a report by a CONTENT marker only the real report carries — never by "newest file in the
+  folder".** Any shared report folder can gain a co-tenant writer (a small router/notice file lands beside
+  the real report); the newest-file rule then reads that every run, so the check prints UNKNOWN forever
+  while the actual report sits one file over. Match on a marker blind to filename and extension.
+- **Do not collapse whitespace before a malformed-text regex.** Two identical adjacent words in a TABLE
+  are two cells (columns), not a typo — collapsing spacing erased the only evidence of which it was.
+  Run prose-defect checks on an uncollapsed copy and skip duplicate words separated by 2+ spaces.
+- **Count by the unit that CARRIES the ID, not the unit you assumed.** A record may be a `##` heading with
+  the ID in a trailing comment while the `- ` bullets under it are only sub-notes; splitting on bullets
+  counted sub-notes as records and reported an absurd "unidentified" figure for weeks. Before counting
+  stamps, locate where the stamp lives in the file's grammar and make the block grammar follow it.
 
 ## Core Principle
 
@@ -51,21 +77,55 @@ and print the matched word so the reason is auditable. The same rule applies to 
 **And run the conformance check itself as a job**, silent when tier A has zero gaps, speaking only on a gap —
 never on a clean night. A checker that reports the same clean banner daily trains its reader to skip it.
 
+### A finding must be CLOSEABLE — an unclosable count trains the reader as hard as a clean banner
+
+The mirror of "silent when clean": **every state a monitor can report needs a recorded exit**, or its
+number becomes wallpaper. Two measured shapes: a proof checker reported "N rows carry no handle" forever
+because "checked — no public handle can exist" and "nobody has looked yet" were folded into one number
+(the first is a COMPLETED audit, the second is the only actionable state); and a handoff SLA treated
+`## Receipt` as an acknowledgement but never as a close, so answered-and-closed notes counted open
+forever. **Give every reported state an exit** — at minimum: clean · CLOSED with evidence · RECORDED
+unverifiable (checked; state WHY no handle can exist) · MISSING (nobody has looked — act on these).
+
+**Closing must read STRUCTURED state, never a keyword guess.** Before inventing a heuristic ("does the
+file mention REVISED / CORRECTED / a date?"), grep the corpus for the convention that already exists —
+measured, 39 notes already carried structured `## Receipt` blocks the heuristic never looked at. Keyword
+heuristics fail OPEN in two measured ways: any date anywhere in a body counts as acknowledgement (the
+record mentioned the current date for an unrelated reason, so every correction was auto-excused), and
+one unrelated "CORRECTED" anywhere in a file excuses all future corrections to it forever.
+
+**Prove the monitor in BOTH directions before trusting it.** Plant the defect and assert it FIRES; record
+the close and assert it goes SILENT. Every silence in the planted-defect test was a real bug (an early
+`break` that skipped the remaining candidates, a marker outside the search window, the fail-open date
+rule above) — none of which a clean-run test can reveal. A monitor tested only on clean data has never
+been shown to work; one tested only on defects has never been shown to go quiet.
+
+**Confirm the checker's VANTAGE before citing its clean.** A drift checker reported zero drift while
+several seats' file hashes differed — it compared different directories than the ones measured. Verify
+the paths the checker reads against the paths you measured before quoting its clean report as evidence.
+
+### Verifying the verifier — aggregators, and faults classified vendor-side
+
+**An aggregator must verify its producers still exist and are producing BEFORE it rules on their
+output, and a fault must be proven vendor-side (second route on the same host) before the wrapper's
+exit code records it.** Full rules — measured failure shapes, the supersession ordering, and the
+exit-code treatment of a classified vendor outage — live in `references/aggregator-and-vendor-faults.md`.
+
 ## How It Works
 
-### The Preflight Script (`/opt/data/profiles/gentech-treasury/tools/preflight.py`)
+### The Preflight Script (`~/.hermes/profiles/gentech-treasury/tools/preflight.py`)
 
 Every cron job should call this before doing real work:
 
 ```python
 import subprocess
-subprocess.run(["python3", "/opt/data/profiles/gentech-treasury/tools/preflight.py"], 
+subprocess.run(["python3", "~/.hermes/profiles/gentech-treasury/tools/preflight.py"], 
                capture_output=True, timeout=15)
 ```
 
 Or for job-specific filtering:
 ```python
-subprocess.run(["python3", "/opt/data/profiles/gentech-treasury/tools/preflight.py", "--job", "data-freshness"], 
+subprocess.run(["python3", "~/.hermes/profiles/gentech-treasury/tools/preflight.py", "--job", "data-freshness"], 
                capture_output=True, timeout=15)
 ```
 
@@ -91,7 +151,7 @@ subprocess.run(["python3", "/opt/data/profiles/gentech-treasury/tools/preflight.
 
 **What it does:** every watcher run cross-checks OPEN handoff claims against the vault brain and reports drift as a stateful `🔍 TRUTH CHECK` block. Two validator classes:
 
-1. **Memory-posture claims** — a `*memory-posture*` handoff naming a lane is re-measured against that lane's actual profile MEMORY.md (lane→profile map: labs→gizmo, treasury→gentech-treasury, pixel→pixel, gentech/hq→gentech). Below 85% = "claim stale, safe to resolve."
+1. **Memory-posture claims** — a `*memory-posture*` handoff naming a lane is re-measured against that lane's actual profile MEMORY.md (lane→profile map: labs→gizmo, treasury→Treasury, pixel→pixel, gentech/hq→gentech). Below 85% = "claim stale, safe to resolve."
 2. **Queue-reference claims** — `#N` refs in handoff text are checked against `scripts/build_queue.json`:
    - *Stale claim* (any age): handoff says waiting/blocked/needs-<the user> on #N while brain shows shipped/done/cancelled/dropped. This direction is HIGH-VALUE and low-FP — it caught DataHub #30 + Keeperhub #1 listed open in the Aug 26 nightly-build report after both had shipped.
    - *Hallucination claim* (≤2-day-old files, ≤2 refs per line only): handoff claims #N shipped/completed while brain says pending.
@@ -167,10 +227,10 @@ When multiple sources disagree, use this order:
 
 ## Adding Custom Validators
 
-Create a Python file in `/opt/data/profiles/gentech/scripts/validators/`:
+Create a Python file in `~/.hermes/profiles/gentech/scripts/validators/`:
 
 ```python
-# /opt/data/profiles/gentech/scripts/validators/my_check_validator.py   <!-- ⚠️ EXAMPLE (verified 2026-11-17): this tool is not present on this host. Do not assume it runs. See build-queue #108. -->
+# ~/.hermes/profiles/gentech/scripts/validators/my_check_validator.py   <!-- ⚠️ EXAMPLE (verified 2026-11-17): this tool is not present on this host. Do not assume it runs. See build-queue #108. -->
 def validate():
     """Return issue string if problem found, empty string if OK."""
     # Your check logic here
@@ -197,6 +257,26 @@ The preflight now auto-fixes safe issues (see `auto-fix-preflight` skill):
 ## Common Anti-Patterns in Cron Scripts
 
 These bugs recur across script fleets. Check for them in every audit.
+
+### Anti-Pattern 0a: A masking rule that reaches across lines eats the evidence
+
+**Bug:** A regex that strips inline code (e.g. `` `[^`]*` ``) also matches NEWLINES, so one stray backtick in a
+cited source swallows everything up to the next backtick. A 20k-char ledger collapses to 5k, and a number that
+sits verbatim in the cited file vanishes from the evidence — the gate then reddens a job for a number the file
+actually contains. A masking rule that reaches across lines is a **data-loss bug wearing a cleanup costume**.
+
+**Fix:** Mask single-line spans only (`[^\n`]*`), and keep a self-test control that plants a stray backtick in a
+source and requires a number on a LATER line to still trace.
+
+### Anti-Pattern 0b: The gate keeps no receipt of its own
+
+**Bug:** A validator's report exists only on the path that prints it (stdout), and a cron's stdout may be
+trimmed to a preview — so the evidence a job WAS gated cannot be read back from the gate, and every "verified"
+claim needs a hand-run second pass. The receipt lives outside the thing it receipts.
+
+**Fix:** The wrapper that runs the gate appends one machine-readable line per invocation (slug, exit code,
+sources, output path, passed/failed lists) to a run log, AND echoes the full report to stderr so it rides the
+cron log. Same rule as any durable write: the receipt has to outlive the thing that printed it.
 
 ### Anti-Pattern 1: `[SILENT]` Leak to User
 
@@ -233,7 +313,7 @@ POOL = {
 }
 
 # ✅ CORRECT — reads live config, falls back to defaults
-CONFIG_FILE = "/opt/data/profiles/gentech/state/lfj-aae-config.json"
+CONFIG_FILE = "~/.hermes/profiles/gentech/state/lfj-aae-config.json"
 
 def load_pool_config():
     defaults = {"range_low": 6.04, "range_high": 6.196, "shape": "curve", ...}
@@ -263,7 +343,7 @@ Two common patterns that fail:
 
 | Pattern | Resolves To (bogus) | Actual Path |
 |---------|---------------------|-------------|
-| `expanduser("~/.hermes/scripts/config.json")` | `${PROFILE_DIR}/home/.hermes/scripts/config.json` | `/opt/data/profiles/gentech/scripts/config.json` |   <!-- ⚠️ NOT PRESENT (checked 2026-11-17): this file does not exist on this seat. Do not assume it; verify before relying on it. -->
+| `expanduser("~/.hermes/scripts/config.json")` | `${PROFILE_DIR}/home/.hermes/scripts/config.json` | `~/.hermes/profiles/gentech/scripts/config.json` |   <!-- ⚠️ NOT PRESENT (checked 2026-11-17): this file does not exist on this seat. Do not assume it; verify before relying on it. -->
 | `expanduser("~/.hermes/profiles/gentech/secrets/token")` | `${PROFILE_DIR}/home/.hermes/profiles/gentech/secrets/token` | `${PROFILE_DIR}/secrets/token` |
 
 The second pattern is especially insidious — the path already contains `.hermes/profiles/gentech/` which makes the expanded path doubly nested and the error message harder to correlate with the source.
@@ -276,7 +356,7 @@ CONFIG = os.path.expanduser("~/.hermes/scripts/config.json")
 TOKEN = os.path.expanduser("~/.hermes/profiles/gentech/secrets/github-token")  # doubly nested!
 
 # ✅ CORRECT — absolute path works regardless of HOME
-CONFIG = "/opt/data/profiles/gentech/scripts/config.json"
+CONFIG = "~/.hermes/profiles/gentech/scripts/config.json"
 TOKEN = "${PROFILE_DIR}/secrets/github-token"
 ```
 
@@ -1357,6 +1437,31 @@ artifact (the cached file, the sent message, the public URL), not the job status
 message id, a served URL, a written file the recipient actually reads. Status codes and exit codes are
 statements about the sender.
 
+**An instrument for this, and the rules it had to obey (built 2026-12-23 on the HQ seat).** Hermes already
+captures the real `message_id` from Telegram's sendMessage response and logs it at the moment of send
+(`cron.scheduler: Job '<id>': delivered to <platform>:<chat> … message_id=<n>`, log clock UTC — verify against
+`executions.claimed_at` before trusting it). `/opt/hermes` is root-owned, so on a seat that is not root the
+send call cannot be patched; reading the engine's own confirmation is the honest capture point, and it must be
+said out loud rather than implied. What the reader then owes:
+
+- **Name the RUN, not just the job.** Store `delivery_run_at` beside the receipt and key per-run records by
+  execution id; a job-level mirror without the run it belongs to lets a newer run wear an older receipt.
+- **`delivered` is reserved for a confirmed id.** A send line that carries no id (the standalone lane) is
+  `delivered_no_id` — a send happened, nobody proved a reader got it. Never borrow a neighbouring id.
+- **Reject a malformed confirmation instead of nulling it.** A `via live adapter` line whose id does not parse
+  must fail closed, or a lost id looks exactly like a lane that never had one.
+- **Give every state an exit**, or the count becomes wallpaper: `delivered` · `delivered_no_id` · `failed`
+  (the engine's ledger says the send errored) · `suppressed` (silence by design) · `silent` (the engine's own
+  `last_run_silent`) · `no_receipt` · `unrecorded` (ran; its run row was pruned and nothing ties a send to it)
+  · `historical` (pre-dates the feature).
+- **Never rewrite `last_status`.** A run can be `ok` and `delivery_error: …` at once; merging them destroys the
+  distinction the receipt exists to make.
+- **Prove the failure direction with a fixture.** No live fleet contains a delivery failure on demand, so a
+  monitor tested only on real traffic has never been shown to fire. Plant `last_status: ok` + a send error and
+  assert the error is recorded with a null id.
+- **Refresh on read.** Any status surface that prints receipts should sync first, then say so when the refresh
+  itself failed — a stale mirror reported as clean is the same defect one layer up.
+
 ### Anti-Pattern 23: The Consumer Reads a Copy While the Writer Writes Elsewhere
 
 **Bug pattern:** A file is moved, copied, or relocated to save space/quota. Readers are repointed to the new
@@ -1542,138 +1647,36 @@ The convention, enforced at the source rather than in the display:
 - **Do not patch a scheduler's status vocabulary to solve this.** Expressing `warn` is an engine change; making
   the script say `UNKNOWN` in its own output is a change the script owns.
 
-## Health Tracking + Workflow Enforcement Layer (NEW — Jul 2026)
+## Health Tracking + Workflow Enforcement Layer
 
-**Problem:** <the user> caught that cron jobs were running without verification, and workflow gaps existed (no "develop → verify → troubleshoot" enforcement, no health tracking).
+> Tool docs for `cron-health.py` and `cron-wrapper.py` — health states, schedule registry, wrapper wiring and
+> args — live in `references/health-tracking-layer.md`. Load it when wiring health tracking or the wrapper into
+> cron jobs.
 
-**Solution:** Two new scripts enforce workflows and track health.
+- **Wrapper or health-tracking infrastructure that no job uses is a workflow gap, not an achievement.** When
+  creating wrapper or verification infrastructure, immediately update the existing jobs in batches (5–10 at a
+  time) to call it, test each batch, and verify health data actually appears in the tracker — infrastructure
+  without integration has audited as 0/N deployed.
 
-### Cron Health Tracker (`cron-health.py`)
+### Anti-Pattern 26: The activity counter counts LINES, not EVENTS
 
-**Location:** `${PROFILE_DIR}/scripts/cron-health.py`
+A transport's change log prints **two lines per moved item** — `Uploading file X` then `Upload complete X`.
+A classifier that counts matched LINES records two events per move, so every downstream threshold is wrong,
+and the distortion hides completely under a success banner.
 
-**What it does:**
-- Tracks last run time for each cron job
-- Checks if jobs are overdue vs schedule
-- Records exit codes from each run
-- Generates health reports with alerts
-- Detects drift-vulnerable jobs (model: null, provider: zai)
-
-**Usage:**
-```bash
-# Check all jobs and generate report
-python3 ${PROFILE_DIR}/scripts/cron-health.py --report
-
-# Check specific job
-python3 ${PROFILE_DIR}/scripts/cron-health.py --job <job_id>
-
-# Manual health check (runs from a cron job)
-python3 ${PROFILE_DIR}/scripts/cron-health.py
-```
-
-**Health states:**
-- ✅ `healthy` — Running on schedule, exit code 0
-- 🔴 `overdue` — Haven't run in schedule + threshold time
-- ❌ `failed` — Last run had non-zero exit code
-- ⚠️ `never_run` — No health data recorded yet
-- ❓ `unknown` — Job not in schedule registry
-
-**Schedule registry:** Track expected run intervals in `JOB_SCHEDULES` dict:
-```python
-JOB_SCHEDULES = {
-    "defi-lp-consolidated": 4,      # Every 4 hours
-    "daily-sync": 24,               # Daily
-    "morning-briefing": 24,         # Daily
-    "opportunity-scanner": 6,       # Every 6 hours
-    "agent-health-audit": 24,       # Daily
-}
-```
-
-**Health data storage:** `${PROFILE_DIR}/cron/state/health-tracking.json`
-
-### Cron Wrapper (`cron-wrapper.py`)
-
-**Location:** `${PROFILE_DIR}/scripts/cron-wrapper.py`
-
-**What it does:**
-- **Enforces preflight before execution** — verifies data freshness
-- **Runs the actual job with timeout** — 10 minute limit
-- **Records health after completion** — calls cron-health.py with exit code
-- **Alerts on failure** — flags issues immediately
-
-**Usage (update cron jobs to use wrapper):**
-```python
-# Before:
-cronjob(action='create',
-        name='DeFi LP Monitor',
-        script='${PROFILE_DIR}/scripts/defi-lp-consolidated.py',
-        schedule='0 */6 * * *')
-
-# After:
-cronjob(action='create',
-        name='DeFi LP Monitor',
-        script='${PROFILE_DIR}/scripts/cron-wrapper.py',
-        args='--job defi-lp-consolidated --script ${PROFILE_DIR}/scripts/defi-lp-consolidated.py',
-        schedule='0 */6 * * *')
-```
-
-**Workflow enforced by wrapper:**
-```
-1. 🚀 Start job → log timestamp
-2. 🔍 Run preflight → check data freshness, API health
-3. ▶️ Execute job → with 10-minute timeout
-4. 📊 Record health → cron-health.py --record <job_id> <exit_code>
-5. ✅ Report status → success or failure
-```
-
-**Wrapper arguments:**
-- `--job <job_id>` — Job ID for health tracking
-- `--script <path>` — Script to run
-- `--command "<cmd>"` — Shell command to run (alternative to script)
-- `--skip-preflight` — Bypass preflight (rare, for emergencies)
-
-**Audit results (Jul 4, 2026):**
-- 39 jobs total
-- Model routing: 90% compliant (good)
-- Drift-vulnerable jobs: 2 found and fixed
-- **Wrapper integration: 0/39 jobs** — **WORKFLOW GAP**
-- **Health tracking: 0/39 jobs** — **WORKFLOW GAP**
-
-**Next actions:**
-1. Update top 5 high-value jobs to use wrapper
-2. Create daily health check cron job
-3. Verify workflow compliance via manual test runs
-
-### Anti-Pattern 8: Wrapper Exists But Never Deployed
-
-**Bug:** Agent created `cron-health.py` + `cron-wrapper.py` but zero cron jobs were updated to use them. The infrastructure exists but isn't integrated.
-
-**Fix:** When creating wrapper/verification infrastructure, immediately update existing jobs to use it.
-
-**Pattern:**
-1. Create wrapper/health tracking scripts
-2. Update existing jobs in batches (5-10 at a time)
-3. Test each batch manually
-4. Deploy to production
-5. Verify health data appears in tracking
-
-**Where to look:** After creating wrapper/health scripts, check if any jobs reference them. Search cron job list for wrapper path.
-
-**Detection pattern:**
-```bash
-# List all jobs
-cronjob(action='list')
-
-# Check how many use wrapper
-wrapper_jobs = [j for j in jobs if 'cron-wrapper.py' in str(j.get('script', ''))]
-print(f"Jobs using wrapper: {len(wrapper_jobs)}/{len(jobs)}")
-```
-
-**Real-world example (Jul 4, 2026):**
-- Created cron-health.py + cron-wrapper.py
-- Audit revealed 0/39 jobs using wrapper
-- User asked: "we have to find a way to check to see if the cron jobs run after they're initiated"
-- Fix needed: Update jobs to use wrapper + health tracking
+- **Dedupe by OBJECT NAME before classifying** — one event per unique item, never per matching line.
+  Sanity-check the count against a hand-read of the log before trusting any threshold built on it.
+- **A quiet/suppressed-output mode feeds the classifier FEWER lines by design.** If the change list is only
+  printed when verbose, "no entries parsed" in quiet mode is an artifact of the mode, not evidence of
+  inactivity — it must never be classified as idle. Read the data source directly, not the printed subset,
+  or the suppressed mode silently disables the check.
+- **A "no activity" streak must reset on any PROVEN move**, and the streak state must carry `last_moved_at`.
+- **A no-activity warning is only actionable if it names the evidence boundary**: the timestamp of the last
+  proven move, plus a copy-paste probe command the reader can run in ten seconds to split "genuinely idle"
+  from "sync alive but counter blind". A bare "nothing for N runs" is a shrug, not a finding.
+- **Verify the fix through the job's EXACT chain — wrappers and gates included — not the bare script.** A
+  quiet-hours gate that swallows stdout on a quiet success makes the bare script's output and the delivered
+  message different artifacts; a fix proven only on the bare script has not been proven delivered.
 
 ## For Agent Kit Users
 
@@ -1686,20 +1689,4 @@ This pattern is part of the Agent Kit trust layer. When deploying agents that ma
 5. **Track health** — use cron-health.py for all jobs
 6. **Enforce workflows** — use cron-wrapper.py for all jobs
 
-The preflight script is the reference implementation. Copy it or adapt it for your own agent infrastructure.
-
-**Verify the OUTPUT, not just the inputs — `scripts/cron-preflight.py` + `scripts/cron-verify.sh`:**
-
-```bash
-# run a job, refuse to deliver what it cannot trace (sources are path@freshness-budget)
-cron-verify.sh morning-brief \
-  --sources "<vault>/00-HQ/build-queue/build_queue.json@168,<profile>/state/sync.json@3" \
-  -- /usr/bin/env python3 <profile>/scripts/morning-brief.py
-```
-
-Six checks — SHAPE · PROVENANCE · FRESHNESS · IDENTITY · NO-FIXTURE · SELF-TEST — each one a failure this
-pattern has actually shipped. Provenance masks dates, clock times, hashes, URLs and filenames before scanning
-for claims (**a checker that flags the date stamp is a checker people learn to skip**), exempts future dates
-on lines that talk about deadlines, and takes a per-source budget so a quiet ledger is not called stale.
-On failure the wrapper prints the preflight block **and** the quarantined output's path: a silent refusal is
-indistinguishable from a job that never ran. Full rationale: `references/output-gate.md`.
+**Verify the OUTPUT too, not just the inputs** — `references/output-gate.md`.

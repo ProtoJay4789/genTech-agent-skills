@@ -32,14 +32,14 @@ general agent — precision over exhaustiveness. It will miss things.
 The global npm prefix on this host is **not writable**, so `npm install -g` fails. Use the release binary:
 
 ```bash
-cd /opt/data/dl
+cd <agent-home>/dl
 curl -sL -o opencodereview-linux-amd64 \
   https://github.com/alibaba/open-code-review/releases/latest/download/opencodereview-linux-amd64
 curl -sL -o sha256sum.txt \
   https://github.com/alibaba/open-code-review/releases/latest/download/sha256sum.txt
 sha256sum opencodereview-linux-amd64   # compare against sha256sum.txt BEFORE installing
-install -m 755 opencodereview-linux-amd64 /opt/data/bin/ocr
-export PATH="/opt/data/bin:$PATH"
+install -m 755 opencodereview-linux-amd64 <agent-home>/bin/ocr
+export PATH="<agent-home>/bin:$PATH"
 ocr version
 ```
 
@@ -52,7 +52,7 @@ failure mode, and `install` runs whatever landed.
 This is not an auth failure and the key is fine — do not go hunting for a new key.
 
 ```bash
-K=$(grep -E "^OPENCODE_GO_API_KEY=" /opt/data/profiles/<seat>/.env | cut -d= -f2- | tr -d '"\n\r ')
+K=$(grep -E "^OPENCODE_GO_API_KEY=" ~/.hermes/profiles/<seat>/.env | cut -d= -f2- | tr -d '"\n\r ')
 ocr config set custom_providers.opencode-go.url https://opencode.ai/zen/go/v1
 ocr config set custom_providers.opencode-go.protocol openai
 ocr config set custom_providers.opencode-go.api_key "$K"

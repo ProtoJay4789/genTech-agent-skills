@@ -49,7 +49,7 @@ Gather this context (ask if not provided):
 **"Augment, Don't Replace" Philosophy (locked June 4, 2026):**
 - **Core message:** "I'm an orchestrator who uses AI to strengthen my weaknesses, not replace my strengths."
 - **Marketing angle:** Most AI tools sell "let AI do it for you." We sell "let AI help you do it yourself."
-- **Content proof:** Document Jordan's learning journey — AI helps him understand, he retains the skill, he ships the product.
+- **Content proof:** Document <the user>'s learning journey — AI helps him understand, he retains the skill, he ships the product.
 - **Why it works:** Authentic growth arc, not AI dependency. Skills that stick, not skills that atrophy.
 
 ### 4. Resources
@@ -122,7 +122,7 @@ Roasting is a high-engagement content category that works across audiences. It's
 | Optimus Prime | Aggressive roaster | Gravelly, authoritative, devastating |
 | Uncle Iroh | Wise roaster | Warm delivery, sharp words, unexpected |
 | Steve Harvey | Host/judge | "Let me tell you something—" energy |
-| Vanito | Self-deprecating | Energetic, competitive, takes Ls gracefully |
+| <family-member> | Self-deprecating | Energetic, competitive, takes Ls gracefully |
 
 **Pitfall:** Keep roasts playful, not personal. Roast ideas, technologies, and public figures — not private individuals or collaborators.
 
@@ -499,12 +499,12 @@ The Steve Harvey voice content is delivered as part of the **Daily Digest** cron
 1. Text briefing (yesterday's wins + today's plan) in Steve Harvey tone
 2. Voice message via `text_to_speech` tool (ElevenLabs) as a voice note
 
-This avoids redundant cron jobs and gives Jordan a single morning drop with both context and content.
+This avoids redundant cron jobs and gives <the user> a single morning drop with both context and content.
 
-**Pitfall:** Don't create a separate cron job for Steve Harvey stories. Jordan explicitly consolidated these into the Daily Digest to reduce job count and keep mornings simple.
+**Pitfall:** Don't create a separate cron job for Steve Harvey stories. <the user> explicitly consolidated these into the Daily Digest to reduce job count and keep mornings simple.
 
 **TTS Credit Management (May 29, 2026):**
-Jordan's ElevenLabs Creator plan is $22/mo. Steve Harvey TTS on the daily digest burned ~770 credits per run with no ROI. Jordan's decision: **cut TTS from internal-facing content** (daily digest). Save credits for:
+<the user>'s ElevenLabs Creator plan is $22/mo. Steve Harvey TTS on the daily digest burned ~770 credits per run with no ROI. <the user>'s decision: **cut TTS from internal-facing content** (daily digest). Save credits for:
 - Monetizable products (GenTech Hub voice companion)
 - Hackathon demo videos (submission quality)
 - Content that gets views (YouTube, social clips)
@@ -538,7 +538,7 @@ Two channels, one production machine. Content is generated from work already hap
 
 ### GenTech Entertainment (YouTube / Podcast)
 - **Podcast summaries** in Steve Harvey voice (the hook)
-- **Full episodes** with Jordan + co-host
+- **Full episodes** with <the user> + co-host
 - **Gaming content:** POE2, agent economy discussions
 - **Shorts hook → full podcast traffic**
 
@@ -550,7 +550,7 @@ Daily Short → Teaser for podcast
       → Loop repeats
 ```
 
-**Production cost:** Near zero. ElevenLabs voice + AI scripts + screen recordings. Jordan's time is the only real cost.
+**Production cost:** Near zero. ElevenLabs voice + AI scripts + screen recordings. <the user>'s time is the only real cost.
 
 **Privacy boundary:** Public-facing brand content only. No personal collaborator details. Private groups = inner circle conversations.
 
@@ -624,9 +624,9 @@ When a large account replies to your post saying "this has serious potential, me
 
 ---
 
-## Lean Content Strategy (Jordan's Budget-First Approach)
+## Lean Content Strategy (<the user>'s Budget-First Approach)
 
-When Jordan asks about content creation on a budget, use this framework:
+When <the user> asks about content creation on a budget, use this framework:
 
 ### Cost Stack (Monthly)
 | Content Type | Tool | Cost |
@@ -643,7 +643,7 @@ When Jordan asks about content creation on a budget, use this framework:
 **Total: $0-22/mo** — time is the only real cost.
 
 ### Posting Cadence
-- **Jordan:** 2-3 posts/day (morning update + evening build-in-public + weekly thread)
+- **<the user>:** 2-3 posts/day (morning update + evening build-in-public + weekly thread)
 - **Gentech (@GentechLabs):** 2 posts/day (shipped work + insight/hot take)
 - **Engagement:** Reply to 5 people/day — builds followers faster than posting
 
@@ -654,7 +654,7 @@ When Jordan asks about content creation on a budget, use this framework:
 - 10% personal (POE2 wins, life updates)
 
 ### Starter Posts for Building in Public
-**Jordan:**
+**<the user>:**
 1. "Day 1 of building in public. Solo founder + AI agent ecosystem. Here's what we built this week 🧵"
 2. "Just submitted to [hackathon]. 30+ tests passing, live demo. Here's what it does..."
 3. "POE2 0.5 dropped. My Monk build survived. Here's what changed..."
@@ -667,9 +667,9 @@ When Jordan asks about content creation on a budget, use this framework:
 ### Rule: $0 Before $22
 Every text post, screenshot, and thread is free. Only spend on ElevenLabs for demo videos and subscriber-facing content. Internal content = plain text always.
 
-## Audience Split (Jordan's Rule — Jun 2026)
+## Audience Split (<the user>'s Rule — Jun 2026)
 
-Jordan has two distinct audiences. When creating content, ALWAYS ask which audience or default to splitting:
+<the user> has two distinct audiences. When creating content, ALWAYS ask which audience or default to splitting:
 
 | Platform | Audience | Tone | Format |
 |----------|----------|------|--------|
@@ -708,13 +708,13 @@ Jordan has two distinct audiences. When creating content, ALWAYS ask which audie
 
 When the user asks for song lyrics, rap verses, or music content:
 
-### Vanito's Preferences (Jun 2026)
+### <family-member>'s Preferences (Jun 2026)
 - **Format:** Lyrics ONLY. No commentary, no formatting notes, no "here's what I wrote." Just the raw lyrics.
 - **Chorus style:** Short, punchy, simple words. 4 lines max. Easy to understand on first listen.
 - **Rap style:** Hood/rap energy. Think trap beats. Bars should hit hard and be memorable.
 - **Character limit:** Telegram cuts off messages over ~2,800 characters. Keep full songs under this or split into parts.
-- **Iterative process:** Vanito will ask for rewrites — shorter, simpler, more hype, different style. Don't get frustrated. Just rewrite.
-- **Voice message garble:** Vanito sends voice messages that often garble in transcription. If the request doesn't make sense, ask him to rephrase or type it. Don't guess.
+- **Iterative process:** <family-member> will ask for rewrites — shorter, simpler, more hype, different style. Don't get frustrated. Just rewrite.
+- **Voice message garble:** <family-member> sends voice messages that often garble in transcription. If the request doesn't make sense, ask him to rephrase or type it. Don't guess.
 
 ### Song Structure Template
 ```
@@ -737,7 +737,7 @@ When the user asks for song lyrics, rap verses, or music content:
 | **Vintage/synthwave** | Retro references, neon/cars/80s imagery, melodic |
 
 ### Pitfall
-Don't add explanations, "what do you think?" or "want me to change anything?" after lyrics. Vanito will tell you if he wants changes. Just deliver the lyrics.
+Don't add explanations, "what do you think?" or "want me to change anything?" after lyrics. <family-member> will tell you if he wants changes. Just deliver the lyrics.
 
 ## Task-Specific Questions
 
@@ -753,9 +753,9 @@ Don't add explanations, "what do you think?" or "want me to change anything?" af
 
 ## Dual-Account Posting
 
-For Jordan's dual-account X/Twitter setup (@GentechLabs + @ProtoJay4789), see [references/dual-account-posting.md](references/dual-account-posting.md). Covers:
+For <the user>'s dual-account X/Twitter setup (@GentechLabs + @ProtoJay4789), see [references/dual-account-posting.md](references/dual-account-posting.md). Covers:
 - Account roles and voice differentiation
-- Posting schedule aligned with Jordan's breaks
+- Posting schedule aligned with <the user>'s breaks
 - xurl setup for agent posting
 - Week 1 AAE foundation content
 - X API costs and Premium recommendations

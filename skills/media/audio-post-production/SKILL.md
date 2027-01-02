@@ -56,7 +56,7 @@ clone as input.
 ### Check the account's real scope before promising a clone
 
 ```bash
-K=/opt/data/profiles/<seat>/secrets/elevenlabs_api_key
+K=~/.hermes/profiles/<seat>/secrets/elevenlabs_api_key
 curl -s -H "xi-api-key: $(cat $K)" https://api.elevenlabs.io/v1/user/subscription \
   | python3 -c "import sys,json;d=json.load(sys.stdin);print(d['tier'],d['character_count'],'/',d['character_limit'],'| voice_limit',d['voice_limit'])"
 ```
@@ -83,7 +83,7 @@ which one, if any, is theirs. Getting this wrong attributes one person's voice t
 
 ## Song generation — BlockRun music lane
 
-`minimax/music-2.5+`, ~$0.20 per track. Script `/opt/data/profiles/<seat>/scripts/blockrun-music.mjs`;
+`minimax/music-2.5+`, ~$0.20 per track. Script `~/.hermes/profiles/<seat>/scripts/blockrun-music.mjs`;
 run it backgrounded (renders take 60–120 s) and `ffprobe` the result rather than trusting the request.
 
 **It generates its own singer from a text prompt** — a track is "a singer in that style", never "you
@@ -94,7 +94,7 @@ Async/payment/`duration_seconds` traps, the exact endpoint shapes and the free r
 
 ## Auto-tune — real pitch correction, not a pitch-shift
 
-Script: `/opt/data/profiles/protojay/scripts/autotune.py`
+Script: `~/.hermes/profiles/protojay/scripts/autotune.py`
 
 ```bash
 ffmpeg -i in.ogg -ar 44100 -ac 1 tmp.wav          # voice notes arrive as ogg/opus — decode first
@@ -323,7 +323,7 @@ retry or scrape. Treat the request itself as part of the engineering.
   candidate — the filenames are opaque hashes:
 
   ```bash
-  cd /opt/data/profiles/<seat>/cache/audio
+  cd ~/.hermes/profiles/<seat>/cache/audio
   for f in *.ogg; do echo "$f $(stat -c %y "$f" | cut -d. -f1) $(ffprobe -v error \
     -show_entries format=duration -of csv=p=0 "$f")"; done | sort -k2
   ```
@@ -333,7 +333,7 @@ retry or scrape. Treat the request itself as part of the engineering.
 
   ```bash
   curl -s -X POST https://api.elevenlabs.io/v1/speech-to-text \
-    -H "xi-api-key: $(cat /opt/data/profiles/<seat>/secrets/elevenlabs_api_key)" \
+    -H "xi-api-key: $(cat ~/.hermes/profiles/<seat>/secrets/elevenlabs_api_key)" \
     -F "file=@audio_XXXX.ogg" -F "model_id=scribe_v1" | head -c 400
   ```
 
@@ -459,13 +459,13 @@ into it. Build the working venv:
 
 ```bash
 # A PERSISTENT path — NOT cache/scratch, which is pruned on idle and silently eats the venv.
-mkdir -p /opt/data/profiles/<seat>/venvs && cd /opt/data/profiles/<seat>/venvs
-/opt/data/bin/uv venv --python 3.11 audio
-/opt/data/bin/uv pip install --python audio/bin/python numpy soundfile librosa pyworld "setuptools==80.9.0"
+mkdir -p ~/.hermes/profiles/<seat>/venvs && cd ~/.hermes/profiles/<seat>/venvs
+<agent-home>/bin/uv venv --python 3.11 audio
+<agent-home>/bin/uv pip install --python audio/bin/python numpy soundfile librosa pyworld "setuptools==80.9.0"
 ```
 
 `pyworld` imports `pkg_resources`, which setuptools ≥81 removed — pin `setuptools==80.9.0` or the import
-dies with `ModuleNotFoundError: No module named 'pkg_resources'`. `uv` lives at `/opt/data/bin/uv` (not on PATH).
+dies with `ModuleNotFoundError: No module named 'pkg_resources'`. `uv` lives at `<agent-home>/bin/uv` (not on PATH).
 
 **A venv built in the scratch dir does not survive.** `TMPDIR`/`cache/scratch` is pruned after ~24 h idle, so
 a library installed there is gone by the next session and every script path into it breaks. Build audio venvs

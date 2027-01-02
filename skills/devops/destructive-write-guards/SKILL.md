@@ -275,7 +275,7 @@ All three mean: re-read the artifact, do not trust the summary.
 ### A PATH SUBSTRING TEST SKIPS MORE THAN YOU MEANT — and a guard that never runs is silent
 
 `if '/.obsidian' in dp: continue` was written to skip a sync metadata directory. **It matched
-`/opt/data/.obsidian-vault` — the vault itself** — so the walk found **0 files** and the tool reported
+`<agent-home>/.obsidian-vault` — the vault itself** — so the walk found **0 files** and the tool reported
 **"0 examined, nothing to do"** on a corpus of 26.
 
 **This is the dangerous shape:** the wrong answer and the right answer look the same. A guard that

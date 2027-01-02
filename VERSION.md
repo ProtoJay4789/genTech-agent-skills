@@ -1,5 +1,26 @@
 # Version
 
+**335 skills · updated 2027-01-02**
+
+```bash
+git log -1 --format='%h %ci'
+```
+
+## What changed in this release (2027-01-02)
+
+- **115 skill(s) refreshed from the live fleet** — the published copy was behind the source.
+  Written SANITISED (house identifiers → placeholders), so every file passes the identifier
+  preflight before it is committed.
+- **5 SHIP skill(s) added** (fail-closed-freshness-gate, dep-watch, cloudflare-zone-prune,
+  cron-report-legibility, verify-before-standard).
+- **24 orphan SKILL.md deleted** — old flat-layout copies and retired skills with no live twin.
+- **15 duplicate skill names resolved**: one path per skill (was two — a flat copy beside the
+  category path). 7 of them had drifted to different content.
+- **Held back on purpose**, with reasons named by `agent-kit-verify.py`.
+
+---
+
+
 **312 skills · updated 2026-12-19**
 
 ```bash

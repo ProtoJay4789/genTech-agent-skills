@@ -29,6 +29,8 @@ trigger:
   - Invalid model identifier across fleet
   - Nous Portal OAuth revoked (fleet-wide)
   - Gateway cascade restart (≥3 agents within 2 minutes)
+  - "Memory provider 'vault-memory' prefetch timed out"
+  - same timeout signature on every seat while services report healthy
 purpose: >
   Provide a repeatable, comprehensive protocol for diagnosing health across a multi-agent Hermes deployment.
   Distinguishes fleet-wide infrastructure issues (shared libraries, cron orchestration, disk pressure) from
@@ -59,7 +61,7 @@ steps:
       - "Inspect shared library bytecode: check `${INSTALL_DIR}/**/__pycache__/` for corruption; flag files with size 16–48 KB and modtime <24h that contain module names: copilot_acp_client, gemini_native_adapter, moonshot_schema, context_engine, title_generator"
       - "Check disk pressure: `df -h` — if ≥80%, session database and bytecode writes at risk; prioritize cleanup"
       - "Verify master orchestration service: `systemctl --user status hermes-gateway.service` — inspect ActiveEnterTimestamp to detect long-duration failures (days)"
-      - "Validate systemd unit ExecStart path: `systemctl --user cat hermes-gateway.service` and confirm venv path matches actual (`${INSTALL_DIR}/venv/bin/python` vs `/opt/data/profiles/gentech/...`) — mismatch requires immediate fix"
+      - "Validate systemd unit ExecStart path: `systemctl --user cat hermes-gateway.service` and confirm venv path matches actual (`${INSTALL_DIR}/venv/bin/python` vs `~/.hermes/profiles/gentech/...`) — mismatch requires immediate fix"
       - "Cross-check gateway process reality: run `ps aux | grep hermes_cli.main` to detect MANUAL gateway processes running outside systemd; these bypass auto-restart and need explicit termination before systemd repair"
       - "Detect orphaned gateways post-update: if profiles exist on disk but systemd units are inactive (dead) with exit code 0/SIGTERM, AND no manual processes found, check for recent update.log entries — update restart may have killed gateways without respawning them if profile directories went missing"
       - "Verify profile directory integrity: `ls -la ~/.hermes/profiles/<agent>` — absence of config.yaml/auth.json/secrets indicates profile deletion or incomplete profile sync; check gateway.log for \"profile dir deleted\" or \"profile does not exist\" errors"
@@ -171,6 +173,7 @@ references:
 templates: []
 scripts:
   - verify_bytecode_integrity.py
+  - measure_shared_corpus_cost.py
 validation:
   - "After fixes: `hermes cron list` shows all expected agent jobs (active, with last_run timestamps)"
   - "`ps aux | grep hermes_cli.main` shows all agent gateways running without repeated restarts; process uptime > 5m for stable agents"
@@ -196,11 +199,27 @@ Multiple agents failing? → Check systemic layer first:
   ├─ hermes-gateway.service up? → Fix path, restart
   ├─ Disk pressure ≥80%? → Cleanup, rotate logs
   ├─ Shared __pycache__ corrupted? → Delete .pyc, restart all gateways
+  ├─ Same "timed out" on every seat, services green? → Shared retrieval state (see below)
   └─ Cron registry mismatch? → Rebuild from jobs.json
 ```
 
 ## Reference Signals
 See `references/systemic-failure-patterns.md` for canonical error patterns and their fleet-wide implications.
+
+## Positive proof — does each seat WORK right now?
+This skill diagnoses failures; the complementary job is the pre-trust positive check the owner asks
+for before believing any report. Seven-check battery, per seat, one harness: see
+`references/e2e-seat-verification.md`.
+
+## Shared retrieval state — the defect class with every service green
+A memory/context provider that re-reads a SHARED corpus every turn can time out on every seat while
+corpus, disk, cron and gateways are all healthy. Its cost grows with the fleet's own output: every note
+any seat writes makes every seat's next prefetch slower, and nothing attributes that cost.
+
+- **Check shared state before shared network.** Same timeout signature on ≥3 seats + services green → profile the shared corpus/index/cache, not the transport. Recipe: `references/shared-state-defects.md`; probe: `scripts/measure_shared_corpus_cost.py`.
+- **Do not trust the reporter's layer attribution.** A seat reporting "the DMs timed out" may have watched its memory provider time out inside the turn. Verify the accused channel directly (probe DM → ACK) and grep the seat's own agent log for the real error line before diagnosing — fix and escalation differ completely per layer.
+- **A failed prefetch degrades quality, not availability.** The turn completes; the seat runs without recall, which reads as "had nothing to recall". Know each injected-context source's degraded mode and the log line it leaves.
+- **Fix the cost curve, not the budget.** Persist per-file tokenisation keyed on (path, mtime) — O(changes) — instead of widening the timeout on an O(corpus) path. A fix validated on one metric (ranking) is not validated for another (latency); re-measure "fast enough to run inline" claims when the corpus grows.
 
 ## Missing references
 

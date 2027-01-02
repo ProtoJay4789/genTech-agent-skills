@@ -64,8 +64,8 @@ hermes config set --force hooks '{"on_session_start":[{"command":"/path/hook.py 
 **There is no `--profile` flag.** To configure ANOTHER seat, point `HERMES_HOME` at its profile dir:
 
 ```bash
-HERMES_HOME=/opt/data/profiles/<seat> hermes config set model.provider <provider>
-HERMES_HOME=/opt/data/profiles/<seat> hermes config get model.provider   # verify per seat, never assume
+HERMES_HOME=~/.hermes/profiles/<seat> hermes config set model.provider <provider>
+HERMES_HOME=~/.hermes/profiles/<seat> hermes config get model.provider   # verify per seat, never assume
 ```
 
 **Verify per seat after writing** — a loop that reports success and a loop that actually landed are different
@@ -73,7 +73,7 @@ claims, and fleet alignment means every seat, not the one you were sitting in.
 
 ## Memory gauge — the worked example
 
-`/opt/data/scripts/memory-gauge.py` prints how full a seat's `MEMORY.md` / `USER.md` are, because a cap
+`<agent-home>/scripts/memory-gauge.py` prints how full a seat's `MEMORY.md` / `USER.md` are, because a cap
 learned by having a write rejected is learned too late.
 
 - Bands on the **exact ratio, never the rounded percent**: 2,557/3,200 (79.9%) must stay silent while

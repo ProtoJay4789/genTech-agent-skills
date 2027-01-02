@@ -116,8 +116,8 @@ is not about, and a false reject hides real work.
 
 #### "Eat the Meat" — Extract & Bank the Reusable Mechanism (Aug 3, 2026)
 
-When Jordan says **"eat the meat"** (or "eat the meat, spit out the bones") on a link, he means: **don't just summarize the repo — clone it, extract the reusable mechanism, and BANK it into a skill reference so a future build uses it automatically.** This is a first-class workflow, not a one-off. It applies when:
-- Jordan explicitly says "eat the meat" on a link
+When <the user> says **"eat the meat"** (or "eat the meat, spit out the bones") on a link, he means: **don't just summarize the repo — clone it, extract the reusable mechanism, and BANK it into a skill reference so a future build uses it automatically.** This is a first-class workflow, not a one-off. It applies when:
+- <the user> explicitly says "eat the meat" on a link
 - A link contains a genuinely reusable pattern (deterministic animation, a state machine, a build technique, a clean abstraction) that maps to a skill we already have
 - The technique is worth copying even if the product isn't worth forking
 
@@ -132,7 +132,7 @@ When Jordan says **"eat the meat"** (or "eat the meat, spit out the bones") on a
 
 **Verified (Aug 3, 2026):** MengTo complete-shelf → extracted the deterministic `hero→opening→detail→closing` state machine + normalized `transitionTime` + `damp()`/`smoothstep()` easing → banked to `arcade-cabinet/references/threejs-deterministic-transition.md` (with a pointer added to the arcade-cabinet SKILL.md). This is the pattern a future arcade build pulls automatically.
 
-**Rule:** A link Jordan says "eat the meat" on that yields no skill-bankable mechanism is a missed extraction. If it's worth his attention, it's worth checking for a reusable pattern.
+**Rule:** A link <the user> says "eat the meat" on that yields no skill-bankable mechanism is a missed extraction. If it's worth his attention, it's worth checking for a reusable pattern.
 
 ### 💰 Propose x402 Integration — Open-source monetization play
 - Repo's product is useful but creator relies on donations; has clear API surface agents would pay for
@@ -151,8 +151,8 @@ When Jordan says **"eat the meat"** (or "eat the meat, spit out the bones") on a
 - Platform opened an API/MCP for agents (e.g. Robinhood Agentic Trading, OKX AI)
 - **Pattern:** Read docs → configure MCP in Hermes → document tools → add to build queue
 - Save integration reference to `10-Labs/<project>-integration.md`
-- Add setup task to build queue for Jordan
-- **Pitfall:** Platform integrations often need a real account (KYC, funding) before they work. Document the setup steps clearly so Jordan can complete them.
+- Add setup task to build queue for <the user>
+- **Pitfall:** Platform integrations often need a real account (KYC, funding) before they work. Document the setup steps clearly so <the user> can complete them.
 - **Pitfall:** Some platforms (Robinhood) require US-based accounts. Note geographic restrictions in the integration reference.
 - **Comparison analysis:** When a platform opens agentic access to a traditional service (e.g. Robinhood brokerage), compare it against the on-chain equivalent (e.g. Base DeFi). Document which strategies work better on which platform — they're complementary, not competing.
 
@@ -277,7 +277,7 @@ When scouting large tech corporations (Google, Microsoft, Sony, Nintendo, etc.) 
 
 ## Mission Shift (Jul 21, 2026) — Strategic Listing, Not Random Contribution
 
-**Jordan directive:** We are no longer contributing to random repos. The strategy is now **strategic ecosystem listing** — placing our services where agents and builders discover tools. The north star: *"Enabling anyone to get paid for what they build."*
+**<the user> directive:** We are no longer contributing to random repos. The strategy is now **strategic ecosystem listing** — placing our services where agents and builders discover tools. The north star: *"Enabling anyone to get paid for what they build."*
 
 **What changed:**
 - Before: Submit PRs to any relevant awesome-list or directory
@@ -290,7 +290,7 @@ When scouting large tech corporations (Google, Microsoft, Sony, Nintendo, etc.) 
 **Pitch for every listing:**
 > "Enabling anyone to get paid for what they build — x402 micropayments, agent treasuries, DeFi yield automation."
 
-**Tier 2/3 items** (needs Jordan decision or costs >$0.10) go to the build queue for overnight or Forge processing. The PR Maintainer only handles Tier 1 (inbox check, simple listing PRs).
+**Tier 2/3 items** (needs <the user> decision or costs >$0.10) go to the build queue for overnight or Forge processing. The PR Maintainer only handles Tier 1 (inbox check, simple listing PRs).
 
 ## Rate Limit Management — 4-Repo Rotation Strategy
 
@@ -298,7 +298,7 @@ The PR Maintainer runs 4x daily (8:30am, 12:30pm, 4:30pm, 8:30pm ET) and checks 
 
 ### Rotation File
 
-Maintain a tracking file at `/opt/data/profiles/gentech/state/pr-maintainer-rotation.txt`:
+Maintain a tracking file at `~/.hermes/profiles/gentech/state/pr-maintainer-rotation.txt`:
 
 ```
 last_run: 2026-07-21 20:30

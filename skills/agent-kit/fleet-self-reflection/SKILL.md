@@ -71,7 +71,7 @@ head -40 <the newest script>                          # docstrings carry measure
 
 ```bash
 cd /opt/data
-for p in /opt/data/config.yaml /opt/data/profiles/*/config.yaml; do
+for p in <agent-home>/config.yaml ~/.hermes/profiles/*/config.yaml; do
   echo "--- $p"
   grep -A4 '^model:' "$p" | head -5
   grep -A5 '^fallback_providers:' "$p" | head -6
@@ -107,7 +107,7 @@ tell that something else writes that file.
 
 ```bash
 # ✅ owner path — the write survives, and it reports the file it touched
-HERMES_HOME=/opt/data/profiles/<seat> hermes config set fallback_providers '[{"provider":"…","model":"…:free"}]'
+HERMES_HOME=~/.hermes/profiles/<seat> hermes config set fallback_providers '[{"provider":"…","model":"…:free"}]'
 HERMES_HOME=/opt/data              hermes config set fallback_providers '[…]'   # default profile
 
 # ✅ and read the chain back through the same owner
@@ -130,7 +130,7 @@ applied. The measurement that matters is the one taken *after* the restart.
 ### 2 · Prove the spending lane, from the ledger
 
 ```bash
-sqlite3 "file:/opt/data/profiles/<seat>/state.db?mode=ro" \
+sqlite3 "file:~/.hermes/profiles/<seat>/state.db?mode=ro" \
   "SELECT billing_provider, COUNT(*), SUM(cache_read_tokens) FROM session_model_usage GROUP BY billing_provider;"
 ```
 
@@ -171,10 +171,10 @@ For each tool family (`stt`, `image_gen`, `video_gen`, vision/auxiliary), confir
 
 ```bash
 # WRONG — matches the commented line and reports a credential that does not exist
-grep -q 'FAL_KEY' /opt/data/.env && echo "present"
+grep -q 'FAL_KEY' <agent-home>/.env && echo "present"
 
 # RIGHT
-grep -q '^FAL_KEY=' /opt/data/.env && echo "present" || echo "ABSENT (or commented)"
+grep -q '^FAL_KEY=' <agent-home>/.env && echo "present" || echo "ABSENT (or commented)"
 ```
 
 ⚠️ **`image_gen` and `video_gen` are not top-level schema keys.** A `provider:` line under them is
@@ -323,7 +323,50 @@ grep -rl "<the artifact path or format the job writes>" <the tree those consumer
 - **Then make the absence LOUD.** A consumer that finds no input must print *"no input on file this week"* —
   a silent skip is indistinguishable from a healthy quiet run.
 
+**Auditing ONE named job (the "is this cron job working out?" ask) — measure the job, never summarise its
+output.** The report it prints is the SUBJECT of the audit, never evidence about itself. Read the job's own
+record in `jobs.json` first (schedule, `no_agent`, `script`, `deliver`, `last_status` — the printed report
+cannot tell you its own mode or cost), read the wrapper's header comment for its OUTPUT CONTRACT, then run
+it twice by hand: exit code, wall clock, and byte-identical output across the two runs prove determinism,
+and sections that printed nothing are reported as silent — never reconstructed. Then trace each section's
+findings to the artifact it grades and confirm THOSE are real before acting (one grep for a closing block
+in the underlying note) — a stale escalation burns the credibility of the whole report.
+
+**A coverage line counts ITEMS, not FETCHES.** A report printing `sources read 3/3` while one source returned zero rows is grading the attempt, not the yield — an empty source is a failed read wearing a success count. **A source counts as read only when it returned items**: print `read 2/3 · empty: <name>` and investigate the empty one first, because a source that suddenly yields nothing is usually the defect the run existed to find. (Sibling of the population rule in `writing-probes.md` — that one filters values inside a source, this one filters the sources themselves.)
+
+#### A report that is READ but not acted on is the same failure — the escalation must leave the report
+
+The consumer test above passes the moment anyone opens the output, and the queue can still rot: an item
+that needs a HUMAN decision can be named in every run for days while nobody is ever asked in conversation.
+A line that appears identically in every delivery becomes furniture — the reader skims it, and skimming is
+how a two-word decision dies of old age.
+
+- **An escalation that needs a decision gets SAID once, not just printed.** One conversational line or DM
+  per pending decision; the report is the record, the chat line is the delivery.
+- **A count that has not moved across consecutive runs is a stuck-queue finding, not a status line.**
+  Print "stuck" and name the OLDEST item — a flat number repeated daily is wallpaper, not monitoring.
+- **Do not fix the producer for this.** The producer was right every run; adding fields to a report nobody
+  acts on is effort on the wrong end. The repair is the ask, not the report.
+
 **Do not change routing; routing is <the user>'s to set.** Say which jobs would benefit and wait.
+
+#### A field that NO job sets is a vestigial field, not a fleet-wide fault
+
+**Uniformity across every subject is the tell that the field, not the fleet, is the defect.** A config
+field read as evidence can simply be unused by the installed version: every job shows `None` for it,
+and the naive read is "nothing has ever run" — a fleet-wide outage that does not exist. Verify
+scheduler liveness from evidence the scheduler actually WRITES before reporting it: the tick lock's
+mtime (a tick minutes old = the scheduler is firing) and the delivery records. A field every subject
+shares is a claim about the schema, not about the jobs.
+
+#### Before consolidating "duplicate" jobs, run the pair and trace the pipeline
+
+**Same source ≠ same job, and a shared topic ≠ overlap.** Run both candidates and read the outputs
+side by side: two jobs on one source can count different things, and one job may WRITE the artifact
+the other READS — pausing the writer starves the downstream reader, and the pair is a pipeline, not a
+duplicate. Prove the overlap in the outputs before merging on names, and when acting,
+**pause (`enabled: false`, verified in the file, not just in the tool's reply) before delete** — a
+pause is reversible and proves the effect before anything is destroyed.
 
 ### 5 · The brain's own records
 
@@ -358,8 +401,8 @@ vantage rather than your own.
 identity file's **size and content**, not just its presence:
 
 ```bash
-wc -c /opt/data/profiles/*/SOUL.md
-head -3 /opt/data/profiles/<seat>/SOUL.md     # does it name the seat, or start "You are Hermes Agent"?
+wc -c ~/.hermes/profiles/*/SOUL.md
+head -3 ~/.hermes/profiles/<seat>/SOUL.md     # does it name the seat, or start "You are Hermes Agent"?
 ```
 
 **⚠️ A SOUL.md that opens with the stock Hermes prompt text is the default, not a seat** — the file
@@ -541,7 +584,7 @@ work:
 
 **Deriving the seat from the file's own path is correct and it is still not enough, because the cron
 wrapper is a separate script that hardcodes a path.** Measured: four seats' `dept-reflect.sh` wrappers were
-**md5-identical**, and every one of them named `/opt/data/profiles/gentech/scripts/dept-reflect.py`. The
+**md5-identical**, and every one of them named `~/.hermes/profiles/gentech/scripts/dept-reflect.py`. The
 `.py` resolved its own path faithfully — so Treasury's job graded **Gentech's** department, printed the
 score under Treasury's name, and returned a verdict about the wrong seat. Four reflections, one subject.
 
@@ -550,7 +593,7 @@ actually running.** In the wrapper, resolve from the wrapper's own location, nev
 
 ```sh
 SEAT=$(basename "$(dirname "$(dirname "$0")")")   # profiles/<seat>/scripts/dept-reflect.sh -> <seat>
-OUT=$(python3 "/opt/data/profiles/$SEAT/scripts/dept-reflect.py" "$@" 2>&1)
+OUT=$(python3 "~/.hermes/profiles/$SEAT/scripts/dept-reflect.py" "$@" 2>&1)
 ```
 
 **Verify by the seat name printed in the first line, not by "the file exists on all four seats".** Four
@@ -671,6 +714,28 @@ grep -n '<the call that only the new copy makes>' profiles/*/scripts/<wrapper>.s
 
 ---
 
+## THE STANDARD — "better than yesterday" (<the user>, 2026-12-01)
+
+> *"The only thing I have for you guys is I just want you to be better than you were yesterday... We don't have
+> to make crazy gains. I just need to know you guys are continuously getting better."*
+
+**This replaces a mission statement, and it carries a mechanism: "I just need to KNOW."** Knowing is the job —
+measured, and said out loud. Full text: `00-HQ/mission-better-than-yesterday.md`.
+
+**Better is not busier.** Measured on ourselves in one day: three seats reported **4 inbound / 10 outbound
+handoffs with zero completions**; a compliance check fired on the right number with the wrong cause; a mirror
+job refused for a week over text its message called binary; four reflection jobs reported `ok` while never
+once thinking. **All of that was working. None of it was getting better.**
+
+**The test for any claimed improvement:** *can I name the thing that behaves differently now, and can someone
+else check it without trusting me?* **If not, it is a paragraph, not an improvement.**
+
+**And it does not mean never being wrong** — it means the correction arrives in the same conversation, the
+wrong number is named as wrong, and the rule that allowed it changes so it cannot recur. **A fleet that never
+errs is not measuring anything.**
+
+---
+
 ## Reporting
 
 **Verdict first, then a scorecard, then the one thing to fix.**
@@ -718,7 +783,7 @@ capability that resolves to nothing and fails silently.**
 
 ```bash
 # the reflection is PERMANENT when a job names it
-for f in /opt/data/cron/jobs.json /opt/data/profiles/*/cron/jobs.json; do
+for f in <agent-home>/cron/jobs.json ~/.hermes/profiles/*/cron/jobs.json; do
   echo "--- $f"; grep -c 'self-reflect\|self_reflect' "$f" 2>/dev/null || echo 0
 done
 ```
@@ -797,8 +862,41 @@ the same report as one that works: nothing. Exercise, do not read config.**
 grades the wrong thing — verdict from the same number you print, bounded block parsers, label
 collisions, proving one probe can go green, the stored baseline, the 0/2/3 contract, the distribution
 probe class that drift checks systematically miss, **the User-Agent that makes a probe measure its own
-blocking instead of the target**, and **the derived ratio above 100% that proves the classifier is
-wrong**.
+blocking instead of the target**, **the derived ratio above 100% that proves the classifier is
+wrong**, and **the population rule: a probe that recognises only some of the values it meets reports a
+tiny healthy number about a large file, so classify every value, print the denominator, and refuse to
+report on what you could not classify**.
+
+**⚠️ The population defect is the one to check FIRST on any new probe, because its output looks like good
+news.** A state word, a table row shape and a storage key are three different filters, and every one of them
+can silently shrink the set being graded. Measure the set before you believe the verdict about it.
+
+#### ⚠️ A probe that fails on EVERY subject is measuring itself — check the harness before the subject
+
+**The mirror of the population defect, and it fires on the same run.** A benchmark that scores `0/3` or `3/3`
+uniformly is almost never reporting on its subjects; a uniform result has a uniform cause, and the cause is
+usually the instrument.
+
+Three shapes, all measured in one session:
+
+| the probe did this | the real cause | the tell |
+|---|---|---|
+| called the tool under test through a plain `python3 -c "from <tool_ns> import …"` subprocess | `<tool_ns>` is the tool namespace of a running agent, not an importable module | every subject failed identically, in <1s, with a traceback nobody read |
+| ran a CLI without the environment its own wrapper sets | the CLI looked in a different config home and reported "not configured" | the wrapper's run succeeds while the bare run fails — **compare against the wrapper, not against your reconstruction** |
+| parsed config values with `.get()` on every lane | one lane was a scalar, not a dict | the sweep died at the same lane on every seat |
+
+**Rules that follow:**
+
+- **Reproduce one subject through the exact path the system uses** — the cron wrapper, the tool call, the owning
+  command — before you believe a verdict about all of them. Your hand-rolled harness is a second implementation
+  of that path and it will drift from the first.
+- **`0/N` and `N/N` are the two shapes that demand an explanation, not a report.** Say which subject you
+  re-ran by hand and what it returned.
+- **Never grade a config sweep on an assumption about the value's TYPE.** Normalise non-dict entries and report
+  them (`scalar:[]`, `scalar:2`) instead of crashing or skipping the lane — an instrument that dies at lane 5 of
+  22 has graded four lanes and told you nothing about the other eighteen.
+- **A crash is a valid finding; a crash counted as a failure of the subject is not.** The traceback names the
+  instrument.
 
 **Rules:**
 - **Never report `fine` from absence of evidence.** A check that did not run is `UNMEASURED`.
@@ -828,5 +926,5 @@ wrong**.
 | a monitor excused by a permanent out-of-service entry | **verify the excuse is still true, then give it an owner and an expiry** — a silent monitor and a correct one look identical |
 | a probe job that reports `error` every run while its output reads correctly | **the exit code, not the job** — a findings exit is recorded as a crash; convert `2`→`0` at the wrapper and print the verdict |
 | a wrapper that prints an alarm and exits `0` | **fix the failure branch to exit `3`** — a printed alarm with no code is invisible to health monitoring, and these jobs deliver to a file nobody opens |
-| a job whose `last_status` is `delivery_failed` | **report it apart from `error`** — the work happened and nobody heard it; that is a transport fault, not a broken job |
+| a job whose `last_status` is `delivery_failed` | **report it apart from `error`** — the work happened and nobody heard it; that is a transport fault, not a broken job. **Before calling it broken, read delivery truth**: `sqlite3 "file:profiles/<seat>/cron/deliveries.db?mode=ro"` — a later row with `status='delivered'` means the retry landed and the failure was transient; `for_failure` splits delivery failures from run failures |
 | a per-seat instrument whose result is identical on every seat | **read the wrapper, not the script** — a hardcoded path re-points every seat at one seat |

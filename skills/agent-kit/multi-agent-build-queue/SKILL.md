@@ -427,7 +427,7 @@ reader knows the 1,000-line diff was formatting. Doing it twice means somebody i
   on — and the canonical file lies by omission while the readable mirror is correct. Fix the enum, do not
   re-label the items.
 - **A status is not a boolean, and a boolean is not a status.** A row that is *waiting on a human* is a
-  `status: pending` **plus** `needs_jordan: true` — writing `status: "needs_jordan"` invents a value outside the
+  `status: pending` **plus** `needs_<the user>: true` — writing `status: "needs_<the user>"` invents a value outside the
   vocabulary and breaks anything that switches on it. Check which field carries the meaning before you set it.
 - **One status doing several jobs is the real backlog defect — not a wrong count.** Measured on a 111-row
   queue: **12 rows sat in `in_progress`** and their own notes said four different things — *actually running*,

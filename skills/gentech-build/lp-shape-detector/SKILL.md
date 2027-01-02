@@ -50,7 +50,7 @@ Meteora DLMM Pro   :  every tick is a 0.01% step, spacing 1..256
 
 Same compounding per step. Only the offset, the account layout and the language differ — so the classifier never needs to know which chain it is reading.
 
-**Meteora discovery context:** Jordan was comparing TAO/USDC yield farming opportunities on Solana. Meteora's DLMM surfaced as the equivalent to Trader Joe — same shape system, same strategy playbook. All existing shape analysis tools (LP Shape Detector, efficiency calculator, regime classifier) apply to Meteora positions without modification.
+**Meteora discovery context:** <the user> was comparing TAO/USDC yield farming opportunities on Solana. Meteora's DLMM surfaced as the equivalent to Trader Joe — same shape system, same strategy playbook. All existing shape analysis tools (LP Shape Detector, efficiency calculator, regime classifier) apply to Meteora positions without modification.
 
 ## Preflight — a documented command is a claim, not an installation
 
@@ -201,7 +201,7 @@ result = subprocess.run(
 
 The shape detection algorithm was ported from Python to JavaScript and deployed as an x402-monetized Cloudflare Worker:
 
-- **URL**: https://gentech-lp-analytics.jordanjones0902.workers.dev
+- **URL**: https://gentech-lp-analytics.<the user>0902.workers.dev
 - **Source**: `lp-analytics/worker.js` in vault
 - **Porting Notes**:
   - No external dependencies (pure JS, no numpy/pandas needed)
@@ -234,7 +234,7 @@ This is a GenTech Labs original. When deploying agents that manage LP positions:
 
 ## Future: Regime-Based Shape Switching (Jun 2026)
 
-Jordan's vision: don't stay in one shape forever. Detect the market regime and switch shape accordingly:
+<the user>'s vision: don't stay in one shape forever. Detect the market regime and switch shape accordingly:
 
 | Regime | Signal | Optimal Shape |
 |--------|--------|---------------|

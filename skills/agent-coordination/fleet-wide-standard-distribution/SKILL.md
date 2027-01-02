@@ -15,7 +15,7 @@ metadata:
 ## When to use
 
 You wrote a rule, a skill, or a gate that must apply to every agent — not just your seat — and you are NOT
-the orchestrator. Typical trigger from Jordan: *"raise the concern across the board so all agents know."*
+the orchestrator. Typical trigger from <the user>: *"raise the concern across the board so all agents know."*
 
 ## The failure this prevents
 

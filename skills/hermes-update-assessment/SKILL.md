@@ -80,7 +80,7 @@ python3 - <<'PY'
 import sqlite3, os, json, hashlib, datetime
 DEST = "<agent-home>/backups/preupdate"; os.makedirs(DEST, exist_ok=True)
 man = {"taken_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "files": {}}
-for seat in ("gentech", "arthur", "gentech-treasury", "protojay"):
+for seat in ("gentech", "arthur", "Treasury", "protojay"):
     src = f"~/.hermes/profiles/{seat}/state.db"
     if not os.path.exists(src): continue
     out = f"{DEST}/{seat}-state.db"
@@ -124,7 +124,7 @@ The silent-outage class this fleet has hit three times is *a key that stops bein
 detect it after the fact unless you recorded the key set before. Do it in one pass, per seat:
 
 ```bash
-for s in gentech arthur gentech-treasury protojay; do
+for s in gentech arthur Treasury protojay; do
   python3 - "$s" <<'PY'
 import re, sys, os, hashlib
 seat = sys.argv[1]; f = f"~/.hermes/profiles/{seat}/config.yaml"
@@ -152,7 +152,13 @@ recreate, re-run the same block and `diff` each seat's list against its baseline
 the finding**, and it is invisible in every other check (the config still parses, the gateway still starts,
 the model still answers).
 
-### The four questions, in order
+#**Check what the registry actually publishes BEFORE assessing a version** — read-only, no pull
+(`docker manifest inspect` alone lies on auth-gated repos; use the anonymous-token probe in
+`references/image-version-probing.md`). Two independent blockers can live here: the version tag may be
+absent — or the provider may publish ONLY a rolling `latest`, in which case no tag answer is possible and
+the honest conclusion is "pin the digest and defer until a pull can settle it." State which you found.
+
+## The four questions, in order
 
 1. **Applicable to this install?** Reject anything assuming a git checkout, `pip install -e`, systemd,
    root access, a writable `/opt/hermes`, or a single profile. That is most of the changelog.

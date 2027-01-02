@@ -241,29 +241,6 @@ returns `5xx` and a permissive one returns the payload.
 
 ---
 
-## Migrating a legacy config key into the current schema (e.g. `custom_providers:` → `providers:`)
-
-When a schema migration is pending, the runtime's own migration code path is the spec — hand-typing an
-interpretation of it risks producing a shape the loader rejects.
-
-1. **Read the built-in migration first** (e.g. an `_migrate_to_12`-style function in the CLI source) and
-   MIRROR its converter exactly: same target key, same field name normalization (e.g. `base_url` → `api`),
-   same non-overwrite rule for keys that already exist.
-2. **Dry run before write** on every seat's file; write with a backup beside it (`config.yaml.pre-<label>`),
-   never in place.
-3. **Per-seat entries may DIFFER under one name.** The same provider key on four seats can hold different
-   content (e.g. different model counts). Copying one seat's entry across the fleet silently converts the
-   others — migrate each seat's own contents.
-4. **Never apply a structural rewrite by hand-editing the YAML** — whitespace sensitivity breaks the live
-   gateway. Write via a script that round-trips the document, or move through `hermes config set` where the
-   keys are flat.
-5. **Verify from the RUNTIME, not the file.** A file that parses is not a config the runtime accepts: confirm
-   with `hermes config get providers` under the seat's `HERMES_HOME`, not by re-reading the YAML or calling
-   `load_config()` outside the seat's own process environment.
-6. **Run a what-else-broke check**: all configs still parse, the model rail is unchanged, and the doctor's
-   issue count actually drops (re-run `hermes doctor` after the change). A fix that doesn't remove the
-   finding it targeted didn't fix the right thing.
-
 ## Pitfalls
 
 - **Concluding "the tool can't do X" from its default behaviour.** The default backend is a config value.

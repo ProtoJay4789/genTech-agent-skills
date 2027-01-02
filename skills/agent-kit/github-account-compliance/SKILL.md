@@ -62,7 +62,7 @@ It does **not** count against the budget. Use it instead of `check_quota()` from
    Note the count when you're done. If the task needs more, batch/cache it or split it across cycles.
 
 5. **Use a padded, counted call path — never raw calls in a loop.**
-   ⚠️ **The helper this rule used to name (`/opt/data/profiles/gentech/scripts/github_api.py`) DOES NOT   <!-- ⚠️ ABSENT (verified 2026-11-17): this tool is not present on this host. Do not assume it runs. See build-queue #108. -->
+   ⚠️ **The helper this rule used to name (`~/.hermes/profiles/gentech/scripts/github_api.py`) DOES NOT   <!-- ⚠️ ABSENT (verified 2026-11-17): this tool is not present on this host. Do not assume it runs. See build-queue #108. -->
    EXIST** on the post-wipe box — verified 2026-10-27 by `find / -name github_api.py`. Do not send an agent
    looking for it.
    **The compliant path today is `scripts/github-compliance-sweep.py`**, which carries its own per-account
@@ -236,20 +236,20 @@ Fix by replacing the file's contents — `pr-submission-rules` → `references/t
 
 **This section describes machinery that is currently absent. Read it before assuming you are paced.**
 
-- `/opt/data/profiles/gentech/scripts/github-write-gate.py` — **absent.**
+- `~/.hermes/profiles/gentech/scripts/github-write-gate.py` — **absent.**
 - **⚠️ RE-VERIFIED 2026-11-17 — the READ half now exists, and it is not a write gate.** Do not mistake it:
-  `/opt/data/profiles/gentech/scripts/gh_guard.py` provides **`gh_get()` only** — spacing, `Retry-After` /
+  `~/.hermes/profiles/gentech/scripts/gh_guard.py` provides **`gh_get()` only** — spacing, `Retry-After` /
   `X-RateLimit-Reset` waiting, and a budget floor that reports UNKNOWN. **It has NO write entry point**, and it is
   imported by `github-inbox-check.py` and `github-secret-audit.py` — both read-only jobs. **So the paragraph below
   is still TRUE: nothing paces our writes.** **The fix, if it is ever built, is `gh_write()` beside `gh_get()` in
   that same file — not a second script that a reader is told to look for and cannot find.**
-- **The vault IS now a git repo** (`/opt/data/.obsidian-vault/.git`), created as a **private text-only
+- **The vault IS now a git repo** (`<your-vault>/.git`), created as a **private text-only
   mirror** to `ProtoJay4789/gentech-brain` — so "the pre-push hook in the vault repo" finally has a real
   home. **The gate script above is still absent**; what enforces the rules today is the mirror job's own
   pre-push gate (`brain-mirror.sh`, see §9 below), not the hook. Do not assume the shared gate exists just
   because the repo now does.
 - A recovered copy survives at
-  `/opt/data/recovered-github-2026-10-15/gentech-vault/scripts/github-write-gate.py` (9,160 b, syntax OK,
+  `<agent-home>/recovered-github-2026-10-15/gentech-vault/scripts/github-write-gate.py` (9,160 b, syntax OK,
   no state file). **It is a recovery artifact, not a running guard.**
 
 **Consequence, stated plainly: nothing enforces write pacing right now.** Until the gate is restored and a
@@ -261,9 +261,9 @@ The rest of this section documents the intended design, kept so a restore has a 
 
 ### Design (to restore)
 
-`/opt/data/profiles/gentech/scripts/github-write-gate.py`, enforced by `.git/hooks/pre-push` in the vault
+`~/.hermes/profiles/gentech/scripts/github-write-gate.py`, enforced by `.git/hooks/pre-push` in the vault
 repo. One writer at a time, 25 s minimum spacing, **20 writes per rolling hour** across ALL
-profiles (state: `/opt/data/profiles/gentech/state/github-write-gate.json`, shared box-wide — the risk is
+profiles (state: `~/.hermes/profiles/gentech/state/github-write-gate.json`, shared box-wide — the risk is
 the ACCOUNT's total write shape, not one profile's).
 
 - Check `status` before a push you care about: it prints `remaining` / `used_last_hour`.

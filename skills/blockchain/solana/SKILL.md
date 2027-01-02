@@ -60,6 +60,11 @@ python3 solana_client.py nft      <address>
 python3 solana_client.py whales   [--min-sol N]
 python3 solana_client.py stats
 python3 solana_client.py price    <mint_or_symbol>
+
+# Scan a program's accounts for embedded mints — "does program X hold pair Y?"
+# Fetch all accounts with a wide dataSlice, byte-scan for the mints, list candidates;
+# then decode candidates with the program's official SDK decoder before concluding.
+python3 scripts/probe-program-accounts.py <program_id> --mint <base58_mint> [--mint <second_mint>]
 ```
 
 ---
@@ -187,10 +192,30 @@ PYTH, HNT, RNDR, WEN, W, TNSR, DRIFT, bSOL, JLP, WIF, MEW, BOME, PENGU.
 - **Public RPC rate-limits** — Solana mainnet public RPC limits requests.
   For production use, set SOLANA_RPC_URL to a private endpoint
   (Helius, QuickNode, Triton).
+- **A zero balance does not mean "never funded".** `getBalance` returns 0 for both an emptied account
+  and one that never existed; `getAccountInfo` distinguishes them (null account / `exists=false` =
+  never funded). When the question is "did money ever land here" — grant payout verification, airdrop
+  checks — existence is the operative fact, not the balance.
+- **State an address's signability in the same sentence that names it.** When a workflow's records name
+  several addresses (keypairs on the host, address strings in queue items, external browser wallets),
+  build the disambiguation table — address / what it is / keypair held here? / measured on-chain state —
+  before acting on any of them. A queue item naming a string no keypair controls blocks work
+  indefinitely while reading like a funding gate; say "no keypair exists for this" beside the address.
 - **NFT detection is heuristic** — amount=1 + decimals=0. Compressed
   NFTs (cNFTs) and Token-2022 NFTs won't appear.
 - **Whale detector scans latest block only** — not historical. Results
   vary by the moment you query.
+- **Prove a structural filter (dataSize/type) selects the population before trusting its zero.** Account
+  struct sizes differ per program AND per program version, so a size filter can return a large, healthy
+  list that contains none of the members you are asking about — the filter is then the finding, not the
+  market. Never inherit a struct size from an older note: re-derive it from a member you can confirm, or
+  find accounts by scanning bytes for the mints (`scripts/probe-program-accounts.py`) and decode candidates
+  through the program's official decoder. Full rule and the two-control recipe (search AND selector):
+  `proving-a-negative` skill, § "A STRUCTURAL filter must be proved to select the population".
+- **Prove a timestamp field VARIES before deriving any rate from it.** `getSignaturesForAddress`'s
+  `blockTime` has returned ONE shared value across all 25 signatures on the public RPC — any "N tx/hour"
+  computed from it is fabricated while looking measured. Count DISTINCT blockTimes first; when degenerate,
+  fall back to slot numbers (always sequential) with a sampled `getBlockTime` on the first and last slot.
 - **Transaction history** — public RPC keeps ~2 days. Older transactions
   may not be available.
 - **Token names** — ~25 well-known tokens are labeled by name. Others

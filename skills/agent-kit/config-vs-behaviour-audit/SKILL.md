@@ -241,6 +241,34 @@ path — the setting simply produced nothing.
      clearing a queue is a *state change the actuator reacts to* — check what it promotes before you archive,
      or the tidy-up is a launch.
 
+### A similarly-NAMED config key is not the caller — name the call site before you attribute behaviour
+
+**Two keys that share a noun are two different features, and the one you edit may not be the one that runs.**
+The failure is quiet in both directions: you report a cost or a behaviour against the wrong key, or you "fix"
+the wrong key and the behaviour is unchanged while the report says otherwise.
+
+Measured: a manual re-review command and the automatic post-turn review were assumed to use different routing
+blocks because their names differed. Reading the call site showed the command invoked the **same** spawn function
+as the automatic path — so the lane the report blamed for a cost could not have produced it, and pinning that
+key would have been a no-op reported as a saving.
+
+```bash
+# the only answer that counts: who READS the key
+grep -rn '"<lane>"' <engine>/agent <engine>/tools <engine>/*_cli | grep -i 'auxiliary\|task_block\|config'
+```
+
+- **Print `file:line` of the reader before pinning, re-pointing or billing a key.** No reader → the key is
+decoration, not a route (see step 6: a setting needs a reader, not just a writer).
+- **A capability list in the defaults file is a list of SUPPORTED keys, not of things that run.** Two lanes can
+  share machinery; several can be legitimately idle. **Zero calls on a lane is not a defect until you have read
+  its trigger** — and "unset" is often the shipped default, not a decision someone forgot to make.
+- **Read the call ORDER of a shared helper before splitting lanes.** A command and a scheduled job that both
+  enter through one function share its routing, its budget and its failure path, whatever their config blocks are
+  named.
+- **When the call site contradicts the name, the call site wins and the correction belongs in the reply.** A
+  reported split that is one function is worse than no split: it invites a config change that silently does
+  nothing.
+
 ### One value, TWO SPELLINGS, two readers — the declaration and the behaviour can disagree INSIDE one file
 **The dangerous schema is one that accepts both `priceUsd` and `price_usd`.** The entry carries the same
 value under both names, and **different code paths read different names** — the catalogue/report path reads

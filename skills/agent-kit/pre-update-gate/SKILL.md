@@ -8,7 +8,7 @@ tags: [update, restart, memory, brain, standard, gate]
 
 # Pre-update gate — brain first, trim first, and prove both
 
-**Jordan, 2026-12-22:** *"Does the fleet save progress to brain and trim memory before update? We should make
+**<the user>, 2026-12-22:** *"Does the fleet save progress to brain and trim memory before update? We should make
 this a standard and add to agentkit."*
 
 ## Why this exists as a gate and not a paragraph
@@ -31,17 +31,28 @@ never noticed failing, and nobody could tell from outside.
 
 ```bash
 python3 profiles/<seat>/scripts/pre-update-gate.py --seat <seat> --note "what is in flight right now"
+python3 profiles/<seat>/scripts/pre-update-gate.py --dry-run      # measure and print, write nothing
+python3 profiles/<seat>/scripts/pre-update-gate.py --selftest     # prove the units and the seat default
 ```
+
+With no `--seat`, the gate measures **the seat the copy lives in** — a per-seat instrument that defaults to one
+seat's name passes confidently while measuring the wrong person's memory.
 
 ```
 🚦 PRE-UPDATE GATE — gentech
-   MEMORY.md  76.4 %  (2444 B, headroom 756)
-   USER.md    80.8 %  (1455 B, headroom 345)
+   MEMORY.md  76.4 %  (2444 chars / 2478 bytes, cap 3200 chars, headroom 756 chars)
+   USER.md    80.8 %  (1455 chars / 1474 bytes, cap 1800 chars, headroom 345 chars)
    checkpoint  ✅ written — ✅ both lanes receipted
    VERDICT: SAFE TO UPDATE — progress is in the brain on both lanes, memory has room.
 ```
 
-**Exit `0` = safe to update. Exit `2` = NOT safe, and the reason is printed. Exit `3` = could not measure.**
+**Every size carries its unit.** The cap is a budget in **characters** (`memory.memory_char_limit`); the enforcer
+compares `len(text)`, and multibyte characters (`—`, `·`, `§`) make the on-disk **bytes** larger than the character
+count. That gap is why two seats once reported the same file as `44 B` and `34 B` and both were right — neither
+number said which unit it was. Both are printed now, and a bare `N B` fails `--selftest`.
+
+**Exit `0` = safe to update. Exit `1` = selftest failed. Exit `2` = NOT safe, and the reason is printed.
+Exit `3` = could not measure.**
 
 ## The rules that make it honest
 
@@ -50,6 +61,9 @@ python3 profiles/<seat>/scripts/pre-update-gate.py --seat <seat> --note "what is
   from the build queue, and the operator's note verbatim.
 - **If the queue is unreadable, the note says so** — it never claims "nothing in flight".
 - **A brain write that receipts only one lane is a failure**, not a partial success. Say which lane and stop.
+- **A number without a unit is not a measurement.** The same memory file read `44 B` from one instrument and
+  `34 B` from another; both were arithmetically right and neither said what it counted. Characters are the budget,
+  bytes are the disk — print both, or the next reader invents the disagreement.
 - **Order matters and cannot be swapped**: trimming after the checkpoint means the checkpoint is the thing that
   gets dropped when the brain refuses the write.
 

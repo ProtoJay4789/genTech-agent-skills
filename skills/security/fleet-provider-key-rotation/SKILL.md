@@ -177,7 +177,7 @@ evaluates its `_has_<provider>_key` probe **at import**, and every gateway had b
 - **Verify through the runtime's own entry point, not the vendor API** — a raw `curl` proves the credential, which is
   the easy half:
   ```bash
-  HERMES_HOME=/opt/data/profiles/<seat> python3 -c "
+  HERMES_HOME=~/.hermes/profiles/<seat> python3 -c "
   import sys; sys.path.insert(0,'/opt/hermes')
   from tools import transcription_tools as t
   print(t.transcribe_audio('/path/to/real-audio.ogg'))"

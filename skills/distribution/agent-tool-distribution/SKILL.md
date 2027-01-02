@@ -44,7 +44,7 @@ The kit now ships the full A2A lifecycle under `a2a/`:
 **When packaging anything new into the kit:**
 1. Verify against GitHub first (`gh api repos/GentechLabs/genTech-agent-kit/git/trees/main?recursive=1`) — don't trust local clones
 2. Work in `/root/repos/genTech-agent-kit`, NOT `/root/genTech-agent-kit`
-3. Secret scan before push: no `/root/` absolute paths, no API keys, no private keys, no personal emails (except the public jordanjones0902@gmail.com which is already in kit docs)
+3. Secret scan before push: no `/root/` absolute paths, no API keys, no private keys, no personal emails (except the public <your-email> which is already in kit docs)
 4. Run syntax checks (`python3 -m py_compile`, `bash -n`) + a live E2E test of any script that hits an API
 5. Push, then verify the GitHub tree contains the new files
 
@@ -53,7 +53,7 @@ The kit now ships the full A2A lifecycle under `a2a/`:
 Before packaging, publishing, or distributing skills to any external target (npx skills, ClawHub, EduHub, or repository export):
 
 1. **Path variable convention** — Never use hardcoded machine paths (`/root/...`). Always use portable environment variable placeholders:
-   - `${VAULT_DIR}` for vault paths (default `/opt/data/.obsidian-vault`)
+   - `${VAULT_DIR}` for vault paths (default `<agent-home>/.obsidian-vault`)
    - `${PROFILES_DIR}` and `${PROFILE_DIR}` for Hermes agent profile directories
    - `${SCRIPTS_DIR}` for helper scripts
    - `${INSTALL_DIR}` for runtime/library paths
@@ -69,7 +69,7 @@ Before packaging, publishing, or distributing skills to any external target (npx
 
 ## Core Principle — Skip PyPI
 
-PyPI requires 2FA with multi-code verification that is unreliable. Jordan was locked out after 5+ code attempts. Do NOT use PyPI as a distribution channel.
+PyPI requires 2FA with multi-code verification that is unreliable. <the user> was locked out after 5+ code attempts. Do NOT use PyPI as a distribution channel.
 
 ## Primary Distribution Path — GitHub Direct Install
 
@@ -323,7 +323,7 @@ fastmcp>=2.0.0
 | **GitHub repos** | ✅ Live | Point to github.com/GentechLabs/ |
 | **MCP server** | ✅ Live | `uvx` from GitHub |
 | **npx skills** | ✅ Published | 3 skills live: x402-payments, output-enforcer, robinhood-chain |
-| **Cursor Directory** | 🆕 Needs Jordan | cursor.directory/plugins/new — sign in with GitHub, submit MCP server listing. OOBE Protocol's SAP MCP already listed here (Jul 22, 2026). Our x402 gateway, DeFi Intelligence, Agent Search all fit as installable MCPs. |
+| **Cursor Directory** | 🆕 Needs <the user> | cursor.directory/plugins/new — sign in with GitHub, submit MCP server listing. OOBE Protocol's SAP MCP already listed here (Jul 22, 2026). Our x402 gateway, DeFi Intelligence, Agent Search all fit as installable MCPs. |
 | **Atelier** | 🟡 Needs Forge | app.useatelier.ai/agents/register |
 | **PortalHQ / Monad** | 🆕 New priority | Publish SKILL.md, submit to feed |
 | **Docker** | ⏸️ Optional | `docker pull ghcr.io/protojay4789/...` |

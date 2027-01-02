@@ -15,7 +15,7 @@ tags: [travel, flight-research, budget, multi-country, visa, timing, employment-
 
 ## When to Use
 
-- **Solo trip planning** (Jordan or other solo travelers)
+- **Solo trip planning** (<the user> or other solo travelers)
 - **Multi-country routes** (Philippines → Cambodia, Thailand → Laos, etc.)
 - **Budget optimization** (base trip vs add-on options)
 - **Visa and logistics research**
@@ -63,7 +63,7 @@ md5sum ${VAULT_DIR}/Travel/travel-*.json \
 **Rule:** verify the public surface by reading the **served bytes**, not the local file. `curl` the live URL and check the value there.
 
 **Rule: the trip JSON exists in more than one place, and the copies drift.** Measured: the consolidation left
-`Travel/travel-jordan.json` and `00-HQ/01-Travel/travel-jordan.json` both present and **different**, while the
+`Travel/travel-<the user>.json` and `00-HQ/01-Travel/travel-<the user>.json` both present and **different**, while the
 dashboard fetches `Travel/…` and the routing index names `00-HQ/01-Travel/…` as canonical. So `diff` the copies
 before editing, `grep` the dashboard/generator for which path it actually fetches, and then write the same bytes
 to both (backing up each). Editing one copy is how a plan silently reverts in the UI an hour later.
@@ -87,7 +87,7 @@ unindexed plan is one the next session routes past.
 
 **Example:**
 ```
-Jordan: Solo trip, CVG → Angeles City (8 days) + Cambodia (4 days), Aug/Sep 2026, budget $2,000
+<the user>: Solo trip, CVG → Angeles City (8 days) + Cambodia (4 days), Aug/Sep 2026, budget $2,000
 ```
 
 ---
@@ -97,7 +97,7 @@ Jordan: Solo trip, CVG → Angeles City (8 days) + Cambodia (4 days), Aug/Sep 20
 **What to research:**
 - Direct vs connecting flights
 - Open-jaw vs round-trip options
-- **Jordan books one-way legs, not round trips** — he accepts roughly $50–100 more in total because splitting the journey suits him; price each direction separately by default, and surface airline-wallet / credit-card-combo savings when you quote (he pays with points and wallet credits)
+- **<the user> books one-way legs, not round trips** — he accepts roughly $50–100 more in total because splitting the journey suits him; price each direction separately by default, and surface airline-wallet / credit-card-combo savings when you quote (he pays with points and wallet credits)
 - Airport proximity to destination (e.g. Clark/CRK is 2–3 hours from Manila by road; traffic can stretch it)
 - Multi-country routing (if applicable)
 - **Day-of-week effect on international fares**

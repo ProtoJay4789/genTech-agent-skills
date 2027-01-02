@@ -42,21 +42,21 @@ metadata:
 | **4** | **The brain** (the vault) | **Prior research, prior verdicts, prior decisions — including decisions to STOP** |
 | **5** | **The fleet** | Another seat may already own this lane |
 | **6** | **The DEPLOYED estate** | **A live deployment that left no local trace — ask the platform, not the filesystem** |
-| **7** | **The SHARED tree outside any profile** (`/opt/data/scripts/`, `/opt/data/skills/`) | **A fleet-canonical instrument. A profile-scoped search will NEVER find it.** |
+| **7** | **The SHARED tree outside any profile** (`<agent-home>/scripts/`, `<agent-home>/skills/`) | **A fleet-canonical instrument. A profile-scoped search will NEVER find it.** |
 
-**Place 7 is the one that manufactures a duplicate that looks original.** `/opt/data/scripts/` is where a
-fleet-wide instrument lives so every seat runs the same code; `/opt/data/profiles/<seat>/scripts/` is where a
+**Place 7 is the one that manufactures a duplicate that looks original.** `<agent-home>/scripts/` is where a
+fleet-wide instrument lives so every seat runs the same code; `~/.hermes/profiles/<seat>/scripts/` is where a
 per-seat wrapper lives. **A search rooted at your own profile returns only the wrappers**, so the canonical tool
 is invisible and the rebuild looks like a genuine gap.
 
 ```bash
 # the shared tree FIRST when the subject is fleet-wide
-ls -1 /opt/data/scripts/ | grep -i '<topic>'
-grep -rn 'answer\|purpose\|WHY THIS EXISTS' /opt/data/scripts/*.py | head -20
+ls -1 <agent-home>/scripts/ | grep -i '<topic>'
+grep -rn 'answer\|purpose\|WHY THIS EXISTS' <agent-home>/scripts/*.py | head -20
 # then your own profile, which holds wrappers rather than instruments
 ls -1 <profile>/scripts/ <profile>/tools/ | grep -i '<topic>'
 # then every seat's cron for a job that already runs it
-for p in /opt/data/profiles/*/cron/jobs.json; do python3 -c "import json,sys;d=json.load(open('$p'));j=d if isinstance(d,list) else d.get('jobs',[]);print('$p',[x.get('name') for x in j if isinstance(x,dict)])" ; done | grep -i '<topic>'
+for p in ~/.hermes/profiles/*/cron/jobs.json; do python3 -c "import json,sys;d=json.load(open('$p'));j=d if isinstance(d,list) else d.get('jobs',[]);print('$p',[x.get('name') for x in j if isinstance(x,dict)])" ; done | grep -i '<topic>'
 ```
 
 **Measured:** a memory-trimming tool was written from scratch after grepping the seat's own `tools/` and
@@ -310,9 +310,9 @@ Five wrong conclusions in one session, **every one refutable by a file already o
 
 ```bash
 # Before asserting "we don't have X":
-grep -ril "<the thing>" /opt/data/.obsidian-vault --include="*.md" | head
-grep -ril "<the thing>" /opt/data/services /opt/data/scripts 2>/dev/null | head
-ls -1 /opt/data/profiles/*/skills/**/*<topic>* 2>/dev/null | head
+grep -ril "<the thing>" <agent-home>/.obsidian-vault --include="*.md" | head
+grep -ril "<the thing>" <agent-home>/services <agent-home>/scripts 2>/dev/null | head
+ls -1 ~/.hermes/profiles/*/skills/**/*<topic>* 2>/dev/null | head
 ```
 
 **Stated as a claim anyone can attack:**
@@ -458,6 +458,33 @@ also been working correctly the whole time; the new one added one genuine surfac
 **The one-sentence test, before writing any instrument:** write the sentence *"this job answers: ___"*.
 If an existing instrument's header contains that sentence, **it owns the question** — extend it, do not
 create a rival.
+
+**When the question is a REPORT, run the candidates — coverage lives in the output, not the name.**
+An instrument's name, and even its header, can under-declare what it produces: a job named for a
+*split* announced nothing about revenue, yet its live output was the full INCOME vs DEMAND report a
+proposal was being drafted to create. The decisive inventory evidence is one real run of each
+candidate job, read as output — and **read the cron output the user pastes into chat, because it may
+already be the artifact you are about to propose building.** One run beats every inference from names
+and headers.
+
+### ⚠️ When the instrument already exists and its output is unread, the bottleneck is READING, not detection
+
+**Before proposing a new producer, name who reads the existing one's output.** A detector whose
+worklist nobody acts on is not an argument for a second detector — a second producer adds rows to a
+pile nobody reads. The honest proposal is a reader, a ranker, or nothing.
+
+**Measured:** asked whether the brain needed a cron to keep itself from going stale, the inventory
+found a nightly staleness producer already running — a daily worklist of 1,149 past-TTL notes (526
+needing a human decision) that nobody had opened, and whose own docstring listed the exact defect
+class that night's failure belonged to. **The tool knew; nobody acted.** The pile was the finding:
+"will we get overwhelmed?" had already happened.
+
+- **If the existing worklist has no owner, the unread pile IS the finding** — report it; do not add
+  an instrument beside it.
+- **Rank, do not census.** A full past-TTL list is noise; the useful unit is narrower — ranked,
+  capped, contradiction-first. Twenty actionable rows are a work queue; 1,149 unranked rows are a
+  shrug.
+- **Gate the build on the backlog.** Do not add a third list until somebody owns the second one.
 
 ### ⚠️ "We deliberately do NOT do X" in an existing header is a DECISION, not a gap
 

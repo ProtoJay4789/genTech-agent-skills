@@ -114,7 +114,7 @@ Probe command: `curl -s https://facilitator.payai.network/supported | python3 -c
 
 **The #1 revenue-killer to check first when traffic is up but settlements are zero:** a gateway that advertises services on chains where it has **no wired facilitator + payTo**. Clients on those chains get the 402 challenge, try to pay, the gateway rejects the proof (or never advertises the rail), and they bounce. **Traffic without matching revenue almost always means the funnel breaks at the settlement step, not discovery.**
 
-**The rule (Jordan directive, Aug 7 2026):** before deploying an x402 service on any network, confirm a facilitator is available for that network AND wire it in. Never advertise a rail you can't settle. The registry (AgentScan) makes you findable; the facilitator makes you payable — they go together.
+**The rule (<the user> directive, Aug 7 2026):** before deploying an x402 service on any network, confirm a facilitator is available for that network AND wire it in. Never advertise a rail you can't settle. The registry (AgentScan) makes you findable; the facilitator makes you payable — they go together.
 
 ### The audit — check every advertised chain has a settleable rail
 
@@ -256,7 +256,7 @@ all three, so the path must be established, not assumed.
 
 Full procedure, API commands and audit checklist: **`references/public-surface-audit.md`**.
 
-**The registry sweep (Jordan's standing ask when anything changes):**
+**The registry sweep (<the user>'s standing ask when anything changes):**
 1. Hit `api.gentechlabs.net/status` → the live service list (ground truth)
 2. Probe each service path → expect HTTP **402** (correct paywall) — confirms live + gated;
    500/404 means broken
@@ -929,7 +929,7 @@ To turn "Dexter recognizes us" into "Dexter catalogs us," settle ONE real x402 p
 
 **SDK version trap + v5 API surface (proven Aug 30, 2026):** the gateway dir's `package.json` declared `@dexterai/x402: ^5.4.2` but Node silently resolved a **stale v3.9.0 from a parent `/root/node_modules`** (no local install existed). v3 can't parse x402-v2 multi-rail challenges. Check before debugging: `cd <project> && node -e "console.log(require('@dexterai/x402/package.json').version)"` — if it doesn't match package.json, run `npm install '@dexterai/x402@^5.4.2'` locally. In v5, `createX402Client` and `wrapFetch` are **not exported** (d.ts lies) — the working verbose debug pattern is `createBudgetAccount({budget:{total:"0.05"}, evmPrivateKey, maxAmountAtomic:"20000", verbose:true})` then `agent.fetch(url)`. Working end-to-end script: `dexter-final.mjs` in the gateway repo (buyer = arb wallet, seller = signer payTo). Minimal $0.005–$0.015 settles land on-chain and hit the revenue ledger; whether tiny settles trigger Dexter's catalog listing specifically is pending verification (index-verify watcher armed Aug 30).
 
-**Funding-gap pattern (check before claiming readiness):** self-settlement needs a wallet you can SIGN from that HOLDS USDC. These frequently split across two wallets — one has USDC but no private key in env (Jordan's ERC-8004/revenue owner wallet `0x7ebff...`), the other has the key but no USDC (GTA arb wallet `0x3d117...` in `secure/gentech-arb-wallet.json`). Verify USDC + gas on-chain before assuming you can settle; don't trust a wallet just because config references it. **But funding alone is NOT enough** — even with USDC in the signable wallet, the settlement still fails if the gateway's verify mode doesn't match the facilitator (see the receive-side blocker section in the reference). Fund the wallet AND align verify mode; both are required.
+**Funding-gap pattern (check before claiming readiness):** self-settlement needs a wallet you can SIGN from that HOLDS USDC. These frequently split across two wallets — one has USDC but no private key in env (<the user>'s ERC-8004/revenue owner wallet `0x7ebff...`), the other has the key but no USDC (GTA arb wallet `0x3d117...` in `secure/gentech-arb-wallet.json`). Verify USDC + gas on-chain before assuming you can settle; don't trust a wallet just because config references it. **But funding alone is NOT enough** — even with USDC in the signable wallet, the settlement still fails if the gateway's verify mode doesn't match the facilitator (see the receive-side blocker section in the reference). Fund the wallet AND align verify mode; both are required.
 
 **Algorand rail prerequisite — the ASA opt-in wall:** before an Algorand wallet can receive USDC (ASA 31566704), it must opt in via a 0-unit asset transfer to self, or exchanges (Coinbase) refuse the send. Full recipe + verification in `references/algorand-usdc-optin.md`.
 
@@ -1214,9 +1214,9 @@ for cron runs (budgeting, batching, and the per-repo loop). Read it before writi
 
 ## Lane rules  
 - **Tier 1 (quick PRs)**: Auto-execute, no notification needed  
-- **Tier 2 (deep work)**: Label as **"Gentech Only"** — agent works it 24/7, never hits Jordan's inbox  
+- **Tier 2 (deep work)**: Label as **"Gentech Only"** — agent works it 24/7, never hits <the user>'s inbox  
 - Any deep work escalation must use the exact phrase "**Gentech Only**" so the build queue processor knows whose lane it is  
-- **Time zone**: All job times in EST (Eastern Standard Time, UTC-5) when communicating with Jordan  
+- **Time zone**: All job times in EST (Eastern Standard Time, UTC-5) when communicating with <the user>  
 - **Cron scheduling**: Stagger related jobs 10 min apart to avoid inbox clutter. Default window: 12:00 UTC (7:00 AM EST)  
   
 ## Autonomous PR Pipeline (Gentech Only)
@@ -1224,10 +1224,10 @@ for cron runs (budgeting, batching, and the per-repo loop). Read it before writi
 The **x402 Compliance Scout cron** (daily 12:10 UTC = 7:10 AM EST) runs this skill autonomously:
 
 **Tier 1 — Quick wins** are auto-submitted as PRs: wrong header names, field names, asset casing, docs.
-**Tier 2 — Deep work** is reported back labeled **"Gentech Only"** — agent works it 24/7, never hits Jordan's inbox.
+**Tier 2 — Deep work** is reported back labeled **"Gentech Only"** — agent works it 24/7, never hits <the user>'s inbox.
 
 The lane rule: x402 compliance fixes are pure code. No signups, no wallets, no human decisions needed.
-All deep work items get the **Gentech Only** label so Jordan's inbox stays clean.
+All deep work items get the **Gentech Only** label so <the user>'s inbox stays clean.
 
 See `references/x402-pr-methodology.md` for the real PRs submitted and the submission flow.
 
@@ -1309,7 +1309,7 @@ python3 -c "import sys; sys.path.insert(0, '/path/to/app'); from mymodule import
 
 ## Incident log after every fix
 
-Jordan's rule: **"After every mistake, we fix it and document how we fixed it so nobody repeats it."**
+<the user>'s rule: **"After every mistake, we fix it and document how we fixed it so nobody repeats it."**
 
 Every time a deployment issue or compliance gap is fixed:
 1. Fix the root cause

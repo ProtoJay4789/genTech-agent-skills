@@ -48,8 +48,8 @@ Desmond→Pixel→Proto J · gentech→gentech.
 
 ## Running it
 ```bash
-python3 /opt/data/scripts/staff-intelligence.py          # roster table
-python3 /opt/data/scripts/staff-intelligence.py --json   # machine-readable
+python3 <agent-home>/scripts/staff-intelligence.py          # roster table
+python3 <agent-home>/scripts/staff-intelligence.py --json   # machine-readable
 ```
 The roster (seat, group, profile, own/lane/lineage aliases) is the `ROSTER` list at the top of the
 file — **update it on every rename or hire**, or the grade silently drifts.

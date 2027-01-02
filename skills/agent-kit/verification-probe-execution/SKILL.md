@@ -179,7 +179,7 @@ there, and a failure that was read as a success.
 record's value into one string:
 
 ```bash
-ls -la /opt/data/profiles/*/state.db-wal | awk '{printf "%.0f", $5/1048576}'   # 649 47 25 9 -> "64947259"
+ls -la ~/.hermes/profiles/*/state.db-wal | awk '{printf "%.0f", $5/1048576}'   # 649 47 25 9 -> "64947259"
 ```
 
 Rendered as `2548649 MB` — a number large enough to look catastrophic and specific enough to be believed.

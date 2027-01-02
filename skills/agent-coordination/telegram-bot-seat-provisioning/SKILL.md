@@ -36,7 +36,7 @@ because skipping it produced a false "done".
 4. **Wire its own `.env`, never by hand.** Use `scripts/wire-profile-bot.py <profile> <token_file>
    <home_channel> <allowed_csv>` (ships with this skill). Set three keys: `TELEGRAM_BOT_TOKEN`,
    `TELEGRAM_HOME_CHANNEL`, `TELEGRAM_ALLOWED_USERS`. Store the token at
-   `/opt/data/.bot-tokens/<name>.token`, directory `700`, file `600`, and never echo its value — report it
+   `<agent-home>/.bot-tokens/<name>.token`, directory `700`, file `600`, and never echo its value — report it
    by sha256 fingerprint if you must confirm it landed.
    **Include every human who must be heard in that room**, not just the owner — a learner or collaborator the
    seat is meant to serve is silently dropped if their id is absent.
@@ -53,7 +53,7 @@ because skipping it produced a false "done".
    of every new session. Set it with `/sethome` in the room, or accept the nag knowingly.
 5. **Prove the adapter is up.** Check the gateway log, not the config:
    ```bash
-   grep -h "telegram connected" /opt/data/logs/gateway.log | tail
+   grep -h "telegram connected" <agent-home>/logs/gateway.log | tail
    hermes profile list      # Gateway: running
    ```
    On a multiplexed host (no `systemctl`, one supervising gateway serving all profiles) writing the token
@@ -82,7 +82,7 @@ target**. It is not what lets the bot hear a room — that is membership plus th
 - **Explicit `origin` chat ids are stronger than a home channel.** Audit before "fixing" anything:
   ```python
   import json, collections
-  jobs = json.load(open("/opt/data/profiles/<seat>/cron/jobs.json"))["jobs"]
+  jobs = json.load(open("~/.hermes/profiles/<seat>/cron/jobs.json"))["jobs"]
   print(collections.Counter((j.get("origin") or {}).get("chat_id") for j in jobs))
   ```
   Jobs carrying their own chat id deliver regardless; only a job created *without* a target needs
@@ -219,7 +219,7 @@ regression the old seat did not have.
 - **A documented value is not a measured value.** Chat ids get copied between notes, routing tables and
   SOULs until they look verified. Test every id with `getChat` before building on it, and treat the set of
   ids the gateway has actually received from as the truth set:
-  `grep -o 'chat=-[0-9]*' /opt/data/logs/gateway.log | sort | uniq -c` — **an id with zero inbound has never
+  `grep -o 'chat=-[0-9]*' <agent-home>/logs/gateway.log | sort | uniq -c` — **an id with zero inbound has never
   been real.** When you find you propagated a bad id yourself, correct it everywhere and say so.
 - **Anchor every `.env` edit on `^KEY=`.** These files carry a COMMENTED template line
   (`# TELEGRAM_ALLOWED_USERS=`) far above the live one; a bare substring match edits the comment, exits 0,

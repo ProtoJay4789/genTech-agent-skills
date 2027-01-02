@@ -10,6 +10,26 @@ happened, not a precaution.
 
 ---
 
+## Trim BEFORE the task, not when the write is refused
+
+**A refused memory write raises no error — it simply does not land.** The fact you were saving vanishes
+mid-turn, and the next session has no way to know it ever existed. So the trim is not end-of-day housekeeping;
+it is the first step of any big task.
+
+```bash
+python3 profiles/<seat>/scripts/memory-preflight.py         # all seats
+python3 profiles/<seat>/scripts/memory-preflight.py <seat>  # one seat
+```
+
+`OK` (<90%) take the task · `TRIM` (≥90%) trim first · `BLOCKED` (at cap) the next write is already being
+dropped. Exit 1 means a seat is BLOCKED.
+
+**Trim by compression, never by deletion.** Move the long form into the brain (`00-HQ/memory-detail.md`, one
+`## §trimNNNN` section per pass) and leave the working line pointing at that section. A trim that drops a fact is
+worse than no trim, because nobody re-reads a file they believe is fine.
+
+---
+
 ## Memory is frozen when the session starts
 
 **Your memory files (`MEMORY.md`, `USER.md`) are read once, at session start, and injected into every
@@ -437,6 +457,26 @@ box can resolve — and the reader learns the warning is noise, which is how a r
   Without that sentence the output reads `NO RULE FIRED` and the reader has to discover the exclusion themselves.
   **A file with no hand is a defect in the SYSTEM, not in the file.**
 
+### Size the drain band in SESSIONS OF REFILL, not in percentage points
+
+**A trigger and a floor only 12 points apart leave a band one working session refills before it ends.**
+Measured: a drain that triggered at 90% and stopped at 78% left 384 chars of headroom on a 3,200-char file —
+a single active session appends more than that, so the drain fires again immediately and every pass spends
+attention on a gap the last pass created.
+
+- **Set the FLOOR from measured refill: `FLOOR = TRIGGER − (chars one working session adds)`.** Measure the
+  session's growth from the file's own samples, then verify the drained file still has room for the session
+  that did the work. A band sized in percent answers the wrong question.
+- **Drain to each seat's OWN measured floor, never a fleet-uniform percentage.** The floor is the char
+  weight of FLOOR-class entries (identity, paths, hard rules); measured across four seats it ranged
+  31% → 53% of cap — a uniform percent over-cuts the rule-dense seat and under-cuts the inventory-heavy one.
+- **Preflight belongs BEFORE the task, not after the finding.** The loss mode is not the file — it is the
+  SAVE: over-cap writes are refused silently, so the entry that dies is the one the task just earned.
+  Check headroom at task start; if over trigger, drain before the first tool call.
+- **Answer the usage question with the cost structure: the drain is local file I/O — zero model tokens;
+  the CHECK is what costs.** Deeper drains do not cost more (one bounded pass); more frequent checks do.
+  Widen the band instead of raising the cadence.
+
 ### When the hand must be a model, the applier must be deterministic — a COVERAGE MAP is the contract
 
 **The user file has no rule that can merge it: two entries that make the same point about a person have to be
@@ -448,7 +488,7 @@ a script writes*.
   is a refusal. **A silent deletion cannot pass, because the indices stop adding up before anything is written** —
   arithmetic, not trust.
 - **The applier backs up, archives the pre-merge text verbatim, ledgers before/after hashes, and rolls back if a
-  post-write re-read disagrees.** Reference implementation: `/opt/data/scripts/memory-merge-apply.py`
+  post-write re-read disagrees.** Reference implementation: `<agent-home>/scripts/memory-merge-apply.py`
   (`--dry-run` / `--execute`); exit `0` applied, `2` refused, `3` instrument error.
 - **Fixture the refusal paths before letting it run on a live file.** Complete map applies; a dropped index and a
   duplicated index both refuse with the missing index named; a 1:1 map round-trips **byte-identical** (proves the

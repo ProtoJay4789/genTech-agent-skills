@@ -8,7 +8,7 @@ related_skills:
   - ../verify-after-every-action/SKILL.md # a change is not done until it is re-read
   - ../../devops/cron-delivery-audit/SKILL.md
   - ../../devops/stateful-alert-monitoring/SKILL.md   # the debounce pattern, generalized
-version: 2.0.0
+version: 2.1.0
 author: Gentech
 ---
 
@@ -34,7 +34,7 @@ against *purpose*, never reported as an opaque error string. `last_error: "exit 
 human nothing; `INTENT: weekly country-adoption scan for the AVAX laggard thesis` tells them
 whether to care at 3am.
 
-**Where intent is recorded — the registry.** `/opt/data/.obsidian-vault/10-Labs/agent-kit-self-tracking/cron-intents.json`
+**Where intent is recorded — the registry.** `<your-vault>/10-Labs/agent-kit-self-tracking/cron-intents.json`
 (vault canonical; a copy ships next to the sentinel in each profile's `scripts/`):
 
 ```json
@@ -392,7 +392,10 @@ a fallback be silent: a weaker source is a different measurement, not a retry of
 `ran and delivered` · `ran and delivered nowhere` (blind) · `did not run`. A one-shot that ran, delivered and
 retired is **done**, not disabled; a job that has never run is **untried**, not a miss. Classifying either as a
 failure creates a red that can never clear, and an unclearable red teaches the reader to ignore the channel —
-the same end state as too many alerts.
+the same end state as too many alerts. **Silence is not the untried job's verdict either: an ENABLED job with
+zero run records is UNMEASURED.** Triage it by splitting the script from the schedule — run the script once by
+hand; a clean manual pass against an empty run history convicts the scheduler/registration layer, because the
+script was never the problem and no amount of script fixes will touch it.
 
 **5. A GUARD THAT HAS NEVER BEEN SHOWN TO FAIL IS DECORATION.** Ship a two-scenario fixture as a script: a clean
 profile that must come out all-green **rc 0**, and a sabotaged one (a failed last-status, a failed
@@ -532,6 +535,12 @@ UTC** — `hermes cron create "45 22 * * *" … --timezone America/New_York`, ot
 window it protects. It should **resolve first and report second**: refresh the state files and re-run the
 audits it already owns, then report only what is still unresolved.
 
+**The EXPRESSION is the contract; the name and the prompt are prose.** When a sweep fires at the wrong
+hour, read the expression field and convert IT in the job's declared timezone before blaming the
+scheduler — measured, a sweep named "22:45 ET" whose prompt said "before 23:00 ET" ran on `45 19`,
+because it was created without `--timezone`. Audit every time-of-day job by converting its expression
+in the stated zone, never by trusting the name; the human quotes the name back at you either way.
+
 **This is the second legitimate exception to rule 2b, and it is narrow.** A clean night emits **one line** —
 *"last call — nothing needs you"* — because **a ritual that speaks only when something is wrong is
 indistinguishable from a job that has quietly died.** Two constraints keep it from becoming the heartbeat rule
@@ -600,15 +609,15 @@ page with no information; intent is what makes it triageable by whoever reads it
 
 | Thing | Path |
 |---|---|
-| Fleet sentinel tool (canonical) | `/opt/data/.obsidian-vault/10-Labs/agent-kit-self-tracking/cron_health_fleet.py` |
+| Fleet sentinel tool (canonical) | `<your-vault>/10-Labs/agent-kit-self-tracking/cron_health_fleet.py` |
 | `no_agent` wrapper registered per ring | `…/agent-kit-self-tracking/cron-health-fleet.sh` |
 | INTENT registry (canonical) | `…/agent-kit-self-tracking/cron-intents.json` |
-| **Debounce state (shared by all rings)** | `/opt/data/profiles/gentech/state/cron-health-fleet.json` |
-| Deployed copies (a cron `--script` must resolve inside the profile) | `/opt/data/profiles/<profile>/scripts/` |
+| **Debounce state (shared by all rings)** | `~/.hermes/profiles/gentech/state/cron-health-fleet.json` |
+| Deployed copies (a cron `--script` must resolve inside the profile) | `~/.hermes/profiles/<profile>/scripts/` |
 | Sync manifest (vault → repos + profile, md5-verified) | `…/agent-kit-self-tracking/sync-treasury-scripts.sh` |
 | Per-ring sentinel job | `Fleet Cron Health Sentinel (self-healing, 30m)`, `*/30 * * * *`, `no_agent: true`, deliver → Gentech HQ |
-| Nightly fleet-wide record | `/opt/data/profiles/gentech/scripts/nightly-maintenance.py` → `00-System/nightly-reports/` |
-| **HQ escalation path** | `/opt/data/.obsidian-vault/01-HANDOFFS/gentech-treasury-to-gentech/<date>.md` (append-only) + a dated line in `gentech-treasury-completions.md` |
+| Nightly fleet-wide record | `~/.hermes/profiles/gentech/scripts/nightly-maintenance.py` → `00-System/nightly-reports/` |
+| **HQ escalation path** | `<your-vault>/01-HANDOFFS/gentech-treasury-to-gentech/<date>.md` (append-only) + a dated line in `gentech-treasury-completions.md` |
 
 ---
 
@@ -616,7 +625,7 @@ page with no information; intent is what makes it triageable by whoever reads it
 
 ```bash
 # the cron invocation (what the registered job runs)
-python3 /opt/data/profiles/<profile>/scripts/cron_health_fleet.py --heal --quiet-unless-bad
+python3 ~/.hermes/profiles/<profile>/scripts/cron_health_fleet.py --heal --quiet-unless-bad
 
 # right now, would it heal anything? (never delivers)
 python3 …/cron_health_fleet.py --heal --dry-run
@@ -693,7 +702,7 @@ indices merged into which output entry; every index 1..N must appear in exactly 
  "entries": [{"from": [1,2], "text": "merged..."}, {"from": [3], "text": "kept..."}]}
 ```
 
-`/opt/data/scripts/memory-merge-apply.py` refuses a gap (`indices [3] appear in NO output entry`) and
+`<agent-home>/scripts/memory-merge-apply.py` refuses a gap (`indices [3] appear in NO output entry`) and
 refuses a duplicate (`index 1 appears in entry 0 AND entry 1`). **A silent deletion cannot pass, because
 the indices stop adding up before anything is written.** It then backs up, archives the pre-merge text,
 ledgers before/after hashes, and rolls back if the post-write re-read disagrees.
@@ -736,3 +745,15 @@ ledgers before/after hashes, and rolls back if the post-write re-read disagrees.
 - **Moving the classification checks below the heal call** — a refactor that reorders `is_self()`
   or `PAUSED_BROKEN` after `heal()` can re-fire a paused or non-idempotent money job. Pin the
   ordering with a test that targets the heal **call site**, not the function definition.
+- **Reading a vestigial status field as run history.** `last_run: None` on 89 of 93 jobs read as a
+  fleet-wide outage; the field is simply never written in this version — **a status field nobody
+  writes is not evidence of anything, in either direction.** Before declaring a defect from a
+  config field, find where the system ACTUALLY records the event (the execution history, or the
+  scheduler's last-tick age — a tick seconds ago is the direct answer to "is anything firing at
+  all"). And check the UNIT of any datetime column before interpreting it: values clustering near
+  1970/1980 are a DURATION read as an epoch.
+- **Merging two jobs because they share a source.** Same SOURCE ≠ same job: run both side by side and
+  diff their actual OUTPUT before consolidating — one may be the producer whose dump file the other
+  consumes (a pipeline, not a duplicate), and the merge deletes half of it. And check whether the
+  consolidated capability already exists under a different name before building it — the report you
+  are about to propose may already run.

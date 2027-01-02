@@ -10,7 +10,7 @@ tags: [video, seedance, clawrouter, character-locking]
 
 `0xebc8c71970EEb6973bd87F1FF146B3Ec4a5972f8` (F8) is **RETIRED** — key lost in the Oct 12 wipe; its 0.4868 USDC is unspendable.
 **Do not fund it; do not expect it to work.** Current BlockRun wallet:
-`0xc0A1f229a0CE65F576DC2fd885109cB3eEAf64a0` — one shared key file at `/opt/data/.blockrun/.session`, symlinked into every seat.
+`0xc0A1f229a0CE65F576DC2fd885109cB3eEAf64a0` — one shared key file at `<agent-home>/.blockrun/.session`, symlinked into every seat.
 It holds 0.9687 USDC and **0.000000 ETH** on Base: calls fail until gas is funded.
 Detail: `gentech-wallet-management` → WALLET STATUS.
 
@@ -22,7 +22,7 @@ Detail: `gentech-wallet-management` → WALLET STATUS.
 | **Model** | `bytedance/seedance-2.0` |
 | **Lane (default)** | BlockRun — `VideoClient`, endpoint `https://blockrun.ai/api`. **Reachable from the agent container.** |
 | **Lane (host-only)** | `POST http://127.0.0.1:8402/v1/videos/generations` (ClawRouter). ⚠️ **A HOST service — the agent's container cannot reach it.** |
-| **Auth** | BlockRun: `privateKey` passed explicitly, funded key at `/opt/data/.blockrun/.session`. ClawRouter: `Authorization: Bearer hermes-plugin`. |
+| **Auth** | BlockRun: `privateKey` passed explicitly, funded key at `<agent-home>/.blockrun/.session`. ClawRouter: `Authorization: Bearer hermes-plugin`. |
 | **Cost** | ~$0.98/clip on BlockRun (measured, two clips: 3.0295 → 1.0662 USDC). The 8402 lane quoted ~$1.14. |
 | **Verified output** | 5 s · 720×1280 (9:16) · 24 fps · 121 frames · h264 |
 | **Audio** | Video-only — NO audio tracks. Mix separately with ffmpeg. |
@@ -168,7 +168,7 @@ ffmpeg -y -i video-only.mp4 -i audio.mp3 -c:v copy -c:a aac -b:a 192k -shortest 
 ```
 
 ## Wallet
-- **Funded wallet: `/opt/data/.blockrun/.session`** (`0xc0A1f229…4a0`, USDC on Base). Clients take the
+- **Funded wallet: `<agent-home>/.blockrun/.session`** (`0xc0A1f229…4a0`, USDC on Base). Clients take the
   key explicitly — `new VideoClient({ privateKey })`. ⚠️ The MCP's own
   `profiles/<seat>/home/.blockrun/.session` is a **different, empty** account; a funded path in one is not
   a funded path in the other.
@@ -187,8 +187,8 @@ ffmpeg -y -i video-only.mp4 -i audio.mp3 -c:v copy -c:a aac -b:a 192k -shortest 
 ## BlockRun VideoClient — the default path (measured)
 
 ```js
-const { VideoClient } = require("/opt/data/tools/blockrun/node_modules/@blockrun/llm");
-const key = fs.readFileSync("/opt/data/.blockrun/.session", "utf8").trim();
+const { VideoClient } = require("<agent-home>/tools/blockrun/node_modules/@blockrun/llm");
+const key = fs.readFileSync("<agent-home>/.blockrun/.session", "utf8").trim();
 const vc  = new VideoClient({ privateKey: key, timeout: 300000 });
 const r   = await vc.generate(PROMPT, {
   model: "bytedance/seedance-2.0",   // also -2.0-fast, -2.0-mini, 1.5-pro, 2.5
@@ -259,7 +259,7 @@ video's aspect ratio.
 - BlockRun `ImageClient` (same key, same lane as video):
 
 ```js
-const { ImageClient } = require("/opt/data/tools/blockrun/node_modules/@blockrun/llm");
+const { ImageClient } = require("<agent-home>/tools/blockrun/node_modules/@blockrun/llm");
 const ic = new ImageClient({ privateKey: key, timeout: 240000 });
 const r  = await ic.generate(prompt, { model: "bytedance/seedream-5-pro", aspectRatio: "9:16" });
 // r.data[0].url — then verify dimensions with ffprobe before using it as imageUrl

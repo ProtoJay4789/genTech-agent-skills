@@ -154,7 +154,7 @@ The reviewer (this seat) re-runs every "Done when" gate in the worktree before a
 
 ### 3 · Where plans live in this fleet
 **Not** `plans/` inside a repo by default — our repos are public and most of this work is internal. Default to
-`/opt/data/.obsidian-vault/00-HQ/plans/<NNN>-<slug>.md`, with an index at `00-HQ/plans/README.md`. A plan destined
+`<your-vault>/00-HQ/plans/<NNN>-<slug>.md`, with an index at `00-HQ/plans/README.md`. A plan destined
 for a repo the executor can clone may live in that repo's `plans/` (upstream's default) — say which in the plan.
 
 ### 4 · Fleet rules that OVERRIDE on conflict

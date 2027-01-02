@@ -21,12 +21,18 @@ ladder, cheapest first.
 ## The ladder
 
 ```
+0. Local extractor  — the agent's own markdown extractor, BEFORE declaring the source unreadable
 1. Wayback Machine  — archive.org "available" API  (snapshot + timestamp)
 2. archive.today    — domain rotation: archive.ph → .md → .li → .is
 3. Jina Reader      — only if JINA_API_KEY is set  (live server-side render)
 4. API-first pivot  — look for /api/, /graphql, .json, or RSS on the same host
 5. Real browser     — browser tool as the last, most expensive resort
 ```
+
+**Run the local extractor first, not just the browser.** A gated surface can be 403 to the browser and
+to anonymous curl while the built-in markdown extractor still returns the page's text — so "it's gated,
+I couldn't read it" is only a true finding once the extractor has been tried. A source is unreadable
+after the extractor, this ladder, and the browser have all failed — in that order of cheapness.
 
 Run it in one shot with the bundled script:
 

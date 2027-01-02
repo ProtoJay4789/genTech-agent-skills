@@ -28,7 +28,7 @@ vendor-neutral instrument is `agent-audit.py`.
 ### 1 · Run the audit against a live base URL
 
 ```bash
-python3 /opt/data/profiles/gentech/scripts/agent-audit.py --url https://api.example.com --name "Example Co" --json /tmp/a.json
+python3 ~/.hermes/profiles/gentech/scripts/agent-audit.py --url https://api.example.com --name "Example Co" --json /tmp/a.json
 ```
 
 Exit contract: `0` clean · `2` findings · `3` BLIND. **BLIND is its own code** — a tool that reports
@@ -43,7 +43,7 @@ the verdict is a human read. A paid audit that accuses a working API is worse th
 ### 3 · Render the report from the JSON, never from prose
 
 ```bash
-python3 /opt/data/profiles/gentech/scripts/agent-audit-report.py --json /tmp/a.json --out report.html
+python3 ~/.hermes/profiles/gentech/scripts/agent-audit-report.py --json /tmp/a.json --out report.html
 ```
 
 Every finding must print the check that fired and the request that produced it, so the reader can

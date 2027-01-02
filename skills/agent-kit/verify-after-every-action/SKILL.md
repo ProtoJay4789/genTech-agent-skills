@@ -365,6 +365,11 @@ DO:
 A rewritten script is a changed thing — every step that changed has to be re-verified, not just the file. The cycle used for the fallback-rail gate (`usage-gate.py`):
 
 1. **Compile the rewrite.** `python3 -m py_compile <script>` — the parse gate, before anything else runs.
+   **py_compile parses; it does not resolve names.** A patched function that reads a variable defined in
+   a CALLER's scope compiles clean and crashes with `NameError` at runtime — killing the whole report it
+   was supposed to improve. When a patch moves or re-tags logic across function boundaries, confirm every
+   new reference exists in the receiving function's scope, and treat step 2's run as the real gate, not
+   the compile.
 2. **Run with the contract's report flag** (`--report`) and read the *verdict lines* — not just the exit code. A gate prints a real verdict only when a real completion (HTTP 200) succeeded; when it cannot measure, it must SAY SO in its own text, never render a calm state.
 3. **Check the state file the script writes** (`grep last_spoke_band $STATE`) — the change landed in durable state, not only in stdout.
 4. **Run it a second time with no state change, and assert the second run is empty** (`len(out) == 0`). A signature that carries a live value changes on every run and re-fires forever; the gate must speak on transition, not on level.

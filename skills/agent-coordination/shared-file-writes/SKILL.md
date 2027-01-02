@@ -167,7 +167,7 @@ every reader that keyed by group id — with nothing in the write reporting a pr
 A note has readers; a **script has a launcher**. Editing the copy nobody execs produces a perfect diff and zero
 behaviour change, and no reader can tell from the file. Before editing any script that more than one seat runs:
 
-1. **Enumerate the launchers** (`grep -l '<canonical path>' /opt/data/profiles/*/scripts/*.sh`) and print each one's
+1. **Enumerate the launchers** (`grep -l '<canonical path>' ~/.hermes/profiles/*/scripts/*.sh`) and print each one's
    verdict — not the count you expected.
 2. **Hash the canonical file in place**, and check that no seat holds a byte-divergent copy.
 3. **Put the contract in the file's own header** (canonical path, who execs it, "a copy is a FORK"), so the next

@@ -1,7 +1,7 @@
 ---
 name: script-only-job-wiring
 description: "Use when a cron job must also produce a file or audio."
-version: 1.0.0
+version: 1.2.0
 author: gentech-treasury
 license: MIT
 metadata:
@@ -29,6 +29,11 @@ status field describes.
 
 **Rule: when a job "should also do X", put X inside the wrapper.** The wrapper is the only place the
 sequence exists. A prompt on a job that has no prompt is not an instruction, it is a comment.
+
+**The inverse is worth doing on purpose: a prompt on a `no_agent` job is the only place the job's SCOPE
+survives** — write it even with no agent to read it. One job, one question, with the neighbouring jobs that
+own the other questions named by name, so the next session adding a check reads the boundary before
+duplicating it.
 
 ## The exit-code contract — `1` means BROKEN, never "I found something"
 
@@ -70,7 +75,7 @@ exit 0
 **`deliver: local` has no alert path, so decide where the alarm lives before you pick the code.** A job that
 only saves its output writes a nonzero exit into run history, where nobody reads it — so either point the job at
 a **verified** channel, or accept that the artefact is the alarm: have the wrapper write ONE state file
-(`/opt/data/backups/<what>-state.txt`) on any finding and delete it when clean, and exit 0 so the run reads as a
+(`<agent-home>/backups/<what>-state.txt`) on any finding and delete it when clean, and exit 0 so the run reads as a
 successful report rather than a nightly failure. **Pick one deliberately and write which one in the job's comment
 header** — a guard that pages nobody and a guard that cries failure every night are both muted within a week.
 Do not point an alert at a transport you have not seen deliver; an unverified channel is worse than a file,
@@ -119,14 +124,14 @@ when not. Printing a full PASS table every run trains the reader to ignore the m
 - **Don't add a second job to cover the missing step.** Two schedules for one artefact means two
   frequencies that can disagree; wire the existing job.
 - **`--script` must resolve inside `profiles/<seat>/scripts/`, not a shared tools directory.** Job creation
-  rejects a canonical tool that lives elsewhere: *"Script file not found: /opt/data/profiles/<seat>/scripts/<name>.py.
+  rejects a canonical tool that lives elsewhere: *"Script file not found: ~/.hermes/profiles/<seat>/scripts/<name>.py.
   Create it in … first."* Keep the canonical logic where it belongs and place a thin wrapper — or a copy — in the
   seat's own `scripts/` dir, then create the job and **read the record back** to confirm the resolved path. The
   scheduler validates against its profile root, not against your working directory.
 - **Pass the script as a BARE FILENAME, and create with the right subcommand.** Two shapes the CLI rejects, and
   both fail before anything is scheduled:
-  - an **absolute or `~` path** for `--script` → *"Script path must be relative to /opt/data/profiles/<seat>/scripts/.
-    Got absolute or home-relative path"*. Pass `x402-signal.sh`, not `/opt/data/profiles/<seat>/scripts/x402-signal.sh`.
+  - an **absolute or `~` path** for `--script` → *"Script path must be relative to ~/.hermes/profiles/<seat>/scripts/.
+    Got absolute or home-relative path"*. Pass `x402-signal.sh`, not `~/.hermes/profiles/<seat>/scripts/x402-signal.sh`.
   - **`hermes cron add --schedule "…"`** — there is no `add`/`--schedule`; the verb is **`create`** and the
     schedule is a **positional first argument**: `hermes cron create "50 15 * * *" --name … --script name.sh
     --no-agent --deliver origin`. Confirm the interface with `hermes cron create --help` rather than guessing from
@@ -151,11 +156,54 @@ when not. Printing a full PASS table every run trains the reader to ignore the m
 - **Never derive a profile/seat path from the script path by counting `dirname`s.** Passing the script path
   through two nested `dirname` calls is correct only when that path is absolute; invoked as `scripts/foo.sh`
   the two calls collapse to `.`, the seat becomes `.`, and the tool path becomes
-  `/opt/data/profiles/./scripts/tool.py` — a file that does not exist, while the wrapper can still exit 0
+  `~/.hermes/profiles/./scripts/tool.py` — a file that does not exist, while the wrapper can still exit 0
   (see the overloaded-code rule above). Resolve through the script's real directory instead — capture
   `HERE` as the absolute directory of the script, then take the seat as the basename of its parent. **Test
   both invocation styles** — relative from the profile dir *and* absolute — because the scheduled path is
   whichever the scheduler uses and the bug is invisible in the other one.
+
+## A SILENT script still needs a log that proves it ran
+
+**When the tool's contract is "print nothing when there is nothing to say", an empty log is
+indistinguishable from a run that never happened** — and the job's silence is exactly the state you can
+never audit afterwards. So the wrapper writes a **frame on every run**, to a dated log file, and only
+stdout is forwarded to the delivery layer:
+
+```bash
+LOG="$LOGDIR/$(date -u +%F).log"
+out=$(python3 "$TOOL" 2>"$ERRFILE"); rc=$?          # stderr SEPARATE
+{ echo "=== $TOOL $(date -u +%FT%TZ) exit=$rc stdout=$(printf %s "$out" | wc -c)B ==="
+  [ -n "$out" ] && printf '%s\n' "$out"
+  [ -s "$ERRFILE" ] && { echo '--- stderr ---'; cat "$ERRFILE"; }
+} >> "$LOG"
+[ -n "$out" ] && printf '%s\n' "$out"                    # empty stays empty = silent tick
+exit "$rc"
+```
+
+- **Never merge stderr into the delivered stdout** (`2>&1`): a Python warning or a proxy retry note then
+  arrives in the chat as if it were the report, on a day when the measure was clean.
+- **Count BYTES, not `${#var}`** — the latter counts characters, so a multi-byte `✈️` in a 784-char body
+  reads as 813 bytes and the frame lies in the one field you added to make it trustworthy.
+- The frame is the difference between *"the job was quiet"* and *"nobody knows"*. Write it even when the
+  delivery is a chat and the log is nobody's inbox.
+
+## Two jobs can appear in one slot while you are still wiring it
+
+**A sibling card on the same seat can create the same job minutes before you do** — measured: two workers
+spawned for one gap put two daily fare watchers live, same script, same delivery, six minutes apart. Neither
+is wrong; both together are.
+
+- **Before creating, grep the seat's `jobs.json` for the script name and the purpose, not just the job
+  name.** `hermes cron list | grep -i <topic>` misses a job whose name uses different words.
+- **The tiebreaker must be a measurement, not seniority.** Run the fleet's quiet-hours audit (or the
+  equivalent schedule conformance check) against both expressions and keep the one that passes; a job
+  that fires in the quiet window is the one that loses, whoever created it first.
+- **Retire the loser by DELETE, not pause** (`hermes cron remove <id>`) — a paused job can be
+  re-persisted by the running scheduler from its in-memory copy; a deleted one cannot. Then re-read
+  `jobs.json` to confirm only one remains.
+- **Leave the sibling's file on disk and tell their card.** Comment on the other card with the ids, the
+  measured reason, and which job satisfies its acceptance — do not edit or delete a file another live
+  session is still writing, and do not let a DM or a chat message be the only record.
 
 ## Related
 

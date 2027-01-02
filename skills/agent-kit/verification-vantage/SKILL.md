@@ -265,6 +265,21 @@ the QUERY, and the version that got published as a correction was the weaker one
   in a shared note stays true until it is struck there; fixing it in the next report leaves the wrong claim
   standing in the record that others cite.
 
+## A watcher on a MARKETPLACE listing must re-confirm the listing still exists
+
+**A monitoring job outlives the thing it was built for, and a delisted service produces the same zero
+as a dead one — both print silence.** Measured: a 30-day traction watcher kept running after the
+provider removed the listing it pointed at; every run stayed green and reported numbers about a
+service that was no longer on the board.
+
+- **Each run, fetch the provider's own catalogue and assert the listing is present before reading
+  any traffic numbers.** Absent = report `DELISTED`, not zero demand — those drive opposite decisions.
+- **Retire the watcher once its question is answered, keep the instrument.** A question answered for
+  30 straight days will be answered the same way the 31st; disable the cron, keep the script — it is
+  the reusable instrument for the next listing with real inbound.
+- **The traction recipe itself** (inbound-at-your-own-endpoint, receipts-over-claims, monitor UA
+  exclusion, the demand buckets): `references/provider-traction-measurement.md`.
+
 ## Confirm the OBJECT you tested is the one you are claiming about
 
 **Two services can share a name, and a probe against the sibling returns a perfectly valid answer to a
@@ -315,6 +330,26 @@ to off. **Two different questions, two different checks:**
 only real if you can watch it decline: force a failure (a parameter the upstream rejects, a
 bad input) and confirm the refusal — with its reason — instead of an assumption that the
 `catch` block works.
+
+### A handler that FETCHES or REDIRECTS is measured at ITS OWN url, never at the copy
+
+**When a route proxies, caches or 308s to a canonical file elsewhere, a `200` at that canonical file is a
+measurement of the file — not of the route, and not of the process serving it.** Measured: a staged
+`/skill.md` handler returned the upstream document (and a 308 to it on failure); a `200, 3,333 b` fetch of
+the upstream path was reported as *"the handler is already live, no restart needed"*. The handler had never
+been deployed. The green number came from a completely different machine.
+
+- **Fetch the URL of the process you changed** — the container's own port, the origin behind the proxy — and
+  check for a byte the NEW code produces (a marker string, a changed header, a status only the new branch
+  returns). Identical-to-before is the tell that you measured the old artifact.
+- **A redirect target is not the redirect.** Follow-the-URL probes answer the destination's health; only a
+  `--max-redirs 0` call shows whether the source is serving at all.
+- **When you cannot reach that process from where you sit, the verdict is `UNMEASURED` and the restart stays
+owed** — never "probably fine". Say which host you could see and which you could not.
+
+The mirror case, same session: a capability search for `ARC` matched **`ERC-8004`** inside an unrelated line and
+nearly became the sentence *"a live grant line is still on the site"*. **A substring hit is not a match — read the
+line, and anchor the pattern (`\bARC\b`, word boundaries, case) before it turns into a finding.**
 
 ### A DISCOVERY change is proven by the CONSUMER, not by the spec
 
@@ -674,6 +709,33 @@ absence of errors are all compatible with nothing having happened.
   invisible if you only watch the primary. Where a provider publishes no meter, the verdict is `NO_PROVIDER_METER`
   — never a number inferred from your own logs.
 
+### A monitor that has never made an observation is not healthy — it is UNVERIFIED
+
+**Silence reads as "no change" only if the monitor can actually SEE its target.** Measured: a
+transition-watcher built its URL from a base plus a path segment; a redirect doubled the segment
+and landed on a 404 while the true page answered 200 carrying the payload. It reported nothing
+from birth, and every silent run read as calm.
+
+- **Before trusting any monitor, fetch the exact URL it CONSTRUCTS and assert the marker it
+  parses is present.** Not "the domain is up" — the page it reads, carrying the field it greps.
+  Parent paths answering 200 prove nothing: verify at the full depth the script builds.
+- **Fail loud INSIDE the monitor when its marker is missing from the page.** A check that raises
+  on "field not found" catches a site redesign on the next run; one that stays silent cannot
+  detect its own blindness — including a 404 it receives on every run.
+- **A first run with neither an observation nor a loud failure proves nothing.** Silence on run
+  one is the signature of a monitor that cannot reach its target, not of a quiet world.
+
+**The mirror: a monitor that HAS made an observation proves itself by its own state file.** Before
+reporting a monitor defective on the strength of your own reproduction, read what the monitor WROTE —
+correct parsed values with a fresh mtime are proof it reached the target, parsed the field and compared,
+whatever your re-implementation of its fetch reported. And run the tool itself, not your copy of it: a
+defect reproduced by a hand-built fetch is a defect in the fetch until the real tool has been run once.
+
+**And silence on an unchanged value is the pass condition, not a bug to hunt.** A transition watcher
+that stays quiet because the watched value has not changed is doing its job — "it speaks on transition"
+answers "why didn't it say anything". Prove the firing path with an injected transition (a fake state
+entry), never by treating correct silence as a failure.
+
 ## A checker must accept the closure formats the system actually writes — including its own annotations
 
 **A real reply in an unrecognised format is indistinguishable from silence, and it teaches the responder that
@@ -862,8 +924,89 @@ implementation did not.
 - **Generated specs are rebuilt at import or startup**, so a declaration change needs a restart before any consumer
   can see it — and a restart nobody re-fetched after is unverified.
 
+## An instrument that runs in a DIFFERENT ENVIRONMENT measures its own environment
+
+**A probe inherits the shell it was typed into, not the environment the production path uses.** Anything the
+real caller sets implicitly — `HOME`, `XDG_CONFIG_HOME`, `PATH`, a virtualenv, a profile variable, a cron's
+thinner env — is missing from a bare probe, and the resulting failure is attributed to the system.
+
+Measured twice in one session, in opposite directions:
+
+- A bare `ob sync --path <vault>` returned **`No sync configuration found`** and nearly became the finding "the
+  hourly backup is dead". The production wrapper sets `XDG_CONFIG_HOME` before calling it; run through the
+  wrapper the same command returned `rc=0 · Fully synced`. **The probe looked in the wrong home.**
+- A benchmark shelled out to `python3 -c "from <tool> import …"` to measure a capability and got three
+  tracebacks, then reported **`0/3 — the feature does not work`**. The tool was fine; the namespace it lives in
+  is only importable inside the host process, not in a fresh subprocess.
+
+**Rules:**
+
+1. **Probe through the production wrapper, or replicate its environment explicitly.** If a cron, service or
+   script runs the thing, run *that*, not the underlying command. When you must go direct, copy the env vars
+   the wrapper sets and say which ones you copied.
+2. **A uniform result on the first run is a statement about the instrument.** `0/N` and `N/N` both mean a single
+   cause applies to every case — which, on real inputs, is rare. Before reporting either, run the tool against
+   one input you KNOW is true and one you know is false, in the same invocation.
+3. **Never let a harness's own crash become a product finding.** An exception in the caller (`ImportError`,
+   `AttributeError` on a value shape you assumed, a `KeyError` on a key you guessed) is the instrument. Read the
+   traceback's last frame before reading the verdict.
+4. **A probe that returns a suspiciously round or perfectly empty number is reporting zero observations, not a
+   zero measurement** — same family as the empty-window and wrong-key traps above.
+
+## A parser that recognises only part of the vocabulary reports a small, healthy number
+
+**The most dangerous probe output is not an error — it is a clean count over the subset it happened to understand.**
+An instrument that knows three of a field's twelve values drops the other nine without a word, and the result is a
+plausible, tidy, confidently wrong figure about a large file.
+
+Measured three ways in one sitting, all in probes written to grade a record set:
+
+- **A status classifier that knew `open / in_progress / done`** counted **3 open and 2 done** in a file of **122
+  rows** — 117 silently unclassified, and the report read as a healthy small queue.
+- **A row pattern that matched the markdown separator line** (`|---|`) as row zero, then reported **0 items** about a
+  page with 15. A regex that cannot tell a header rule from a record is the same defect as a ledger reader returning
+  `[]` for a missing file.
+- **A receipt check that looked in one field** reported **2 of 47** rows carrying proof, when the handle was stored
+  under a different key on most of them — 25 of 47. The first number would have sent someone hunting 45 records that
+  already existed.
+
+**Rules:**
+
+1. **Enumerate the vocabulary from the data, not from memory.** Before classifying, print the distinct values of the
+   field (`Counter(...)` over the whole file) and assert every one is in your mapping. **An unrecognised value must
+   FAIL the probe, not be dropped** — a probe that cannot grade what it does not recognise has to say so.
+2. **Report coverage beside the count.** `122 rows · classified 122 · unclassified 0` makes a partial pass
+   impossible to mistake for a complete one; a bare `61 open` does not.
+3. **Match the token, not a digit run or a separator.** Anchor on the identifier the file actually writes (`#12`,
+   `id=12`), and dump one real record before writing the pattern — the shape you assume is the shape you will
+   silently miss.
+4. **A field can live in more than one key.** When grading presence, accept every key the writer uses
+   (`proof`, `evidence`, `verification`, free text in `note`) and then prove the value is real (resolves on disk, a
+   URL, a hash with a letter in it). Broadening the search does not license accepting the word "shipped".
+5. **Cross-check one number against a second source** before reporting it. Two counts of the same population that
+   disagree mean one instrument is blind; the disagreement IS the finding.
+
 ## The test to apply before reporting anything as verified
 
 > **"What would have to be true for this check to fail, and has it ever failed that way?"**
 
 If the answer is "it could not fail", the check carries no information. Go find one that can.
+
+## Pitfalls
+
+- **2026-12-16 · L006** — A checker must READ the field that carries the answer: when a monitor reports clean, prove it queried the surface that holds the unservable/unknown set, or the clean state is an artefact of where it looked.
+  *Why:* service-honesty.py claimed clean while five advertised routes were dead, because it read /status.backends and never /status.withheld, the field that actually listed them. A checker that skips the field with the answer says clean.
+  *Check:* `grep -q 'withheld' ~/.hermes/profiles/gentech/scripts/service-honesty.py`
+
+- **2026-12-16 · L007** — Never report an endpoint as live or dead from a sibling route response: probe the exact path you are describing, and quote its own status code.
+  *Why:* I told <the user> that /v1/score, /v1/route and /v1/providers answered a live 402 and a customer could pay and be refused. I had probed /v1/security/score and /v1/defender/classify (different services) and reported those codes as theirs. Probed properly they answer 410 service_retired, so no money could move. The wrong claim would have sent a restore order out on a false risk.
+  *Check:* `grep -q 'retired routes (410) cannot be paid for' ~/.hermes/profiles/gentech/scripts/service-honesty.py`
+
+- **2026-12-17 · L008** — Every ledger that records `ok: true` only when the PAYMENT verified is blind to a paid error: add a check for `ok AND status >= 400` beside the revenue maths, and never audit a paid route only from the unpaid side.
+  *Why:* revenue maths filtered on `ok`, and every wire probe called UNPAID — where a 402 is the correct answer — so outside agents paid and received 422s (missing required parameter, never declared in the 402 challenge) across two routes, and no instrument in the fleet could see it. A paid refusal is invisible to both vantages simultaneously.
+  *Check:* `grep -q 'paid_refusals' ~/.hermes/profiles/gentech/scripts/service-honesty.py`
+
+- **2026-12-17 · L009** — The 402 challenge body IS the machine-readable contract: any required parameter must be declared there (an inputSchema/example), and a paid request must never receive a 4xx for a missing parameter — return a shaped-empty result with a hint instead.
+  *Why:* the catalogue's only mention of the parameter was an `examples` string; x402 buyers follow the challenge, so they paid for a call the contract never told them to parameterise. An empty answer with a hint costs the seller cents; a 422 on a settled payment teaches the buyer the seller is broken.
+  *Check:* the host fix block lives at `00-HQ/GATEWAY-FIX-paid-refusals-RUN-ON-HOST-*.md` until applied on the gateway host; verify afterwards with a real $0.003 purchase returning 200, not with an unpaid probe.
+

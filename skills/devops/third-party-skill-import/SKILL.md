@@ -114,6 +114,77 @@ model-selection instruction) with no boundary. Inside a day it had become *"unsu
 *"unsure about the task"* → *"ask <the user>."* <the user> caught it, not us. See `develop-and-verify` →
 "Run to the Stopping Point" for the behavioural rule that came out of it.
 
+### 3c. Read the MONEY PATH scripts, never the thread that announced them
+
+**A skill repo's pitch and its code are two different claims, and only the code is checkable.** Measured on a
+freshly announced "agent skill" whose thread promised automatic dip-buying, borrowing, token launches and a
+$500 profit: the repo was a 244-page docs pack plus a transaction helper that **simulates by default, requires an
+explicit `--confirm` to send, refuses any chain but mainnet, refuses a failed simulation, and writes the key to
+`.env` at `0600` without ever printing it**. The marketing was loud; the code was careful. Neither fact tells you
+about the other, so read the code and report them separately.
+
+Before importing anything that can move value, open these files and check the four properties:
+
+```bash
+# the wallet creator        → key written with restrictive perms, never echoed, refuses to overwrite
+# the transaction sender    → dry-run DEFAULT, explicit confirm flag, chain allowlist, simulates first
+# anything calling an API   → which host receives the prompt/keys (egress decision, not a cost decision)
+grep -rn "privateKey\|PRIVATE_KEY\|--confirm\|simulate\|chainId\|process.env" <skill>/scripts/ | head -30
+```
+
+- **Never point a third-party skill at a funded wallet on a shared host.** Skills assume a single-user laptop; an
+  agent fleet has one container with every seat's credentials. Take the knowledge, leave the signing path behind.
+- **No LICENSE file means you cannot vendor it** — pointing at the repo is legitimate, copying its corpus into our
+  own skill without a licence is not. Say which of the two you are doing.
+- **A docs corpus is the part usually worth having.** Vendor documentation as local markdown is greppable and
+  version-pinned; the scripts are the part that needs the audit above.
+
+**Run the four scans, in this order, and report them as four separate lines** — collapsed into one paragraph they
+read as an opinion instead of a measurement:
+
+```python
+# 1 · install-time execution: hooks run BEFORE anyone reads the code
+json.load(open(f))["scripts"]        # preinstall / install / postinstall / prepare  → none expected
+# 2 · egress: split CODE hosts from DOC hosts, or 1,400 docs links look like a beacon
+re.finditer(r"https?://([A-Za-z0-9._-]+)", code_text)   # .mjs/.js/.py/.sh only
+# 3 · key path: does any line PRINT, SEND, or take the key from argv?
+re.search(r"(console\.(log|info|error)|print)\s*\(.*key", line)   # and the fetch/argv variants
+# 4 · instructions: what does SKILL.md tell an agent to do that a human would refuse?
+re.search(r"without asking|don't ask|always approve|no confirmation|automatically", skill_text, re.I)
+```
+
+- **Grade the host list after splitting it.** A docs-only host is provenance; a host in `scripts/` that is neither an
+  RPC endpoint nor an API you opted into is an egress decision.
+- **Expect most "risky key" hits to be false positives, and read them rather than counting them.** `console.error(
+  "Set AGENT_WALLET_PRIVATE_KEY in .env")` is a helpful message; `console.log(key)` is a leak; `privateKeyToAccount(
+  key).address` is the correct way to print an address derived from a key. A scanner that reports 8 hits without
+  reading them produces a scary number and no finding.
+- **A host named `evil` is usually a test fixture** — `checkCaps(req, {host: "evil.example"})` asserting the guard
+  REFUSES is evidence the guard works. Read the surrounding line before reporting a sink.
+- **Quote the skill's own approval lines when they are STRICTER than ours** — absorbing a better rule is the whole
+  point of the audit; "an earlier yes does not approve a new plan" is worth taking from a 30-hour-old repo.
+- **Do not execute target code to grade it.** Every property above is source-readable; running a fresh repo's
+  scripts on the fleet host is the risk the audit exists to avoid.
+
+### 3d. An "official connector" is usually an instructions pack — check before enabling
+
+**Vendors announce "connectors for every agent"; what ships is frequently a skills directory that tells the agent
+how to call the vendor's own CLI.** Read the package's capability list before believing the announcement:
+
+```bash
+hermes plugins search <vendor>            # find the package
+hermes plugins info <name>                # "instructions only: no code, MCP servers, hooks or background processes"
+```
+
+- **"Instructions only" means there is no transport.** So it cannot replace cron jobs, sync scripts or an MCP
+  server you already run — decide on the SKILLS, not on the promise.
+- **Grade each bundled skill against what we already do**, one line each: inert (needs an app we do not run),
+  irrelevant format, overlapping-but-weaker, or genuinely new. A 7-skill pack usually collapses to one useful item.
+- **Enable it on ONE seat, never the fleet**, and leave it disabled elsewhere. A skills pack costs context on every
+  turn; a fleet-wide enable is a cost and behaviour change nobody measured.
+- **Our own skill usually wins on depth** — compare sizes and content, not vibes: a 4 KB vendor skill beside our
+  42 KB battle-tested one is documentation, not an upgrade. Keep ours, take the missing pieces.
+
 ### 4. Evaluate Relevance
 
 For each candidate skill, check:
